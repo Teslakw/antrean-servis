@@ -5,7 +5,7 @@ Sumber kebenaran adalah GitHub Issues. Tabel ini hanya ringkasan supaya agen dan
 | # | Judul | PIC | Tahap | Tergantung | Milestone |
 |---|---|---|---|---|---|
 | 1 | Komponen bersama dan keadaan layar | Teslakw | 1 | - | MVP |
-| 2 | Form servis | Teslakw | 1 | - | MVP |
+| 2 | Form servis | Mahesa | 1 | - | MVP |
 | 3 | Daftar antrean | Teslakw | 2 | 1 | MVP |
 | 4 | Beranda | Teslakw | 2 | 1 | MVP |
 | 5 | Detail servis | Teslakw | 3 | 1 | MVP |
@@ -14,7 +14,7 @@ Sumber kebenaran adalah GitHub Issues. Tabel ini hanya ringkasan supaya agen dan
 | 8 | Aturan status dan riwayat di sqflite | Mangde | 2 | 6 | MVP |
 | 9 | Integrasi repository nyata | Mangde | 4 | 5, 7, 8 | MVP |
 | 10 | Kabari pelanggan lewat WhatsApp | Mahesa | 3 | 5 | Bonus |
-| 11 | Nota PDF | Mahesa | 3 | 5, 7 | Bonus |
+| 11 | Nota PDF | Teslakw | 3 | 5, 7 | Bonus |
 | 12 | Test tambahan dan uji manual | Mahesa | 4 | 7, 8 | MVP |
 | 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12 | MVP |
 | 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | Bonus |
