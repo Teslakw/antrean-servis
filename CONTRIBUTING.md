@@ -1,0 +1,56 @@
+# Panduan Kontribusi
+
+## Alur tiket
+
+1. Ambil tiket dari GitHub Issues yang tidak berlabel `blocked`.
+2. Tulis komentar "saya ambil" supaya tidak dikerjakan dua orang.
+3. Buat branch dari `main`: `git checkout -b 3-daftar-antrean`.
+4. Kerjakan, lalu jalankan `flutter analyze` dan `flutter test`.
+5. Push, buka pull request, isi template, tulis `Closes #3`.
+6. Minta review minimal satu anggota lain. Setelah disetujui, merge.
+
+## Commit
+
+Satu commit satu perubahan yang bisa dijelaskan. Format pesan:
+
+```
+feat(antrean): tampilkan badge lewat waktu
+fix(form): tolak nomor HP 14 digit
+docs(kontrak): tambah method historyFor
+test(provider): uji ringkasan pendapatan
+```
+
+Awalan yang dipakai: `feat`, `fix`, `docs`, `test`, `chore`.
+
+## Pull request
+
+- Judul sama dengan isi tiket, bukan "update".
+- Deskripsi menjawab: apa yang berubah, cara menguji, dan tiket mana yang ditutup.
+- Sertakan tangkapan layar untuk perubahan tampilan.
+- Pull request kecil lebih cepat direview. Kalau tiket besar, pecah jadi dua pull request.
+
+## Review
+
+Reviewer memeriksa empat hal:
+
+1. Perilaku sesuai kriteria tiket.
+2. Tidak ada aturan bisnis yang ditulis ulang di widget.
+3. Tidak ada data pelanggan asli, kredensial, atau angka karangan.
+4. `flutter analyze` dan `flutter test` lulus.
+
+## Label
+
+| Label | Arti |
+|---|---|
+| `fe` | Pekerjaan tampilan |
+| `be` | Pekerjaan data dan logic |
+| `bonus` | Nilai tambah, dikerjakan setelah MVP |
+| `blocked` | Menunggu tiket lain |
+| `bug` | Perilaku salah |
+| `docs` | Dokumentasi |
+
+## Aturan yang sering terlupa
+
+- Jangan commit `android/local.properties`, `*.jks`, atau `.env`.
+- Jangan menaikkan versi paket tanpa alasan di tiket.
+- Jangan mengubah skema database tanpa memperbarui `docs/DATA-MODEL.md` dan menaikkan versi database.
