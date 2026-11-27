@@ -5,6 +5,7 @@ import '../core/app_theme.dart';
 import '../core/formatters.dart';
 import '../models/daily_summary.dart';
 import '../providers/service_provider.dart';
+import '../widgets/glass_surface.dart';
 import '../widgets/service_card.dart';
 import '../widgets/state_views.dart';
 import 'service_detail_screen.dart';
@@ -363,15 +364,18 @@ class _AttentionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0xFF18191D),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: cardShadows,
+    return GlassSurface(
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: attentionGradient,
       ),
+      borderColor: attentionBorder,
+      borderRadius: BorderRadius.circular(24),
+      blurSigma: 30,
+      shadows: cardShadows,
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(24),
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(24),
@@ -400,7 +404,7 @@ class _AttentionCard extends StatelessWidget {
                       const Text(
                         'PERLU TINDAKAN',
                         style: TextStyle(
-                          color: Color(0xFFFFB4AB),
+                          color: Color(0xFFFFDAD6),
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1.0,
@@ -422,7 +426,7 @@ class _AttentionCard extends StatelessWidget {
                       Text(
                         'Buka antrean untuk cek',
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.68),
+                          color: Colors.white.withValues(alpha: 0.85),
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),
