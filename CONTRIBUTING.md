@@ -54,3 +54,17 @@ Reviewer memeriksa empat hal:
 - Jangan commit `android/local.properties`, `*.jks`, atau `.env`.
 - Jangan menaikkan versi paket tanpa alasan di tiket.
 - Jangan mengubah skema database tanpa memperbarui `docs/DATA-MODEL.md` dan menaikkan versi database.
+
+## Papan proyek
+
+Buat GitHub Project tipe Board dengan empat kolom: Todo, Dikerjakan, Review, Selesai. Tambahkan semua issue ke board, lalu pindahkan kartu sesuai keadaan. Kalau `gh` menolak karena scope, jalankan `gh auth refresh -s project,read:project` sekali.
+
+## Menambah anggota
+
+Pemilik repo menambahkan dua anggota lain lewat Settings, Collaborators, Add people. Setelah itu mereka bisa mengambil tiket dan push branch.
+
+## Saat menutup tiket
+
+1. Cek tiket lain yang mencantumkan nomor tiket ini di baris **Tergantung**.
+2. Hapus label `blocked` dari tiket yang sekarang bisa dimulai.
+3. Tulis komentar singkat di tiket itu bahwa penghalangnya sudah selesai.

@@ -17,6 +17,7 @@ Sumber kebenaran adalah GitHub Issues. Tabel ini hanya ringkasan supaya agen dan
 | 11 | Nota PDF | BE pendukung | 5, 7 | Bonus |
 | 12 | Test tambahan dan uji manual | BE pendukung | 7, 8 | MVP |
 | 13 | APK, README, laporan, video | BE pendukung | 9, 12 | MVP |
+| 14 | Sinkronisasi API | BE pendukung | 9, 12 | Bonus |
 
 Nomor tiket mengikuti urutan pembuatan issue. Kalau nomor berbeda, ikuti nomor di GitHub.
 

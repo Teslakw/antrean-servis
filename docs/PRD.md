@@ -144,10 +144,10 @@ Setiap kebutuhan punya tiket. Nomor tiket mengacu ke GitHub Issues.
 | FR-27 | Tombol "Kabari pelanggan" aktif saat `Selesai` atau `Diambil` | #5, #10 |
 | FR-28 | Tombol "Bagikan nota" aktif saat `Selesai` atau `Diambil` | #5, #11 |
 | FR-29 | Aksi chat membuka WhatsApp tanpa pesan otomatis | #5, #10 |
-| FR-30 | Hapus servis hanya untuk `Diterima` atau `Dicek`, dengan dua konfirmasi | #12 |
-| FR-31 | Edit data sebelum `Dikerjakan`, nomor antrean tidak berubah | #12 |
+| FR-30 | Hapus servis hanya untuk `Diterima` atau `Dicek`, dengan dua konfirmasi | Belum ada tiket |
+| FR-31 | Edit data sebelum `Dikerjakan`, nomor antrean tidak berubah | Belum ada tiket |
 
-FR-30 dan FR-31 masuk cadangan. Jangan dikerjakan sebelum MVP lulus uji.
+FR-30 dan FR-31 masuk cadangan. Buat tiket baru hanya kalau MVP dan nilai tambah sudah lulus uji.
 
 ## 8. Validasi dan pesan
 
@@ -196,7 +196,7 @@ Nama, alamat, dan logo bengkel belum ada, jadi nota memakai `[NAMA BENGKEL]` sam
 
 ### 11.3 API
 
-Dikerjakan hanya kalau MVP dan nilai tambah sudah lulus uji. Pilihan: Supabase dengan pola local-first. Aplikasi menulis ke sqflite dulu, lalu mendorong baris dengan `updated_at` lebih baru ke server dan menarik perubahan saat aplikasi dibuka. Konflik diselesaikan dengan `updated_at` terbaru menang dan dicatat di log.
+Dikerjakan hanya kalau MVP dan nilai tambah sudah lulus uji. Tiketnya #14 dan berlabel `blocked` sampai #9 dan #12 selesai. Pilihan: Supabase dengan pola local-first. Aplikasi menulis ke sqflite dulu, lalu mendorong baris dengan `updated_at` lebih baru ke server dan menarik perubahan saat aplikasi dibuka. Konflik diselesaikan dengan `updated_at` terbaru menang dan dicatat di log.
 
 Mockapi.io lebih cepat dipasang tetapi tanpa autentikasi, sehingga data pelanggan terbuka bagi siapa pun yang tahu URL. Untuk tugas yang menampilkan data pelanggan, Supabase lebih mudah dipertanggungjawabkan.
 
