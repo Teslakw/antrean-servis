@@ -16,7 +16,7 @@ Dokumen ini hanya untuk **setup awal**. Belum ada sinkronisasi, belum ada layar 
 
 Config lokal sudah dibuat di `config/supabase.json` dan tidak masuk git.
 
-Yang belum: undangan anggota dan user login. Keduanya butuh email masing-masing.
+Status 27 November 2026: dua user aplikasi sudah diundang dan dikonfirmasi. Login UI belum dibuat. Akses dashboard anggota belum bisa dibaca lewat MCP; cek Organization, Team.
 
 ## Pembagian data
 
@@ -24,6 +24,7 @@ Yang belum: undangan anggota dan user login. Keduanya butuh email masing-masing.
 |---|---|---|
 | Lokal | Wajib | sqflite, tiket #6 dan #7 |
 | Supabase | Setup awal | Skema, RLS, auth, config. Belum dipanggil aplikasi |
+| Perapian skema | Belum | Tiket #31, audit sebelum sinkronisasi |
 | Sinkronisasi | Belum | Tiket #14, setelah MVP lulus uji |
 
 Jangan mengganti sqflite dengan Supabase saja. Data pelanggan harus tetap bisa dibaca tanpa internet.
@@ -60,8 +61,31 @@ Nomor antrean memakai sequence, bukan `MAX(queue_seq)`, jadi tidak dipakai ulang
 
 1. Authentication, Providers, Email: aktifkan.
 2. Matikan "Allow new users to sign up" supaya orang luar tidak bisa mendaftar.
-3. Authentication, Users: tambahkan email tiga anggota tim.
+3. Authentication, Users: tambahkan email anggota tim.
 4. Belum ada layar login. Login akan dibuat saat integrasi.
+
+Selama aplikasi belum punya URL web, jangan memakai tombol **Invite user**. Link undangan memakai **Site URL** dan default-nya `http://localhost:3000`, sehingga penerima akan mendarat di localhost. Buat user lewat **Add user, Create new user**, isi password sementara, dan aktifkan **Auto Confirm User**. Kirim kredensial lewat jalur pribadi, bukan tiket atau grup.
+
+Kalau tetap memakai invite, buka **Authentication, URL Configuration** lebih dulu:
+
+1. Ganti **Site URL** dari `http://localhost:3000` ke URL yang benar-benar bisa dibuka.
+2. Tambahkan `http://localhost:3000` ke **Redirect URLs** hanya untuk pengembangan lokal.
+3. Kirim ulang undangan setelah URL disimpan.
+
+### Undangan membuka localhost
+
+Gejala: setelah klik tautan undangan, browser membuka `http://localhost:3000` atau halaman kosong.
+
+Penyebab: Site URL Auth masih default, atau kolom Redirect URL saat invite diisi localhost. Ini bukan masalah tabel `services` dan bukan tanda akun gagal dibuat.
+
+Yang perlu dicek:
+
+1. Authentication, URL Configuration, Site URL.
+2. Authentication, Users: pastikan email sudah `Confirmed`.
+3. Organization, Team: undangan dashboard berbeda dari undangan user aplikasi. Link dashboard tidak memakai Site URL aplikasi.
+4. Kalau akun sudah `Confirmed`, tidak perlu invite ulang. Cukup perbaiki URL untuk undangan berikutnya.
+
+MCP Supabase yang dipakai proyek ini belum punya alat untuk mengubah Auth URL. Perubahan Site URL dilakukan dari dashboard.
 
 ## 4. Konfigurasi aplikasi
 
@@ -156,6 +180,8 @@ Data hanya bisa dibaca setelah pengguna login. RLS mencabut akses `anon`.
 - [ ] Anggota membuat `config/supabase.json` sendiri.
 - [ ] Anggota menjalankan aplikasi dengan `--dart-define-from-file`.
 - [ ] Pastikan `config/supabase.json` tidak muncul di `git status`.
+
+Undangan Organization dan user Authentication adalah dua hal berbeda. Link Organization menuju dashboard Supabase; link user aplikasi memakai Site URL proyek. Jangan menganggap user aplikasi sudah punya akses SQL Editor.
 
 ## Yang belum dikerjakan
 

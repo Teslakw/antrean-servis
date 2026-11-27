@@ -9,7 +9,7 @@ Peta tiket ringkas yang dipin ada di issue [#30](https://github.com/Teslakw/antr
 | Nama | GitHub | Fokus | Kekuatan | Tiket | Profil |
 |---|---|---|---|---|---|
 | Teslakw | @Teslakw | Beranda, Daftar, Detail, komponen, nota PDF | Terbiasa Flutter dan UI | #1, #3, #4, #5, #11 | [teslakw.md](teslakw.md) |
-| Mangde | @PonMaplee | Lapisan data, integrasi, API | Kuat di logika dan struktur kode | #6, #7, #8, #9, #14 | [mangde.md](mangde.md) |
+| Mangde | @PonMaplee | Lapisan data, integrasi, API, skema Supabase | Kuat di logika dan struktur kode | #6, #7, #8, #9, #14, #31 | [mangde.md](mangde.md) |
 | Mahesa | @kadekmahesa28 | Form servis, WhatsApp, test, rilis | Bisa coding, GitHub masih baru | #2, #10, #12, #13 | [mahesa.md](mahesa.md) |
 
 ## Fitur per layar
@@ -33,7 +33,7 @@ Lapisan bersama:
 
 ## Nilai tambah
 
-#11 nota PDF dipegang Teslakw dan #14 API dipegang Mangde. Keduanya dikerjakan setelah tiket inti selesai dan tetap lewat Review gate. WhatsApp (#10) sudah termasuk tiket inti Mahesa.
+#11 nota PDF dipegang Teslakw, #14 API dan #31 perapian skema Supabase dipegang Mangde. Ketiganya dikerjakan setelah tiket inti selesai dan tetap lewat Review gate. WhatsApp (#10) sudah termasuk tiket inti Mahesa.
 
 ## Urutan pengerjaan
 
@@ -46,7 +46,7 @@ Tahap hanya urutan kasar. Yang mengikat adalah label `siap`, label `blocked`, da
 | 1 | #1 komponen, #2 form servis, #6 database sqflite | tidak ada |
 | 2 | #3 daftar antrean, #4 beranda, #7 provider sqflite, #8 status dan riwayat | #1 untuk layar, #6 untuk data |
 | 3 | #5 detail servis, #10 WhatsApp, #11 nota | #1 dan #6 |
-| 4 | #9 integrasi, #12 test dan uji manual, #13 rilis, #14 API | #7, #8, dan #5 |
+| 4 | #9 integrasi, #12 test dan uji manual, #13 rilis, #14 API, #31 skema Supabase | #7, #8, dan #5; #31 setelah #6 |
 
 Aturan keras: tiket berlabel `blocked` atau belum berlabel `siap` belum boleh dikerjakan. Sebelum mulai, buka tiket dan periksa baris **Tergantung**. Kalau tiket prasyarat masih terbuka, berhenti.
 

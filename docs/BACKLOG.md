@@ -18,8 +18,9 @@ Sumber kebenaran adalah GitHub Issues. Tabel ini ringkasan supaya agen dan anggo
 | 12 | Test tambahan dan uji manual | Mahesa | 4 | 7, 8 | menunggu #7, #8 | MVP |
 | 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12 | menunggu #9, #12 | MVP |
 | 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | menunggu #9, #12; setup Supabase selesai (#28) | Bonus |
+| 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 6 | menunggu #6 | Bonus |
 
-Setup awal Supabase sudah selesai di #28. Tiket #14 tinggal sinkronisasi, bukan setup dari nol.
+Setup awal Supabase sudah selesai di #28. Tiket #31 mengaudit skema, lalu #14 mengerjakan sinkronisasi.
 
 ## Aturan tiket
 

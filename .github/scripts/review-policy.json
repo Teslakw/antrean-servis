@@ -34,6 +34,7 @@
       "lib/core/queue_code.dart",
       "lib/main.dart",
       "lib/services/sync_service.dart",
+      "supabase/migrations/",
       "test/",
       "pubspec.yaml",
       "pubspec.lock"
