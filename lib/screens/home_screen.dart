@@ -212,12 +212,6 @@ class _Header extends StatelessWidget {
               onTap: onOpenNotifications,
               hasDot: hasOverdue,
             ),
-            const SizedBox(width: 8),
-            _CircleIcon(
-              icon: Icons.person_outline_rounded,
-              tooltip: 'Profil',
-              onTap: onOpenProfile,
-            ),
           ],
         ),
         const SizedBox(height: 14),

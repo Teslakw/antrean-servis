@@ -139,11 +139,11 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 ## Susunan layar
 
-**Beranda.** Header: gear di kiri, logo Brave Service dan nama di tengah, lonceng notifikasi dan avatar di kanan. Di bawahnya tanggal hari ini, bukan sapaan, lalu judul "Servis hari ini". Kartu foto workshop dengan pil "Workshop". Di bawahnya kartu putih antrean berikutnya yang menumpuk: nomor, tombol plus hitam, tanggal, pill "Hari ini", dan tiga angka ringkasan. Baris chip Semua, Laptop, HP, Lewat dengan thumbnail perangkat. Banner foto bengkel berisi status perhatian dan tautan cek. Bagian "Servis terbaru" berupa carousel kartu berfoto perangkat. Dock kaca terang dengan plus di tengah.
+**Beranda.** Header: gear di kiri, logo Brave Service dan nama di tengah, lonceng notifikasi di kanan. Ikon profil ada di navigasi bawah, bukan di header. Di bawahnya tanggal hari ini, bukan sapaan, lalu judul "Servis hari ini". Kartu foto workshop dengan pil "Workshop". Di bawahnya kartu putih antrean berikutnya yang menumpuk: nomor, tombol plus hitam, tanggal, pill "Hari ini", dan tiga angka ringkasan. Baris chip Semua, Laptop, HP, Lewat dengan thumbnail perangkat. Banner foto bengkel berisi status perhatian dan tautan cek. Bagian "Servis terbaru" berupa carousel kartu berfoto perangkat. Dock kaca terang dengan plus di tengah.
 
 **Notifikasi.** Halaman penuh berisi daftar servis lewat 3 hari, dibuka dari lonceng di header. Keadaan kosong menjelaskan belum ada notifikasi.
 
-**Profil.** Halaman penuh berisi logo, nama Brave Service, versi, penyimpanan lokal, dan sumber foto. Dibuka dari ikon profil di header atau dock.
+**Profil.** Halaman penuh berisi logo, nama Brave Service, versi, penyimpanan lokal, dan sumber foto. Dibuka dari ikon profil di dock.
 
 **Cari.** Halaman penuh dengan field pencarian autofocus, hasil nama atau nomor antrean, dan keadaan kosong. Dibuka dari ikon Cari di dock.
 

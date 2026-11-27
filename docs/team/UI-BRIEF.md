@@ -8,7 +8,7 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 
 - Nama aplikasi: **Brave Service**.
 - Palet monokrom: latar `#F4F5F7`, tinta `#111318`, redup `#666C75`, putih, garis `#E6E7EB`. Tidak ada ungu atau aksen warna lain.
-- Header: gear di kiri, logo Brave Service 44 px di tengah, lonceng notifikasi dan avatar di kanan.
+- Header: gear di kiri, logo Brave Service 44 px di tengah, lonceng notifikasi di kanan. Ikon profil tidak dipakai di header karena sudah ada di navigasi bawah.
 - Sapaan pagi/siang/sore/malam tidak dipakai. Di bawah header ada tanggal lengkap, lalu judul "Servis hari ini".
 - Navigasi bawah: satu bar kaca terang dengan lekuk tengah, empat ikon outline (Beranda, Antrean, Cari, Profil), dan plus hitam di tengah dengan shine monokrom.
 - Beranda memakai hero foto workshop, kartu antrean SRV-xxx, chip kategori bergambar, banner foto perhatian, dan carousel kartu servis.
