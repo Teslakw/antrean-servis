@@ -7,7 +7,7 @@
 Terbiasa Flutter, memahami tampilan, dan memegang komponen bersama supaya layar tetap konsisten.
 
 ## Tiket
-#3 daftar antrean, #5 detail servis, #11 nota PDF. #1 komponen bersama dan #4 beranda sudah selesai.
+#3 daftar antrean, #5 detail servis, #11 nota PDF, #32 ringkasan Beranda. #1 komponen bersama dan #4 beranda sudah selesai.
 
 Beranda dan Daftar menjadi acuan pola layar untuk Form dan Detail. Kerjakan #3 sebelum #5. Nota PDF (#11) dikerjakan setelah detail selesai.
 
