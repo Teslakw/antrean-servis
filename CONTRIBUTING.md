@@ -1,5 +1,7 @@
 # Panduan Kontribusi
 
+Baru pertama kali? Pasang lingkungan lebih dulu lewat `docs/SETUP.md`, lalu kembali ke sini.
+
 ## Alur tiket
 
 1. Ambil tiket dari GitHub Issues yang tidak berlabel `blocked`.

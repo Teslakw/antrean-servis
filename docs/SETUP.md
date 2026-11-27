@@ -13,6 +13,8 @@ Versi yang dipakai proyek ini dan sudah diuji di Windows 11:
 
 CI memakai Flutter 3.47.5. Kalau versi Flutter diubah, ubah juga `.github/workflows/ci.yml`.
 
+Visual Studio Desktop tidak diperlukan karena target proyek hanya Android. Peringatan itu boleh diabaikan saat menjalankan `flutter doctor`.
+
 ## 1. Flutter
 
 Pasang Flutter stable, lalu pastikan perintah ini jalan:
