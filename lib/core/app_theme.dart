@@ -57,6 +57,10 @@ ThemeData buildAppTheme() {
       backgroundColor: surface,
       indicatorColor: Color(0xFFF3E4D2),
     ),
+    floatingActionButtonTheme: const FloatingActionButtonThemeData(
+      backgroundColor: primary,
+      foregroundColor: Colors.white,
+    ),
     dividerTheme: const DividerThemeData(color: outline, thickness: 1),
   );
 }

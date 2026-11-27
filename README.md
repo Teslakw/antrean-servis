@@ -11,7 +11,7 @@ flutter pub get
 flutter run
 ```
 
-Butuh Flutter stable dengan Dart 3.4 atau lebih baru. Target utama Android 10 ke atas.
+Butuh Flutter stable dengan Dart 3.4 atau lebih baru. Target utama Android 10 ke atas. Versi toolchain yang diuji dan langkah pemasangan ada di [docs/SETUP.md](docs/SETUP.md).
 
 ## Perintah lain
 
@@ -33,6 +33,7 @@ flutter build apk --release
 | [docs/TESTING.md](docs/TESTING.md) | Daftar uji dan checklist manual |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Alasan keputusan teknis |
 | [docs/BACKLOG.md](docs/BACKLOG.md) | Ringkasan tiket dan urutannya |
+| [docs/SETUP.md](docs/SETUP.md) | Versi toolchain dan cara memasang lingkungan |
 | [AGENTS.md](AGENTS.md) | Aturan kerja untuk agen AI |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur branch, commit, pull request |
 
