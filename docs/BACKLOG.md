@@ -6,7 +6,7 @@ Sumber kebenaran adalah GitHub Issues. Tabel ini ringkasan supaya agen dan anggo
 |---|---|---|---|---|---|---|
 | 1 | Komponen bersama dan keadaan layar | Teslakw | 1 | - | selesai | MVP |
 | 2 | Form servis | Mahesa | 1 | - | siap | MVP |
-| 3 | Daftar antrean | Teslakw | 2 | 1 | siap | MVP |
+| 3 | Daftar antrean | Teslakw | 2 | 1 | selesai | MVP |
 | 4 | Beranda | Teslakw | 2 | 1 | selesai | MVP |
 | 5 | Detail servis | Teslakw | 3 | 1 | siap | MVP |
 | 6 | Database sqflite | Mangde | 1 | - | siap | MVP |
