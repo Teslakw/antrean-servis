@@ -65,3 +65,5 @@ Gate ini memeriksa standar yang bisa diperiksa mesin. Kualitas kode tetap diperi
 - Hanya 100 file pertama yang diperiksa.
 - Gate tidak menilai apakah logika fitur benar. Itu tugas review manusia dan test.
 - Gate memakai akun bot GitHub Actions, bukan akun pribadi.
+
+Uji coba workflow: 27 November 2026.
