@@ -89,6 +89,58 @@ Semua akses hanya untuk role `authenticated`. `anon` tidak punya izin baca atau 
 
 Kebijakan saat ini satu toko: semua pengguna login boleh membaca dan menulis. Kalau nanti ada beberapa toko, tambahkan `shop_id` dan kebijakan per toko.
 
+## Akses anggota tim
+
+Ada tiga lapisan akses yang berbeda. Jangan dicampur.
+
+### 1. Akses dashboard Supabase
+
+- Pemilik proyek membuka Organization, Team, lalu mengundang email masing-masing anggota.
+- Beri role **Developer**, bukan Owner. Owner hanya untuk pemilik repo.
+- Setiap anggota memakai akun Supabase sendiri. Jangan berbagi password.
+- Developer bisa membuka Table Editor, SQL Editor, dan melihat API key. Cukup untuk membaca skema dan membantu debugging.
+
+### 2. Akses aplikasi ke Supabase
+
+Aplikasi memakai `Project URL` dan `anon` atau `publishable key`. Key ini memang dirancang untuk klien, jadi boleh ada di aplikasi selama RLS aktif.
+
+- Setiap anggota menyalin `config/supabase.example.json` menjadi `config/supabase.json` di komputernya sendiri.
+- Isi dengan URL dan key dari Project Settings, API.
+- File itu tidak masuk git. Jangan mengirim lewat commit atau memory agent.
+- Jalankan dengan `--dart-define-from-file=config/supabase.json`.
+- Kalau tidak punya file itu, aplikasi tetap jalan dengan data lokal.
+
+### 3. Akses data pelanggan
+
+Data hanya bisa dibaca setelah pengguna login. RLS mencabut akses `anon`.
+
+- Pemilik membuat satu user aplikasi per anggota di Authentication, Users.
+- Matikan pendaftaran publik.
+- Anggota login dengan email masing-masing setelah layar login dibuat.
+- Saat ini layar login belum ada, jadi aplikasi belum mengirim atau membaca data Supabase.
+
+### Yang tidak boleh dibagikan
+
+- `service_role key`: hanya untuk server atau admin, jangan pernah masuk aplikasi, repo, atau chat.
+- Password akun Supabase.
+- Isi `config/supabase.json` di repo.
+
+### Migrasi dan perubahan skema
+
+- Satu orang saja yang menjalankan migrasi ke proyek remote, yaitu pemilik atau Mangde.
+- Anggota lain mengusulkan perubahan lewat pull request ke `supabase/migrations/`.
+- Jangan menjalankan `supabase db push` dari beberapa komputer sekaligus tanpa koordinasi.
+- Sebelum migrasi, backup proyek dari dashboard.
+
+### Checklist undangan
+
+- [ ] Undang email anggota ke Organization sebagai Developer.
+- [ ] Anggota menerima undangan dan bisa membuka proyek.
+- [ ] Pemilik membuat user aplikasi di Authentication, Users.
+- [ ] Anggota membuat `config/supabase.json` sendiri.
+- [ ] Anggota menjalankan aplikasi dengan `--dart-define-from-file`.
+- [ ] Pastikan `config/supabase.json` tidak muncul di `git status`.
+
 ## Yang belum dikerjakan
 
 - Layar login.
