@@ -318,7 +318,7 @@ class _NavAddButtonState extends State<_NavAddButton>
     _shine = AnimationController(
       vsync: this,
       duration: const Duration(seconds: 4),
-    )..repeat();
+    )..forward();
   }
 
   @override
@@ -327,8 +327,6 @@ class _NavAddButtonState extends State<_NavAddButton>
     final disabled = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
     if (disabled) {
       _shine.stop();
-    } else if (!_shine.isAnimating) {
-      _shine.repeat();
     }
   }
 

@@ -166,7 +166,7 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 ## Gerak
 
-Tab dock berubah dalam 180 ms. Chip kategori berubah dalam 180 ms. Splash memakai animasi logo dan teks sekitar 2,4 detik, termasuk pengecualian yang disengaja. Selain splash, tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
+Tab dock berubah dalam 180 ms. Chip kategori berubah dalam 180 ms. Splash memakai animasi logo dan teks sekitar 2,4 detik, termasuk pengecualian yang disengaja. Shine tombol plus berjalan satu kali saat aplikasi dibuka, tidak berulang, supaya emulator dan baterai tidak terbebani. Selain itu, tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
 
 ## Aksesibilitas
 
