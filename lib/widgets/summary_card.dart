@@ -32,9 +32,6 @@ class SummaryCard extends StatelessWidget {
       decoration: BoxDecoration(
         color: bgColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: highlighted ? Colors.white.withValues(alpha: 0.12) : outline,
-        ),
         boxShadow: cardShadows,
       ),
       child: Column(

@@ -42,7 +42,6 @@ class EmptyState extends StatelessWidget {
           decoration: BoxDecoration(
             color: surface,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: outline),
             boxShadow: cardShadows,
           ),
           child: Column(
@@ -113,7 +112,6 @@ class ErrorState extends StatelessWidget {
           decoration: BoxDecoration(
             color: surface,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: outline),
             boxShadow: cardShadows,
           ),
           child: Column(

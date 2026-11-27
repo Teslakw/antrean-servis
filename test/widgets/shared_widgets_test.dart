@@ -1,7 +1,10 @@
 import 'package:antrean_servis/app.dart';
 import 'package:antrean_servis/core/status_meta.dart';
+import 'package:antrean_servis/data/service_repository.dart';
 import 'package:antrean_servis/models/enums.dart';
 import 'package:antrean_servis/models/service.dart';
+import 'package:antrean_servis/providers/service_provider.dart';
+import 'package:antrean_servis/screens/home_screen.dart';
 import 'package:antrean_servis/widgets/overdue_badge.dart';
 import 'package:antrean_servis/widgets/service_card.dart';
 import 'package:antrean_servis/widgets/state_views.dart';
@@ -10,6 +13,7 @@ import 'package:antrean_servis/widgets/summary_card.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:provider/provider.dart';
 
 Service _sampleService({
   ServiceStatus status = ServiceStatus.dikerjakan,
@@ -237,14 +241,19 @@ void main() {
     testWidgets('RootShell floating glass dock berpindah tab tanpa overflow',
         (tester) async {
       await tester.pumpWidget(
-        const MediaQuery(
-          data: MediaQueryData(
+        MediaQuery(
+          data: const MediaQueryData(
             size: Size(360, 780),
             textScaler: TextScaler.linear(1.3),
           ),
-          child: AntreanServisApp(),
+          child: ChangeNotifierProvider(
+            create: (_) =>
+                ServiceProvider(InMemoryServiceRepository.seeded())..load(),
+            child: const AntreanServisApp(),
+          ),
         ),
       );
+      await tester.pumpAndSettle();
 
       expect(find.text('Beranda'), findsWidgets);
       expect(find.byTooltip('Servis baru'), findsOneWidget);
@@ -254,6 +263,30 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Antrean'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('Beranda menampilkan ringkasan dan servis terbaru',
+        (tester) async {
+      await tester.pumpWidget(
+        ChangeNotifierProvider(
+          create: (_) =>
+              ServiceProvider(InMemoryServiceRepository.seeded())..load(),
+          child: MaterialApp(
+            home: HomeScreen(
+              onSeeAll: () {},
+              onNewService: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Servis\nhari ini'), findsOneWidget);
+      expect(find.text('Masuk'), findsOneWidget);
+      expect(find.text('Pendapatan'), findsOneWidget);
+      expect(find.text('SRV-007'), findsOneWidget);
+      expect(find.text('Servis terbaru'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   });

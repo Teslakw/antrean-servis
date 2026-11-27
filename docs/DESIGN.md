@@ -1,30 +1,31 @@
 # Arah Visual
 
-Dibaca sebagai: aplikasi operasional konter servis modern di HP Android, memadukan keterbacaan tinggi dengan gaya **glassmorphism** (kaca buram mengambang, kartu putih lembut, dan aksen koral yang tegas).
+Dibaca sebagai: aplikasi operasional konter servis di HP Android, dengan gaya **glass clean**: latar abu rata, kartu putih besar, aksen merah tegas, dan satu bilah kaca gelap di bawah.
 
-Tujuannya tetap cepat dibaca sambil berdiri di depan meja servis: satu angka penting per kartu, status selalu terbaca, dan aksi utama langsung terlihat.
+Tujuan: cepat dibaca sambil berdiri di meja servis. Satu angka penting per kartu, status selalu terbaca, aksi utama langsung terlihat.
 
 ## Palet
 
 | Nama | Hex | Dipakai untuk | Kontras |
 |---|---|---|---|
-| Latar | `#F4F5F7` | Latar halaman (kanvas abu sejuk) | Dasar |
-| Tinta | `#18181B` | Teks utama, kartu kategori aktif | 16,24:1 di atas latar, 17,72:1 di atas putih |
-| Redup | `#52525B` | Teks sekunder, label, ikon non-aktif | 7,09:1 di atas latar, 7,73:1 di atas putih |
-| Aksen | `#D12A1F` | Tombol utama, tab aktif, fokus, tautan | 4,74:1 di atas latar, 5,17:1 di atas putih dan untuk teks putih di atasnya |
-| Aksen lembut | `#FEF2F2` | Latar ikon tile spesifikasi | 4,73:1 untuk ikon/teks aksen di atasnya |
-| Putih | `#FFFFFF` | Permukaan kartu dan input | Dasar |
-| Tile lembut | `#F8F9FB` | Tile di dalam kartu detail/ringkasan | Dasar sekunder |
-| Garis | `#E4E4E7` | Garis tipis kartu, pemisah | Batas non-teks |
+| Latar | `#EEF0F3` | Latar halaman, rata tanpa gradien | Dasar |
+| Tinta | `#15161A` | Teks utama | 15,84:1 di atas latar, 18,08:1 di atas putih |
+| Redup | `#5C6370` | Teks sekunder, label, ikon non-aktif | 5,30:1 di atas latar, 6,05:1 di atas putih |
+| Aksen | `#D12A1F` | Tombol utama, ikon aksen, tautan | 4,53:1 di atas latar, 5,17:1 di atas putih |
+| Aksen lembut | `#FDF1F0` | Latar tile ikon dan pill kecil | 4,68:1 untuk teks/ikon aksen di atasnya |
+| Putih | `#FFFFFF` | Kartu, input, dock aktif | Dasar |
+| Tile lembut | `#F6F7F9` | Tile ikon di dalam kartu | Dasar sekunder |
+| Garis | `#E5E7EB` | Pemisah tipis | Batas non-teks |
 
-Permukaan kaca (*frosted glass*):
+Permukaan kaca hanya satu:
 
 | Varian | Warna dasar | Efek | Dipakai untuk |
 |---|---|---|---|
-| Kaca terang | `#FFFFFF` alpha 55% (gradien 68% ke 45%) + batas putih alpha 85% | Blur 22 px + bayangan lembut | Panel hero/pencarian, tombol ikon kaca di atas gambar/header |
-| Kaca gelap | `#18181B` gradien 47% ke 65% + batas putih alpha 38% | Blur 24 px + bayangan lembut | Bilah navigasi bawah mengambang terpadu, kartu sorotan kaca |
+| Kaca gelap | `#18191D` alpha 95% + batas putih 12% | Blur 30 px, bayangan 0 14 30 rgba(16,24,40,0.20) | Bilah navigasi bawah mengambang |
 
-Warna status (tetap memakai pasangan WCAG kontras tinggi di `lib/core/status_meta.dart`):
+Kartu tidak memakai kaca, gradien, atau border. Kedalaman datang dari bayangan lembut dan latar abu.
+
+Warna status memakai pasangan WCAG di `lib/core/status_meta.dart`:
 
 | Status | Latar | Teks | Kontras |
 |---|---|---|---|
@@ -35,114 +36,118 @@ Warna status (tetap memakai pasangan WCAG kontras tinggi di `lib/core/status_met
 | Diambil | `#EDEAE4` | `#44403C` | 8,56:1 |
 | Lewat waktu | `#FCE8E6` | `#8C1D18` | 7,74:1 |
 
-Semua pasangan di atas diukur dengan rumus kontras WCAG. Kalau salah satu warna berubah, ukur ulang sebelum merge. Status tidak boleh dibedakan hanya lewat warna: selalu ada teks status.
+Status tidak boleh dibedakan hanya lewat warna. Selalu ada teks status.
 
 ## Tipografi
 
-Font sistem Android (Roboto). Alasan: tidak perlu memuat font dari jaringan, tajam di layar kecil, dan hurufnya sudah dikenal pengguna.
+Font sistem Android (Roboto). Alasan: tidak memuat font dari jaringan, tajam di layar kecil, dan sudah dikenal pengguna.
 
-| Peran | Ukuran | Berat |
-|---|---|---|
-| Kode antrean di detail | 28 | 700 |
-| Judul layar | 22 | 700 |
-| Judul kartu | 16 | 600 |
-| Isi | 14 | 400 |
-| Label dan keterangan | 12 | 500 |
+| Peran | Ukuran | Berat | Contoh |
+|---|---|---|---|
+| Judul hero | 30 | 800 | "Servis hari ini" |
+| Judul layar | 22 | 800 | "Detail servis" |
+| Judul bagian/kartu | 16 sampai 18 | 700 | "Servis terbaru" |
+| Isi | 14 | 400 | Kalimat penjelas |
+| Label | 12 | 500 sampai 600 | "Antrean berikutnya" |
 
-Baris isi maksimal 2 baris sebelum dipotong dengan elipsis. Angka rupiah memakai angka tabular (`fontFeatures: [FontFeature.tabularFigures()]`) supaya tidak bergeser.
+Judul hero memakai tinggi baris 1,06 dan letter spacing -0,8. Angka rupiah dan nomor antrean memakai angka tabular.
 
-## Jarak, bentuk, dan kaca
+## Jarak, bentuk, dan bayangan
 
-- Satuan jarak 4. Padding halaman 16, jarak antarkartu 12, padding dalam kartu 16.
-- Radius kartu utama 20, tile di dalam kartu 14, input 14, tombol aksi utama dan chip filter berbentuk pil (999), badge 999 (pil lembut).
-- Kartu putih memakai bayangan difus lembut (`#18181B` alpha 6%, blur 20, offset Y 8) dan batas 1 px `#E4E4E7`.
-- Bilah navigasi bawah berupa kapsul kaca gelap mengambang (`BackdropFilter` blur 18 px) di atas konten yang bisa digulir, dengan tab aktif berbentuk pil warna aksen `#D12A1F`, didampingi tombol pil `"Servis baru"`.
-- Layar yang menampilkan daftar di belakang bilah navigasi memberi ruang bawah agar kartu paling bawah tidak tertutup saat digulir habis.
+- Satuan jarak 4. Padding halaman 20, jarak antarkartu 10 sampai 12, padding dalam kartu 14 sampai 16.
+- Radius kartu 24, kartu stat 20, tile ikon 12, input 16, tombol dan chip berbentuk pil (999).
+- Bayangan kartu: `0 10 24 rgba(16,24,40,0.08)` ditambah `0 2 4 rgba(0,0,0,0.03)`.
+- Tidak ada garis tepi pada kartu. Garis hanya untuk pemisah di dalam kartu.
+- Bilah navigasi bawah: kapsul kaca gelap, radius 28, padding 8, mengambang 16 px dari tepi, dengan tab aktif berupa pil putih dan ikon merah.
+- Layar yang menampilkan daftar memberi ruang bawah 144 px supaya kartu terakhir tidak tertutup dock.
 
 ## Komponen
 
-### Kartu servis (`ServiceCard`)
-
-Dipakai di Beranda dan Antrean dengan susunan sama.
+### Kartu servis
 
 ```text
-SRV-012                    [Selesai]
-Budi Santoso
-Lenovo · Laptop
-Masuk 24 Nov 2026          [Lewat 4 hari]
+[ikon]  SRV-012              [Selesai]
+        Budi Santoso
+
+        Lenovo · Laptop
+        Masuk 24 Nov 2026    [Lewat 4 hari]
 ```
 
-- Baris pertama: kode di kiri, badge status di kanan.
-- Nama pelanggan satu baris, dipotong elipsis.
-- Perangkat dan merek dengan pemisah titik tengah.
-- Badge lewat waktu hanya muncul bila perlu, sejajar tanggal masuk.
-- Seluruh kartu bisa diketuk. Area ketuk minimal 48 dp.
+- Tile ikon perangkat 38 px, latar `#F6F7F9`, ikon merah.
+- Kode antrean 13 px berat 700 warna redup.
+- Nama pelanggan 15 px berat 700.
+- Badge status di kanan atas.
+- Baris bawah: tanggal masuk dan badge lewat waktu.
+- Seluruh kartu bisa diketuk, area ketuk minimal 48 dp.
 
-### Badge status (`StatusBadge`)
+### Badge status
 
-Pil lembut berisi teks status, latar dan teks sesuai `styleForStatus`, radius 999, padding 10x4, ukuran 12 berat 600.
+Pil lembut, teks status, warna dari `styleForStatus`, padding 10x4, ukuran 12 berat 600.
 
-### Badge lewat waktu (`OverdueBadge`)
+### Badge lewat waktu
 
-Ikon jam kecil dan teks "Lewat N hari". Angka hari berasal dari `daysSinceDateIn`. Hanya muncul bila `Service.isOverdue` benar.
+Ikon jam dan teks "Lewat N hari", hanya bila `Service.isOverdue` benar.
 
-### Kartu ringkasan (`SummaryCard`)
+### Kartu ringkasan
 
-Tiga kartu di Beranda: angka besar (tabular), label kecil, dan opsional ikon aksen lembut atau varian kartu sorotan gelap. Pendapatan memakai `formatRupiah`. Angka nol ditampilkan sebagai `0` atau `Rp 0`, bukan tanda strip.
+Tiga kartu sejajar: ikon merah, angka besar tabular, label kecil. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
+
+### Kartu perhatian
+
+Kartu gelap `#18191D` dengan ikon jam di lingkaran merah, label kecil `#FFB4AB`, judul putih, dan panah. Muncul hanya bila ada servis lewat 3 hari. Mengetuk kartu membuka daftar antrean.
+
+### Dock
+
+- Kapsul kaca gelap, tinggi 64, tab aktif berupa pil putih dengan ikon merah dan label tinta.
+- Tab non-aktif hanya ikon putih 72%.
+- Tombol "Servis baru" berupa lingkaran merah 46 px di ujung kanan.
+- Tooltip dan label semantik untuk setiap aksi.
 
 ### Tombol
 
-- Aksi utama: tombol pil terisi warna aksen `#D12A1F`, teks putih, tinggi minimal 48.
-- Aksi sekunder: tombol bergaris `#E4E4E7` atau kaca terang, teks tinta `#18181B`.
-- Aksi destruktif: teks merah `#8C1D18` tanpa isian.
+- Aksi utama: pil merah, teks putih, tinggi 52.
+- Aksi sekunder: pil putih, garis `#E5E7EB`, teks tinta.
+- Aksi teks: merah, tanpa isian.
 - Satu aksi utama per layar.
-
-### Dialog
-
-Dialog hanya untuk keputusan yang mengubah data: biaya final dan konfirmasi status. Judul menjelaskan akibat, bukan pertanyaan kosong.
-
-Contoh judul: "Tandai selesai?" dengan isi "Biaya final dipakai untuk ringkasan pendapatan." Tombol: "Batal" dan "Tandai selesai".
 
 ## Susunan layar
 
-**Beranda (#4).** Header atmosferik lembut dengan sapaan + judul tebal 2 baris, kartu kaca mengambang berisi tanggal hari ini + nomor berikutnya (`SRV-014`) + tombol panah bulat koral, baris kartu ringkasan horizontal (kartu sorotan gelap `#18181B` + kartu putih), banner sorotan gelap dengan badge kaca di sudut kanan atas, daftar 5 servis terbaru dengan bilah kaca mengambang di bawah.
+**Beranda.** Sapaan kecil, judul "Servis hari ini" dua baris, ikon konter bulat di kanan. Kartu putih berisi antrean berikutnya, tanggal, pill "Hari ini", dan tombol plus merah. Tiga kartu ringkasan: masuk, selesai, pendapatan. Kartu gelap perhatian bila ada servis lewat 3 hari. Bagian "Servis terbaru" dengan tautan "Lihat semua" dan empat kartu servis. Dock kaca di bawah.
 
-**Antrean (#3).** Kolom pencarian kapsul di atas, baris chip filter pil (aktif gelap `#18181B`, non-aktif putih) dengan jumlah per status, daftar `ServiceCard` di atas bilah kaca mengambang. Chip "Semua" aktif secara default.
+**Antrean.** Kolom pencarian putih, baris chip filter (aktif gelap, non-aktif putih), daftar `ServiceCard`, tarik untuk muat ulang.
 
-**Form (#2).** Header gradien lembut dengan tombol kembali kaca bulat, judul 2 baris dengan aksen koral pada kata kedua, field input kaca/lembut (nama, HP, jenis perangkat segmen, merek, keluhan, tanggal masuk, estimasi) dengan ikon depan, dan tombol simpan pil koral penuh di bawah lengkap dengan lingkaran panah di sisi kanan.
+**Form.** Field putih dengan label, pemilih jenis perangkat berupa dua tombol segmen, date picker, tombol simpan pil merah penuh di bawah.
 
-**Detail (#5).** Header atmosferik dengan tombol kembali & aksi (WhatsApp/Nota) kaca bulat, kode besar (`SRV-012`) + badge status, kartu pelanggan bergaya elevasi putih, grid tile spesifikasi 2 kolom (latar `#F8F9FB` dengan ikon beraksen `#FEF2F2` / `#D12A1F`), timeline riwayat, dan bilah bawah kaca berisi total biaya di kiri serta tombol aksi pil koral di kanan.
+**Detail.** Kode besar dan badge status, kartu pelanggan, kartu perangkat, kartu biaya, timeline riwayat, dan bilah aksi bawah. Tombol WhatsApp dan nota memakai gaya sekunder.
 
 ## Keadaan
 
 | Keadaan | Tampilan |
 |---|---|
-| Memuat (`LoadingState`) | Indikator di tengah, tanpa teks berputar |
-| Kosong (`EmptyState`) | Ikon dalam wadah lembut, pesan satu kalimat, tombol aksi pil opsional |
-| Galat (`ErrorState`) | Ikon galat, pesan spesifik (mis. "Data gagal dimuat."), tombol "Coba lagi" |
-
-Keadaan galat menyebut apa yang gagal, bukan "Terjadi kesalahan".
+| Memuat | Indikator di tengah, latar bersih |
+| Kosong | Kartu putih, ikon, satu kalimat, satu tombol aksi |
+| Tidak ada hasil | "Tidak ada servis yang cocok." dan tombol hapus filter |
+| Galat | Kartu putih, pesan spesifik, tombol "Coba lagi" |
 
 ## Gerak
 
-Transisi halus (150–200 ms) untuk perpindahan tab pada pil kaca dan perubahan keadaan. Tidak ada animasi dekoratif berlebihan yang memperlambat kerja teknisi.
+Tab dock berubah dalam 180 ms. Tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
 
 ## Aksesibilitas
 
 - Target sentuh minimal 48x48 dp.
-- Kontras minimal 4,5:1 untuk teks normal, 3:1 untuk teks 18 ke atas.
+- Kontras minimal 4,5:1 untuk teks normal.
 - Status selalu punya teks, tidak hanya warna.
-- Tombol ikon punya `tooltip` atau label semantik.
-- Skala font sistem sampai 1,3 tidak memotong teks.
-- Fokus keyboard terlihat, meski target utama adalah sentuh.
+- Tombol ikon punya tooltip atau label semantik.
+- Skala font sampai 1,3 tidak memotong teks.
+- Fokus keyboard terlihat.
 
 ## Penulisan
 
-- Bahasa Indonesia, kalimat pendek, kata kerja di depan untuk tombol: "Simpan servis", "Kabari pelanggan", "Hapus filter".
-- Hindari "Silakan", "Mohon", dan tanda seru.
-- Angka memakai format Indonesia: `Rp 1.250.000`, `27 Nov 2026`, `14.05`.
-- Tidak memakai em dash.
+- Bahasa Indonesia, kalimat pendek, kata kerja di depan: "Simpan servis", "Kabari pelanggan", "Lihat semua".
+- Angka format Indonesia: `Rp 1.250.000`, `27 Nov 2026`.
+- Tidak memakai em dash, tanda seru, atau "Silakan".
 
 ## Placeholder
 
-`PlaceholderView` hanya penanda sementara selama layar belum dikerjakan. Setiap layar yang sudah jadi menghapus pemakaian widget ini. Placeholder tidak boleh muncul di APK yang dikumpulkan.
+`PlaceholderView` hanya penanda sementara. Setiap layar yang selesai menghapus pemakaiannya. Placeholder tidak boleh muncul di APK yang dikumpulkan.
