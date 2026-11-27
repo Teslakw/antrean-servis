@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-/// Foto lokal dengan duotone redup dan tint merah tipis agar menyatu dengan tema.
+/// Foto lokal dengan warna asli yang sedikit diturunkan saturasinya.
 class TintedImage extends StatelessWidget {
   const TintedImage({
     required this.asset,
@@ -13,10 +13,11 @@ class TintedImage extends StatelessWidget {
   final BoxFit fit;
   final Alignment alignment;
 
-  static const ColorFilter _grayscale = ColorFilter.matrix(<double>[
-    0.299, 0.587, 0.114, 0, 0,
-    0.299, 0.587, 0.114, 0, 0,
-    0.299, 0.587, 0.114, 0, 0,
+  /// Warna tetap asli; saturasi diturunkan ke 0,9 agar menyatu dengan tema.
+  static const ColorFilter _adjust = ColorFilter.matrix(<double>[
+    0.9213, 0.0715, 0.0072, 0, 0,
+    0.0213, 0.9715, 0.0072, 0, 0,
+    0.0213, 0.0715, 0.9072, 0, 0,
     0, 0, 0, 1, 0,
   ]);
 
@@ -26,7 +27,7 @@ class TintedImage extends StatelessWidget {
       fit: StackFit.expand,
       children: [
         ColorFiltered(
-          colorFilter: _grayscale,
+          colorFilter: _adjust,
           child: Image.asset(
             asset,
             fit: fit,
@@ -41,7 +42,7 @@ class TintedImage extends StatelessWidget {
               end: Alignment.bottomCenter,
               colors: [
                 Color(0x00111318),
-                Color(0x14111318),
+                Color(0x10111318),
               ],
             ),
           ),

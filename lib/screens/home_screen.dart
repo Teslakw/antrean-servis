@@ -635,14 +635,16 @@ class _CategoryRow extends StatelessWidget {
           const SizedBox(width: 8),
           _FilterChip(
             label: 'Laptop',
-            asset: 'assets/images/device-laptop.jpg',
+            icon: Icons.laptop_mac_rounded,
+            iconColor: primary,
             selected: filter == _HomeFilter.laptop,
             onTap: () => onChanged(_HomeFilter.laptop),
           ),
           const SizedBox(width: 8),
           _FilterChip(
             label: 'HP',
-            asset: 'assets/images/device-phone.jpg',
+            icon: Icons.smartphone_rounded,
+            iconColor: primary,
             selected: filter == _HomeFilter.hp,
             onTap: () => onChanged(_HomeFilter.hp),
           ),
@@ -663,18 +665,16 @@ class _CategoryRow extends StatelessWidget {
 class _FilterChip extends StatelessWidget {
   const _FilterChip({
     required this.label,
+    required this.icon,
     required this.selected,
     required this.onTap,
-    this.icon,
-    this.asset,
     this.iconColor,
   });
 
   final String label;
+  final IconData icon;
   final bool selected;
   final VoidCallback onTap;
-  final IconData? icon;
-  final String? asset;
   final Color? iconColor;
 
   @override
@@ -699,21 +699,11 @@ class _FilterChip extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (asset != null)
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(7),
-                  child: SizedBox(
-                    width: 26,
-                    height: 26,
-                    child: TintedImage(asset: asset!),
-                  ),
-                )
-              else if (icon != null)
-                Icon(
-                  icon,
-                  size: 17,
-                  color: selected ? Colors.white : (iconColor ?? muted),
-                ),
+              Icon(
+                icon,
+                size: 17,
+                color: selected ? Colors.white : (iconColor ?? muted),
+              ),
               const SizedBox(width: 7),
               Text(
                 label,

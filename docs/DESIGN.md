@@ -66,15 +66,15 @@ Judul hero memakai tinggi baris 1,06 dan letter spacing -0,8. Angka rupiah dan n
 ### Kartu servis
 
 ```text
-[ikon]  SRV-012              [Selesai]
-        Budi Santoso
+[foto 86]  SRV-012              [Selesai]
+           Budi Santoso
 
-        Lenovo · Laptop
-        Masuk 24 Nov 2026    [Lewat 4 hari]
+           Lenovo · Laptop
+           Masuk 24 Nov 2026    [Lewat 4 hari]
 ```
 
-- Tile ikon perangkat 38 px, latar `#F6F7F9`, ikon merah.
-- Kode antrean 13 px berat 700 warna redup.
+- Thumbnail foto perangkat 86 px, radius 16, warna asli dengan saturasi sedikit diturunkan.
+- Kode antrean 11,5 px berat 700 warna redup.
 - Nama pelanggan 15 px berat 700.
 - Badge status di kanan atas.
 - Baris bawah: tanggal masuk dan badge lewat waktu.
@@ -98,7 +98,7 @@ Dipakai di carousel Beranda. Foto perangkat di atas, informasi di bawah: kode, n
 
 ### Chip kategori
 
-Baris horizontal: Semua, Laptop, HP, Lewat. Chip aktif berwarna hitam dengan teks putih. Laptop dan HP memakai thumbnail foto perangkat; Semua dan Lewat memakai ikon. Chip menyaring carousel, bukan data utama.
+Baris horizontal: Semua, Laptop, HP, Lewat. Chip aktif berwarna hitam dengan teks putih. Semua, Laptop, HP, dan Lewat memakai ikon, bukan foto. Chip menyaring carousel, bukan data utama.
 
 ### Banner foto
 
@@ -110,7 +110,7 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 - `assets/images/banner-repair.jpg` untuk banner perhatian.
 - `assets/images/device-laptop.jpg` dan `device-phone.jpg` untuk thumbnail.
 - Semua foto lokal, sumber di `assets/images/ATTRIBUTION.md`.
-- Foto diberi grayscale dan lapisan gelap tipis lewat `TintedImage` supaya menyatu dengan palet monokrom.
+- Foto memakai warna asli dengan saturasi sedikit diturunkan lewat `TintedImage`; jangan grayscale penuh. Lapisan gelap tipis tetap dipakai di area teks.
 - Tidak ada foto pelanggan asli di aplikasi.
 
 ### Logo

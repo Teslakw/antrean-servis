@@ -6,8 +6,9 @@ import '../models/enums.dart';
 import '../models/service.dart';
 import 'overdue_badge.dart';
 import 'status_badge.dart';
+import 'tinted_image.dart';
 
-/// Kartu ringkas satu data servis untuk layar Beranda dan Antrean.
+/// Kartu ringkas satu data servis untuk daftar Antrean, Cari, dan Notifikasi.
 class ServiceCard extends StatelessWidget {
   const ServiceCard({
     required this.service,
@@ -22,9 +23,10 @@ class ServiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final deviceIcon = service.deviceType == DeviceType.laptop
-        ? Icons.laptop_mac_outlined
-        : Icons.smartphone_outlined;
+    final asset = service.deviceType == DeviceType.laptop
+        ? 'assets/images/device-laptop.jpg'
+        : 'assets/images/device-phone.jpg';
+    final reference = now ?? DateTime.now();
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -41,81 +43,74 @@ class ServiceCard extends StatelessWidget {
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 48),
             child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Column(
+              padding: const EdgeInsets.all(12),
+              child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Container(
-                        width: 38,
-                        height: 38,
-                        decoration: BoxDecoration(
-                          color: surfaceSubtle,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(deviceIcon, size: 19, color: primary),
-                      ),
-                      const SizedBox(width: 10),
-                      Expanded(
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Expanded(
-                                  child: Text(
-                                    service.queueCode,
-                                    maxLines: 1,
-                                    overflow: TextOverflow.ellipsis,
-                                    style: const TextStyle(
-                                      color: muted,
-                                      fontSize: 13,
-                                      fontWeight: FontWeight.w700,
-                                      letterSpacing: 0.2,
-                                    ),
-                                  ),
-                                ),
-                                const SizedBox(width: 8),
-                                StatusBadge(status: service.status),
-                              ],
-                            ),
-                            const SizedBox(height: 2),
-                            Text(
-                              service.customerName,
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
-                              style: const TextStyle(
-                                color: ink,
-                                fontSize: 15,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
-                    ],
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: SizedBox(
+                      width: 86,
+                      height: 86,
+                      child: TintedImage(asset: asset),
+                    ),
                   ),
-                  const SizedBox(height: 10),
-                  Padding(
-                    padding: const EdgeInsets.only(left: 48),
+                  const SizedBox(width: 12),
+                  Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
+                        Wrap(
+                          crossAxisAlignment: WrapCrossAlignment.center,
+                          spacing: 8,
+                          runSpacing: 4,
+                          children: [
+                            Text(
+                              service.queueCode,
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: const TextStyle(
+                                color: muted,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 0.3,
+                              ),
+                            ),
+                            StatusBadge(status: service.status),
+                          ],
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          service.customerName,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: ink,
+                            fontSize: 15,
+                            fontWeight: FontWeight.w700,
+                            letterSpacing: -0.1,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
                         Text(
                           '${service.brand} · ${service.deviceType.label}',
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: const TextStyle(
                             color: muted,
-                            fontSize: 12.5,
-                            fontWeight: FontWeight.w400,
+                            fontSize: 12,
+                            fontWeight: FontWeight.w500,
                           ),
                         ),
                         const SizedBox(height: 8),
                         Row(
                           children: [
+                            const Icon(
+                              Icons.calendar_today_rounded,
+                              size: 13,
+                              color: muted,
+                            ),
+                            const SizedBox(width: 4),
                             Expanded(
                               child: Text(
                                 'Masuk ${formatTanggal(service.dateIn)}',
@@ -123,15 +118,27 @@ class ServiceCard extends StatelessWidget {
                                 overflow: TextOverflow.ellipsis,
                                 style: const TextStyle(
                                   color: muted,
-                                  fontSize: 12,
+                                  fontSize: 11,
                                   fontWeight: FontWeight.w500,
                                 ),
                               ),
                             ),
-                            const SizedBox(width: 8),
-                            OverdueBadge(service: service, now: now),
                           ],
                         ),
+                        if (service.isOverdue(reference))
+                          Padding(
+                            padding: const EdgeInsets.only(top: 4),
+                            child: Align(
+                              alignment: Alignment.centerLeft,
+                              child: FittedBox(
+                                fit: BoxFit.scaleDown,
+                                child: OverdueBadge(
+                                  service: service,
+                                  now: reference,
+                                ),
+                              ),
+                            ),
+                          ),
                       ],
                     ),
                   ),

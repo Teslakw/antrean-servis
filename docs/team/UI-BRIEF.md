@@ -4,6 +4,8 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 
 ![Beranda Brave Service](screenshots/beranda.png)
 
+![Daftar antrean Brave Service](screenshots/antrean.png)
+
 ## Wajib diikuti
 
 - Nama aplikasi: **Brave Service**.
@@ -12,10 +14,10 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 - Sapaan pagi/siang/sore/malam tidak dipakai. Di bawah header ada tanggal lengkap, lalu judul "Servis hari ini".
 - Navigasi bawah: satu bar kaca terang dengan lekuk tengah, empat ikon outline (Beranda, Antrean, Cari, Profil), dan plus hitam di tengah dengan shine monokrom.
 - Splash: logo launcher di tengah, latar canvas, animasi scale dan ring halus sekitar 2,4 detik, lalu teks muncul. Logo sudah terlihat sejak frame pertama; jangan fade dari transparan supaya tidak berkedip. Ketuk di mana saja untuk lewati.
-- Beranda memakai hero foto workshop, kartu antrean SRV-xxx, chip kategori bergambar, banner foto perhatian, dan carousel kartu servis.
+- Beranda memakai hero foto workshop, kartu antrean SRV-xxx, chip kategori dengan ikon perangkat, banner foto perhatian, dan carousel kartu servis.
 - Notifikasi, Profil, dan Cari adalah halaman penuh, bukan bottom sheet.
 - Cari memakai field autofocus dan ikon cari garis tipis.
-- Foto hanya dari `assets/images/`. Beri grayscale, jangan menambah foto pelanggan asli.
+- Foto hanya dari `assets/images/`. Pakai warna asli dengan saturasi sedikit diturunkan, bukan grayscale. Jangan menambah foto pelanggan asli.
 
 ## Jangan
 
