@@ -21,10 +21,10 @@ Permukaan kaca:
 
 | Varian | Warna dasar | Efek | Dipakai untuk |
 |---|---|---|---|
-| Kaca gelap dock | `#18191D` alpha 70% + batas putih 20% | Blur 30 px, bayangan 0 14 30 rgba(16,24,40,0.20) | Bilah navigasi bawah |
-| Kaca gelap kartu | `#18191D` alpha 85% + batas putih 15% | Blur 24 px, bayangan kartu | Kartu perhatian |
+| Frosted dock | gradien `#18191D` alpha 65% ke 50% + batas putih 25% | Blur 40 px, bayangan 0 14 30 rgba(16,24,40,0.20) | Bilah navigasi bawah |
+| Frosted card | gradien `#18191D` alpha 75% ke 60% + batas putih 19% | Blur 30 px, bayangan kartu | Kartu perhatian |
 
-Kartu biasa tidak memakai kaca, gradien, atau border. Kedalaman datang dari bayangan lembut dan latar abu. Tidak ada hitam pekat. Kaca gelap harus transparan, sehingga warna dan kartu di belakangnya masih terlihat samar.
+Kartu biasa tidak memakai kaca, gradien, atau border. Kedalaman datang dari bayangan lembut dan latar abu. Tidak ada hitam pekat. Kaca frosted harus tembus pandang, sehingga warna dan bentuk di belakangnya masih terlihat samar dan kabur.
 
 Warna status memakai pasangan WCAG di `lib/core/status_meta.dart`:
 
@@ -59,7 +59,7 @@ Judul hero memakai tinggi baris 1,06 dan letter spacing -0,8. Angka rupiah dan n
 - Radius kartu 24, kartu stat 20, tile ikon 12, input 16, tombol dan chip berbentuk pil (999).
 - Bayangan kartu: `0 10 24 rgba(16,24,40,0.08)` ditambah `0 2 4 rgba(0,0,0,0.03)`.
 - Tidak ada garis tepi pada kartu. Garis hanya untuk pemisah di dalam kartu.
-- Bilah navigasi bawah: kapsul kaca gelap transparan, radius 28, padding 8, mengambang 16 px dari tepi, dengan tab aktif berupa pil putih dan ikon merah.
+- Bilah navigasi bawah: kapsul frosted gelap, radius 28, padding 8, mengambang 16 px dari tepi, dengan tab aktif berupa pil putih dan ikon merah.
 - Layar yang menampilkan daftar memberi ruang bawah 144 px supaya kartu terakhir tidak tertutup dock.
 
 ## Komponen
@@ -95,11 +95,11 @@ Tiga kartu sejajar: ikon merah, angka besar tabular, label kecil. Pendapatan mem
 
 ### Kartu perhatian
 
-Kaca gelap transparan dengan ikon jam di lingkaran merah, label kecil `#FFB4AB`, judul putih, dan panah putih. Muncul hanya bila ada servis lewat 3 hari. Mengetuk kartu membuka daftar antrean.
+Kaca frosted gelap dengan ikon jam di lingkaran merah, label kecil `#FFDAD6`, judul putih, dan panah putih. Muncul hanya bila ada servis lewat 3 hari. Mengetuk kartu membuka daftar antrean.
 
 ### Dock
 
-- Kapsul kaca gelap transparan, tinggi 64, tab aktif berupa pil putih dengan ikon merah dan label tinta.
+- Kapsul frosted gelap, tinggi 64, tab aktif berupa pil putih dengan ikon merah dan label tinta.
 - Tab non-aktif hanya ikon putih 72%.
 - Tombol "Servis baru" berupa lingkaran merah 46 px di ujung kanan.
 - Tooltip dan label semantik untuk setiap aksi.
@@ -113,7 +113,7 @@ Kaca gelap transparan dengan ikon jam di lingkaran merah, label kecil `#FFB4AB`,
 
 ## Susunan layar
 
-**Beranda.** Sapaan kecil, judul "Servis hari ini" dua baris, ikon konter bulat di kanan. Kartu putih berisi antrean berikutnya, tanggal, pill "Hari ini", dan tombol plus merah. Tiga kartu ringkasan: masuk, selesai, pendapatan. Kartu perhatian kaca gelap bila ada servis lewat 3 hari. Bagian "Servis terbaru" dengan tautan "Lihat semua" dan empat kartu servis. Dock kaca gelap transparan di bawah.
+**Beranda.** Sapaan kecil, judul "Servis hari ini" dua baris, ikon konter bulat di kanan. Kartu putih berisi antrean berikutnya, tanggal, pill "Hari ini", dan tombol plus merah. Tiga kartu ringkasan: masuk, selesai, pendapatan. Kartu perhatian frosted gelap bila ada servis lewat 3 hari. Bagian "Servis terbaru" dengan tautan "Lihat semua" dan empat kartu servis. Dock frosted gelap di bawah.
 
 **Antrean.** Kolom pencarian putih, baris chip filter (aktif gelap, non-aktif putih), daftar `ServiceCard`, tarik untuk muat ulang.
 

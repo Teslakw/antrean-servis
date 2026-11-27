@@ -13,11 +13,11 @@ const Color outline = Color(0xFFE5E7EB);
 const Color surface = Color(0xFFFFFFFF);
 const Color surfaceSubtle = Color(0xFFF6F7F9);
 
-/// Kaca gelap transparan: hanya untuk dock dan kartu perhatian.
-const Color dockTint = Color(0xB318191D);
-const Color dockBorder = Color(0x33FFFFFF);
-const Color attentionTint = Color(0xD918191D);
-const Color attentionBorder = Color(0x26FFFFFF);
+/// Kaca gelap frosted: gradien transparan dengan blur tebal.
+const List<Color> dockGradient = [Color(0xA618191D), Color(0x8018191D)];
+const List<Color> attentionGradient = [Color(0xBF18191D), Color(0x9918191D)];
+const Color dockBorder = Color(0x40FFFFFF);
+const Color attentionBorder = Color(0x30FFFFFF);
 
 const List<BoxShadow> cardShadows = [
   BoxShadow(

@@ -365,10 +365,14 @@ class _AttentionCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassSurface(
-      tintColor: attentionTint,
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: attentionGradient,
+      ),
       borderColor: attentionBorder,
       borderRadius: BorderRadius.circular(24),
-      blurSigma: 24,
+      blurSigma: 30,
       shadows: cardShadows,
       child: Material(
         color: Colors.transparent,
@@ -400,7 +404,7 @@ class _AttentionCard extends StatelessWidget {
                       const Text(
                         'PERLU TINDAKAN',
                         style: TextStyle(
-                          color: Color(0xFFFFB4AB),
+                          color: Color(0xFFFFDAD6),
                           fontSize: 10,
                           fontWeight: FontWeight.w700,
                           letterSpacing: 1.0,
@@ -422,7 +426,7 @@ class _AttentionCard extends StatelessWidget {
                       Text(
                         'Buka antrean untuk cek',
                         style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.68),
+                          color: Colors.white.withValues(alpha: 0.85),
                           fontSize: 12,
                           fontWeight: FontWeight.w500,
                         ),

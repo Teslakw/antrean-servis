@@ -82,10 +82,14 @@ class _FloatingGlassDock extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GlassSurface(
-      tintColor: dockTint,
+      gradient: const LinearGradient(
+        begin: Alignment.topLeft,
+        end: Alignment.bottomRight,
+        colors: dockGradient,
+      ),
       borderColor: dockBorder,
       borderRadius: BorderRadius.circular(28),
-      blurSigma: 30,
+      blurSigma: 40,
       shadows: dockShadows,
       padding: const EdgeInsets.all(8),
       child: Row(
@@ -132,7 +136,7 @@ class _DockTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final inactiveColor = Colors.white.withValues(alpha: 0.72);
+    final inactiveColor = Colors.white.withValues(alpha: 0.92);
 
     return Semantics(
       button: true,
