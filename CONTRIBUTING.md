@@ -9,7 +9,9 @@ Baru pertama kali? Pasang lingkungan lebih dulu lewat `docs/SETUP.md`, lalu kemb
 3. Buat branch dari `main`: `git checkout -b 3-daftar-antrean`.
 4. Kerjakan, lalu jalankan `flutter analyze` dan `flutter test`.
 5. Push, buka pull request, isi template, tulis `Closes #3`.
-6. Minta review minimal satu anggota lain. Setelah disetujui, merge.
+6. Tunggu Review gate memberi label `lulus`.
+7. Minta review minimal satu anggota lain. Setelah disetujui, merge.
+8. Baru ambil tiket berikutnya.
 
 ## Commit
 
@@ -54,6 +56,8 @@ Reviewer memeriksa empat hal:
 | `mangde` | Tiket untuk Mangde |
 | `mahesa` | Tiket untuk Mahesa |
 | `tahap-1` sampai `tahap-4` | Urutan pengerjaan |
+| `lulus` | Pull request lolos Review gate |
+| `revisi` | Pull request belum lolos Review gate |
 
 ## Aturan yang sering terlupa
 

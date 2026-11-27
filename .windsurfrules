@@ -1,0 +1,1 @@
+Baca AGENTS.md di root repo. Untuk sesi pertama, baca docs/team/START-HERE.md, tanyakan anggota (Mangde, Mahesa, Teslakw), baca profilnya, lalu jalankan scripts/check-ticket.ps1 sebelum menulis kode. Jangan mengerjakan tiket blocked dan jangan lanjut tiket berikutnya sebelum PR sebelumnya lulus Review gate.

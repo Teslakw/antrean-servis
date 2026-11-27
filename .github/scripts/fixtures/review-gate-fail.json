@@ -1,0 +1,24 @@
+{
+  "pull": {
+    "number": 98,
+    "body": "## Ringkasan\n\nBelum diisi.\n\n## Cara menguji\n\nBelum diisi.\n",
+    "additions": 30,
+    "deletions": 2,
+    "draft": false
+  },
+  "files": [
+    { "filename": "lib/services/whatsapp_service.dart" },
+    { "filename": "lib/screens/home_screen.dart" }
+  ],
+  "issue": {
+    "number": 10,
+    "state": "open",
+    "labels": [{ "name": "mahesa" }],
+    "body": "**PIC:** Mahesa · **Tahap:** 3 · **Peran:** BE pendukung · **Tergantung:** #5"
+  },
+  "dependencies": [
+    { "number": 5, "state": "open" }
+  ],
+  "analyze": "success",
+  "test": "failure"
+}

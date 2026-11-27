@@ -1,0 +1,49 @@
+{
+  "areas": {
+    "owner": [
+      "lib/screens/",
+      "lib/widgets/",
+      "lib/core/app_theme.dart",
+      "lib/core/formatters.dart",
+      ".github/",
+      "scripts/"
+    ],
+    "mangde": [
+      "lib/models/",
+      "lib/data/",
+      "lib/providers/",
+      "lib/core/validators.dart",
+      "lib/core/queue_code.dart",
+      "lib/main.dart",
+      "test/",
+      "pubspec.yaml",
+      "pubspec.lock"
+    ],
+    "mahesa": [
+      "lib/services/",
+      "lib/screens/service_detail_screen.dart",
+      "android/app/src/main/AndroidManifest.xml",
+      "test/",
+      "pubspec.yaml",
+      "pubspec.lock"
+    ]
+  },
+  "everyone": [
+    "docs/",
+    "README.md",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md",
+    ".windsurfrules",
+    ".cursor/"
+  ],
+  "sensitive": [
+    ".env",
+    "local.properties",
+    "key.properties",
+    "google-services.json",
+    ".jks",
+    ".keystore"
+  ],
+  "maxChangedLines": 400
+}

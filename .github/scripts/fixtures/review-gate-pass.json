@@ -1,0 +1,22 @@
+{
+  "pull": {
+    "number": 99,
+    "body": "## Ringkasan\n\nMenambahkan penyimpanan sqflite dan transaksi nomor antrean.\n\nCloses #6\n\n## Cara menguji\n\n1. Jalankan flutter test.\n2. Simpan tiga servis, pastikan nomor berurutan.\n",
+    "additions": 120,
+    "deletions": 10,
+    "draft": false
+  },
+  "files": [
+    { "filename": "lib/data/service_dao.dart" },
+    { "filename": "test/data/service_dao_test.dart" }
+  ],
+  "issue": {
+    "number": 6,
+    "state": "open",
+    "labels": [{ "name": "mangde" }],
+    "body": "**PIC:** Mangde · **Tahap:** 1 · **Peran:** BE inti · **Tergantung:** tidak ada"
+  },
+  "dependencies": [],
+  "analyze": "success",
+  "test": "success"
+}

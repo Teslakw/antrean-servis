@@ -77,7 +77,9 @@ Contoh kalimat yang salah:
 4. `flutter analyze` dan `flutter test`.
 5. Commit dengan pesan `feat:`, `fix:`, `docs:`, atau `test:`.
 6. Push, buka pull request, tulis `Closes #<nomor>`.
-7. Minta review minimal satu anggota lain.
+7. Tunggu Review gate memberi label `lulus`.
+8. Minta review manusia, lalu merge.
+9. Baru ambil tiket berikutnya lewat `next-ticket.ps1`.
 
 ## Batasan
 
@@ -96,6 +98,17 @@ Contoh kalimat yang salah:
 - Perilaku baru punya test, atau alasannya ditulis kalau diuji manual.
 - Dokumen terkait diperbarui bila kontrak, data, atau desain berubah.
 - Pull request berisi cara menguji.
+
+## Gerbang review
+
+Setiap pull request diperiksa otomatis oleh workflow `Review gate`. Hasilnya berupa komentar dan label.
+
+- `lulus`: semua pemeriksaan lolos. Lanjut minta review manusia, lalu merge.
+- `revisi`: ada yang belum lolos. Baca tabel di komentar, perbaiki, lalu push lagi.
+
+Jangan menyarankan tiket berikutnya sebelum PR mendapat label `lulus` dan di-merge. Aturan lengkap ada di `docs/team/REVIEW-GATE.md`.
+
+Kalau gate menolak karena file di luar area, jangan memaksakan. Pindahkan perubahan ke branch orang yang berhak, atau minta pemilik file mengerjakannya.
 
 ## Cara menguji
 
