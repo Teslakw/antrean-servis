@@ -7,6 +7,7 @@
       "lib/screens/notifications_screen.dart",
       "lib/screens/profile_screen.dart",
       "lib/screens/search_screen.dart",
+      "lib/screens/splash_screen.dart",
       "lib/widgets/",
       "lib/app.dart",
       "lib/main.dart",

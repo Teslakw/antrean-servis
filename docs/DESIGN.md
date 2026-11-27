@@ -139,6 +139,8 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 ## Susunan layar
 
+**Splash.** Latar canvas, logo launcher 96 px di tengah, ring tipis yang membesar dan memudar, teks Brave Service muncul setelah logo. Animasi total sekitar 2,4 detik. Logo tidak fade dari transparan; cukup scale dari 0,68 ke 1 agar tidak berkedip. Ketuk di mana saja untuk lewati. Splash native memakai warna canvas yang sama.
+
 **Beranda.** Header: gear di kiri, logo Brave Service dan nama di tengah, lonceng notifikasi di kanan. Ikon profil ada di navigasi bawah, bukan di header. Di bawahnya tanggal hari ini, bukan sapaan, lalu judul "Servis hari ini". Kartu foto workshop dengan pil "Workshop". Di bawahnya kartu putih antrean berikutnya yang menumpuk: nomor, tombol plus hitam, tanggal, pill "Hari ini", dan tiga angka ringkasan. Baris chip Semua, Laptop, HP, Lewat dengan thumbnail perangkat. Banner foto bengkel berisi status perhatian dan tautan cek. Bagian "Servis terbaru" berupa carousel kartu berfoto perangkat. Dock kaca terang dengan plus di tengah.
 
 **Notifikasi.** Halaman penuh berisi daftar servis lewat 3 hari, dibuka dari lonceng di header. Keadaan kosong menjelaskan belum ada notifikasi.
@@ -164,7 +166,7 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 ## Gerak
 
-Tab dock berubah dalam 180 ms. Chip kategori berubah dalam 180 ms. Tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
+Tab dock berubah dalam 180 ms. Chip kategori berubah dalam 180 ms. Splash memakai animasi logo dan teks sekitar 2,4 detik, termasuk pengecualian yang disengaja. Selain splash, tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
 
 ## Aksesibilitas
 

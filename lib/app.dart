@@ -10,6 +10,7 @@ import 'screens/profile_screen.dart';
 import 'screens/queue_list_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/service_form_screen.dart';
+import 'screens/splash_screen.dart';
 
 class AntreanServisApp extends StatelessWidget {
   const AntreanServisApp({super.key});
@@ -20,7 +21,33 @@ class AntreanServisApp extends StatelessWidget {
       title: 'Brave Service',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const RootShell(),
+      home: const _SplashGate(),
+    );
+  }
+}
+
+class _SplashGate extends StatefulWidget {
+  const _SplashGate();
+
+  @override
+  State<_SplashGate> createState() => _SplashGateState();
+}
+
+class _SplashGateState extends State<_SplashGate> {
+  bool _showSplash = true;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedSwitcher(
+      duration: const Duration(milliseconds: 320),
+      switchInCurve: Curves.easeOutCubic,
+      switchOutCurve: Curves.easeInCubic,
+      child: _showSplash
+          ? SplashScreen(
+              key: const ValueKey('splash'),
+              onFinished: () => setState(() => _showSplash = false),
+            )
+          : const RootShell(key: ValueKey('root')),
     );
   }
 }
