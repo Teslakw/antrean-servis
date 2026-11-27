@@ -282,13 +282,15 @@ void main() {
             home: HomeScreen(
               onSeeAll: () {},
               onNewService: () {},
+              onOpenNotifications: () {},
+              onOpenProfile: () {},
             ),
           ),
         ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Servis hari ini'), findsOneWidget);
+      expect(find.text('Brave Service'), findsOneWidget);
       expect(find.text('Masuk'), findsOneWidget);
       expect(find.text('Pendapatan'), findsOneWidget);
       expect(find.text('SRV-007'), findsOneWidget);

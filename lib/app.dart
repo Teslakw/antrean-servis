@@ -2,14 +2,13 @@ import 'dart:math' as math;
 import 'dart:ui' show BlurStyle, ImageFilter, MaskFilter;
 
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 
 import 'core/app_theme.dart';
-import 'models/enums.dart';
-import 'providers/service_provider.dart';
 import 'screens/home_screen.dart';
+import 'screens/notifications_screen.dart';
+import 'screens/profile_screen.dart';
 import 'screens/queue_list_screen.dart';
-import 'screens/service_detail_screen.dart';
+import 'screens/search_screen.dart';
 import 'screens/service_form_screen.dart';
 
 class AntreanServisApp extends StatelessWidget {
@@ -42,212 +41,66 @@ class _RootShellState extends State<RootShell> {
     );
   }
 
-  void _openDetail(int serviceId) {
+  void _openNotifications() {
     Navigator.of(context).push<void>(
-      MaterialPageRoute(
-        builder: (_) => ServiceDetailScreen(serviceId: serviceId),
-      ),
+      MaterialPageRoute(builder: (_) => const NotificationsScreen()),
     );
   }
 
-  void _showNotifications() {
-    final provider = context.read<ServiceProvider>();
-    final now = DateTime.now();
-    final overdue = provider.recent
-        .where((service) => service.isOverdue(now))
-        .toList(growable: false);
-
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: surface,
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(
-                  'Notifikasi',
-                  style: Theme.of(context).textTheme.headlineSmall,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  overdue.isEmpty
-                      ? 'Tidak ada servis lewat 3 hari.'
-                      : '${overdue.length} servis perlu dicek.',
-                  style: const TextStyle(color: muted, fontSize: 13),
-                ),
-                const SizedBox(height: 12),
-                if (overdue.isEmpty)
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 28),
-                    child: Column(
-                      children: [
-                        Container(
-                          width: 52,
-                          height: 52,
-                          decoration: const BoxDecoration(
-                            color: accentSoft,
-                            shape: BoxShape.circle,
-                          ),
-                          child: const Icon(
-                            Icons.notifications_none_rounded,
-                            color: primary,
-                            size: 24,
-                          ),
-                        ),
-                        const SizedBox(height: 10),
-                        const Text(
-                          'Belum ada notifikasi baru.',
-                          style: TextStyle(
-                            color: muted,
-                            fontSize: 13,
-                          ),
-                        ),
-                      ],
-                    ),
-                  )
-                else
-                  for (final service in overdue)
-                    ListTile(
-                      contentPadding: EdgeInsets.zero,
-                      leading: Container(
-                        width: 42,
-                        height: 42,
-                        decoration: BoxDecoration(
-                          color: accentSoft,
-                          borderRadius: BorderRadius.circular(12),
-                        ),
-                        child: Icon(
-                          service.deviceType == DeviceType.laptop
-                              ? Icons.laptop_mac_outlined
-                              : Icons.smartphone_outlined,
-                          color: primary,
-                          size: 20,
-                        ),
-                      ),
-                      title: Text(
-                        '${service.queueCode} · ${service.customerName}',
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          color: ink,
-                          fontSize: 14,
-                          fontWeight: FontWeight.w600,
-                        ),
-                      ),
-                      subtitle: Text(
-                        'Lewat ${service.daysSinceDateIn(now)} hari',
-                        style: const TextStyle(color: muted, fontSize: 12),
-                      ),
-                      trailing: const Icon(
-                        Icons.chevron_right_rounded,
-                        color: muted,
-                      ),
-                      onTap: () {
-                        Navigator.of(sheetContext).pop();
-                        _openDetail(service.id);
-                      },
-                    ),
-              ],
-            ),
-          ),
-        );
-      },
+  void _openProfile() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const ProfileScreen()),
     );
   }
 
-  void _showProfile() {
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: surface,
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (sheetContext) {
-        return SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Row(
-                  children: [
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12),
-                      child: Image.asset(
-                        'assets/images/logo-brave.png',
-                        width: 42,
-                        height: 42,
-                      ),
-                    ),
-                    const SizedBox(width: 12),
-                    Text(
-                      'Brave Service',
-                      style: Theme.of(context).textTheme.titleLarge,
-                    ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                const Text(
-                  'Aplikasi pencatatan antrean servis laptop dan HP. Data tersimpan lokal di perangkat.',
-                  style: TextStyle(color: muted, fontSize: 13, height: 1.5),
-                ),
-                const SizedBox(height: 16),
-                const Divider(),
-                const ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.info_outline_rounded, color: muted),
-                  title: Text('Versi', style: TextStyle(fontSize: 13)),
-                  trailing: Text(
-                    '0.1.0',
-                    style: TextStyle(color: muted, fontSize: 12),
-                  ),
-                ),
-                const ListTile(
-                  contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.photo_outlined, color: muted),
-                  title: Text('Foto', style: TextStyle(fontSize: 13)),
-                  trailing: Text(
-                    'Unsplash',
-                    style: TextStyle(color: muted, fontSize: 12),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        );
-      },
+  void _openSearch() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const SearchScreen()),
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final provider = context.watch<ServiceProvider>();
-    final hasOverdue =
-        provider.recent.any((service) => service.isOverdue(DateTime.now()));
-
     final screens = <Widget>[
       HomeScreen(
         onSeeAll: () => setState(() => _index = 1),
         onNewService: _openForm,
+        onOpenNotifications: _openNotifications,
+        onOpenProfile: _openProfile,
       ),
       const QueueListScreen(),
     ];
 
     return Scaffold(
       extendBody: true,
-      body: ColoredBox(
-        color: canvas,
-        child: IndexedStack(index: _index, children: screens),
+      body: Stack(
+        fit: StackFit.expand,
+        children: [
+          ColoredBox(
+            color: canvas,
+            child: IndexedStack(index: _index, children: screens),
+          ),
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 140,
+            child: IgnorePointer(
+              child: DecoratedBox(
+                decoration: BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.bottomCenter,
+                    end: Alignment.topCenter,
+                    colors: [
+                      canvas,
+                      canvas.withValues(alpha: 0),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
       bottomNavigationBar: SafeArea(
         top: false,
@@ -257,9 +110,8 @@ class _RootShellState extends State<RootShell> {
             selectedIndex: _index,
             onSelect: (value) => setState(() => _index = value),
             onNewService: _openForm,
-            onNotifications: _showNotifications,
-            onProfile: _showProfile,
-            hasOverdue: hasOverdue,
+            onSearch: _openSearch,
+            onProfile: _openProfile,
           ),
         ),
       ),
@@ -272,17 +124,15 @@ class _BottomNav extends StatelessWidget {
     required this.selectedIndex,
     required this.onSelect,
     required this.onNewService,
-    required this.onNotifications,
+    required this.onSearch,
     required this.onProfile,
-    required this.hasOverdue,
   });
 
   final int selectedIndex;
   final ValueChanged<int> onSelect;
   final VoidCallback onNewService;
-  final VoidCallback onNotifications;
+  final VoidCallback onSearch;
   final VoidCallback onProfile;
-  final bool hasOverdue;
 
   @override
   Widget build(BuildContext context) {
@@ -349,10 +199,9 @@ class _BottomNav extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                             children: [
                               _NavIcon(
-                                icon: Icons.notifications_none_rounded,
-                                tooltip: 'Notifikasi',
-                                onTap: onNotifications,
-                                hasDot: hasOverdue,
+                                icon: Icons.search_rounded,
+                                tooltip: 'Cari',
+                                onTap: onSearch,
                               ),
                               _NavIcon(
                                 icon: Icons.person_outline_rounded,
@@ -395,7 +244,6 @@ class _NavIcon extends StatelessWidget {
     required this.onTap,
     this.selectedIcon,
     this.selected = false,
-    this.hasDot = false,
   });
 
   final IconData icon;
@@ -403,7 +251,6 @@ class _NavIcon extends StatelessWidget {
   final String tooltip;
   final VoidCallback onTap;
   final bool selected;
-  final bool hasDot;
 
   @override
   Widget build(BuildContext context) {
@@ -429,20 +276,6 @@ class _NavIcon extends StatelessWidget {
                     size: 22,
                     color: selected ? primary : muted,
                   ),
-                  if (hasDot)
-                    Positioned(
-                      top: 11,
-                      right: 12,
-                      child: Container(
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFB3261E),
-                          shape: BoxShape.circle,
-                          border: Border.all(color: surface, width: 1.2),
-                        ),
-                      ),
-                    ),
                   Positioned(
                     bottom: 7,
                     child: Container(

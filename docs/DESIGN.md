@@ -127,7 +127,7 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 - Ikon aktif berwarna hitam dengan titik kecil di bawahnya. Ikon non-aktif redup.
 - Tombol "Servis baru" berupa lingkaran hitam 54 px di tengah, dengan cincin putih dan animasi shine monokrom yang berputar 4 detik.
 - Animasi shine berhenti saat pengaturan kurangi gerak aktif.
-- Ikon Beranda dan Antrean berpindah tab. Ikon Notifikasi membuka sheet servis lewat 3 hari. Ikon Profil membuka sheet info aplikasi.
+- Ikon Beranda dan Antrean berpindah tab. Ikon Cari membuka halaman pencarian. Ikon Profil membuka halaman profil. Lonceng di header membuka halaman Notifikasi.
 - Semua ikon memakai outline Material dan punya tooltip serta label semantik.
 
 ### Tombol
@@ -139,7 +139,13 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 ## Susunan layar
 
-**Beranda.** Baris brand: logo Brave Service, tulisan "Brave Service", dan tombol cari dengan ikon garis tipis. Sapaan dan judul satu baris "Servis hari ini". Kartu foto workshop dengan pil "Workshop". Di bawahnya kartu putih antrean berikutnya yang menumpuk: nomor, tombol plus hitam, tanggal, pill "Hari ini", dan tiga angka ringkasan. Baris chip Semua, Laptop, HP, Lewat dengan thumbnail perangkat. Banner foto bengkel berisi status perhatian dan tautan cek. Bagian "Servis terbaru" berupa carousel kartu berfoto perangkat. Dock kaca terang dengan plus di tengah.
+**Beranda.** Header: gear di kiri, logo Brave Service dan nama di tengah, lonceng notifikasi dan avatar di kanan. Di bawahnya tanggal hari ini, bukan sapaan, lalu judul "Servis hari ini". Kartu foto workshop dengan pil "Workshop". Di bawahnya kartu putih antrean berikutnya yang menumpuk: nomor, tombol plus hitam, tanggal, pill "Hari ini", dan tiga angka ringkasan. Baris chip Semua, Laptop, HP, Lewat dengan thumbnail perangkat. Banner foto bengkel berisi status perhatian dan tautan cek. Bagian "Servis terbaru" berupa carousel kartu berfoto perangkat. Dock kaca terang dengan plus di tengah.
+
+**Notifikasi.** Halaman penuh berisi daftar servis lewat 3 hari, dibuka dari lonceng di header. Keadaan kosong menjelaskan belum ada notifikasi.
+
+**Profil.** Halaman penuh berisi logo, nama Brave Service, versi, penyimpanan lokal, dan sumber foto. Dibuka dari ikon profil di header atau dock.
+
+**Cari.** Halaman penuh dengan field pencarian autofocus, hasil nama atau nomor antrean, dan keadaan kosong. Dibuka dari ikon Cari di dock.
 
 **Antrean.** Kolom pencarian putih, baris chip filter (aktif gelap, non-aktif putih), daftar `ServiceCard`, tarik untuk muat ulang.
 
