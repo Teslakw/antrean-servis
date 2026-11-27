@@ -36,6 +36,8 @@ Aplikasi Flutter untuk mencatat antrean servis laptop dan HP di satu konter. Dat
 | Melacak alur layer dan file | `docs/ARCHITECTURE.md` |
 | Mulai berkontribusi | `CONTRIBUTING.md` |
 | Melihat urutan tiket dan ketergantungan | `docs/BACKLOG.md` |
+| Mengerjakan tiket sebagai anggota tim | `docs/team/README.md`, lalu profil di `docs/team/` |
+| Menjadi AI pendamping anggota | `docs/team/AI-GUIDE.md` |
 | Memasang atau memperbaiki toolchain | `docs/SETUP.md` |
 
 ## Area file per orang
@@ -51,6 +53,8 @@ Kalau perubahan harus menyentuh file di luar area sendiri, tulis komentar di tik
 ## Untuk agen AI
 
 - Mulai dari tiket: `gh issue view <nomor>`. Body tiket memuat konteks, file yang disentuh, dan kriteria selesai.
+- Sebelum menulis kode, baca `docs/team/AI-GUIDE.md` dan profil anggota yang mengerjakan.
+- Kalau tiket berlabel `blocked` atau prasyaratnya belum tertutup, berhenti dan jelaskan tiket mana yang harus selesai dulu.
 - Kerjakan hanya isi tiket. Kalau menemukan kebutuhan di luar tiket, buka issue baru dan lanjutkan tiket sekarang.
 - `PlaceholderView` adalah penanda sementara. Hapus saat layar terkait sudah jadi.
 - Jangan menambah dependensi baru tanpa menulis alasannya di tiket.

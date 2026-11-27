@@ -50,6 +50,10 @@ Reviewer memeriksa empat hal:
 | `blocked` | Menunggu tiket lain |
 | `bug` | Perilaku salah |
 | `docs` | Dokumentasi |
+| `owner` | Tiket untuk Teslakw |
+| `mangde` | Tiket untuk Mangde |
+| `mahesa` | Tiket untuk Mahesa |
+| `tahap-1` sampai `tahap-4` | Urutan pengerjaan |
 
 ## Aturan yang sering terlupa
 

@@ -33,6 +33,7 @@ flutter build apk --release
 | [docs/TESTING.md](docs/TESTING.md) | Daftar uji dan checklist manual |
 | [docs/DECISIONS.md](docs/DECISIONS.md) | Alasan keputusan teknis |
 | [docs/BACKLOG.md](docs/BACKLOG.md) | Ringkasan tiket dan urutannya |
+| [docs/team/README.md](docs/team/README.md) | Pembagian tiket per orang dan urutan pengerjaan |
 | [docs/SETUP.md](docs/SETUP.md) | Versi toolchain dan cara memasang lingkungan |
 | [AGENTS.md](AGENTS.md) | Aturan kerja untuk agen AI |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur branch, commit, pull request |

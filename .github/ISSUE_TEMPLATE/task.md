@@ -6,6 +6,9 @@ labels: ''
 assignees: ''
 ---
 
+**PIC:** · **Tahap:** · **Peran:** · **Tergantung:**
+**Profil AI:** `docs/team/<nama>.md`
+
 ## Tujuan
 
 <!-- Satu kalimat. Apa yang bisa dilakukan pengguna setelah tiket ini selesai? -->

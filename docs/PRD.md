@@ -227,7 +227,7 @@ Daftar uji otomatis dan manual ada di `docs/TESTING.md`. Setiap tiket menyebut u
 
 ## 15. Cara kerja dan pembagian
 
-Tiga orang. Satu orang memegang seluruh tampilan supaya konsisten, dua orang memegang data dan integrasi.
+Tiga orang. Satu orang memegang seluruh tampilan supaya konsisten, dua orang memegang data dan integrasi. Nama, tiket per orang, dan urutan tahap ada di `docs/team/README.md`. Panduan AI untuk masing-masing anggota ada di `docs/team/AI-GUIDE.md`.
 
 | Peran | Isi | Tiket |
 |---|---|---|
