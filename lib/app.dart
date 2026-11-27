@@ -73,34 +73,9 @@ class _RootShellState extends State<RootShell> {
 
     return Scaffold(
       extendBody: true,
-      body: Stack(
-        fit: StackFit.expand,
-        children: [
-          ColoredBox(
-            color: canvas,
-            child: IndexedStack(index: _index, children: screens),
-          ),
-          Positioned(
-            left: 0,
-            right: 0,
-            bottom: 0,
-            height: 140,
-            child: IgnorePointer(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  gradient: LinearGradient(
-                    begin: Alignment.bottomCenter,
-                    end: Alignment.topCenter,
-                    colors: [
-                      canvas,
-                      canvas.withValues(alpha: 0),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-          ),
-        ],
+      body: ColoredBox(
+        color: canvas,
+        child: IndexedStack(index: _index, children: screens),
       ),
       bottomNavigationBar: SafeArea(
         top: false,
@@ -159,7 +134,7 @@ class _BottomNav extends StatelessWidget {
             child: ClipPath(
               clipper: const _NavBarClipper(),
               child: BackdropFilter(
-                filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+                filter: ImageFilter.blur(sigmaX: 40, sigmaY: 40),
                 child: DecoratedBox(
                   decoration: const BoxDecoration(
                     gradient: LinearGradient(
