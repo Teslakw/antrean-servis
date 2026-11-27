@@ -245,6 +245,7 @@ void main() {
           data: const MediaQueryData(
             size: Size(360, 780),
             textScaler: TextScaler.linear(1.3),
+            disableAnimations: true,
           ),
           child: ChangeNotifierProvider(
             create: (_) =>

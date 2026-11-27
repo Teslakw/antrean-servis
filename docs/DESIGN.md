@@ -115,15 +115,18 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 ### Logo
 
-- `assets/images/logo-brave.png`: kotak hitam membulat dengan huruf B putih.
-- Dipakai di header (30 px), sheet Profil (42 px), dan ikon launcher Android.
+- `assets/images/logo-brave.png`: varian terang, huruf B hitam dengan bilah diagonal putih, latar transparan. Dipakai di header (30 px) dan sheet Profil (42 px).
+- `assets/images/logo-brave-dark.png`: varian gelap, huruf B putih dengan bilah hitam bergaris putih, latar transparan.
+- `assets/images/logo-brave-launcher.png`: komposisi kotak hitam membulat dengan varian gelap untuk ikon Android.
 - Nama aplikasi: Brave Service.
+- Logo dibuat ulang sebagai vektor lokal; tidak memakai gambar dari jaringan.
 
 ### Dock
 
 - Satu bar kaca terang dengan lekuk tengah, tinggi 64, memuat empat ikon outline.
 - Ikon aktif berwarna hitam dengan titik kecil di bawahnya. Ikon non-aktif redup.
-- Tombol "Servis baru" berupa lingkaran hitam 54 px di tengah, dengan cincin putih dan bayangan lembut.
+- Tombol "Servis baru" berupa lingkaran hitam 54 px di tengah, dengan cincin putih dan animasi shine monokrom yang berputar 4 detik.
+- Animasi shine berhenti saat pengaturan kurangi gerak aktif.
 - Ikon Beranda dan Antrean berpindah tab. Ikon Notifikasi membuka sheet servis lewat 3 hari. Ikon Profil membuka sheet info aplikasi.
 - Semua ikon memakai outline Material dan punya tooltip serta label semantik.
 
