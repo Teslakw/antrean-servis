@@ -2,11 +2,11 @@
 
 Tiga orang. Pembagian mengikuti layar. Setiap layar punya satu PIC, sementara komponen bersama dan lapisan data dipegang orang yang sudah ditentukan supaya tidak bentrok.
 
-| Nama | Fokus | Kekuatan | Tiket | Profil |
-|---|---|---|---|---|
-| Teslakw | Beranda, Daftar, Detail, komponen, nota PDF | Terbiasa Flutter dan UI | #1, #3, #4, #5, #11 | [teslakw.md](teslakw.md) |
-| Mangde | Lapisan data, integrasi, API | Kuat di logika dan struktur kode | #6, #7, #8, #9, #14 | [mangde.md](mangde.md) |
-| Mahesa | Form servis, WhatsApp, test, rilis | Bisa coding, GitHub masih baru | #2, #10, #12, #13 | [mahesa.md](mahesa.md) |
+| Nama | GitHub | Fokus | Kekuatan | Tiket | Profil |
+|---|---|---|---|---|---|
+| Teslakw | @Teslakw | Beranda, Daftar, Detail, komponen, nota PDF | Terbiasa Flutter dan UI | #1, #3, #4, #5, #11 | [teslakw.md](teslakw.md) |
+| Mangde | @PonMaplee | Lapisan data, integrasi, API | Kuat di logika dan struktur kode | #6, #7, #8, #9, #14 | [mangde.md](mangde.md) |
+| Mahesa | @kadekmahesa28 | Form servis, WhatsApp, test, rilis | Bisa coding, GitHub masih baru | #2, #10, #12, #13 | [mahesa.md](mahesa.md) |
 
 ## Fitur per layar
 

@@ -1,5 +1,8 @@
 # Profil: Mangde (BE inti)
 
+## GitHub
+@PonMaplee
+
 ## Kekuatan
 Kuat di logika dan struktur kode. Nyaman membaca kode orang lain dan mengurus database.
 
