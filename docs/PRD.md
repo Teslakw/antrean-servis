@@ -1,4 +1,4 @@
-# PRD: Aplikasi Antrean Servis Laptop dan HP
+# PRD: Brave Service (Aplikasi Antrean Servis Laptop dan HP)
 
 Versi 1.0 · 27 November 2026 · Flutter, Provider, sqflite
 

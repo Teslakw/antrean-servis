@@ -1,4 +1,4 @@
-# Antrean Servis
+# Brave Service
 
 Aplikasi Flutter untuk konter servis laptop dan HP. Mencatat perangkat masuk, memindahkan status pengerjaan, mengirim kabar lewat WhatsApp, dan menampilkan ringkasan harian. Data disimpan di perangkat, jadi aplikasi tetap jalan tanpa internet.
 

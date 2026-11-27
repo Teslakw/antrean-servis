@@ -255,7 +255,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Beranda'), findsWidgets);
+      expect(find.byTooltip('Beranda'), findsOneWidget);
       expect(find.byTooltip('Servis baru'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
@@ -287,7 +287,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Servis\nhari ini'), findsOneWidget);
+      expect(find.text('Servis hari ini'), findsOneWidget);
       expect(find.text('Masuk'), findsOneWidget);
       expect(find.text('Pendapatan'), findsOneWidget);
       expect(find.text('SRV-007'), findsOneWidget);

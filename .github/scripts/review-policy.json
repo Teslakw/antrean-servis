@@ -11,6 +11,8 @@
       "lib/services/receipt_service.dart",
       "test/widgets/",
       "assets/",
+      "android/app/src/main/AndroidManifest.xml",
+      "android/app/src/main/res/",
       "pubspec.yaml",
       "pubspec.lock",
       ".github/",

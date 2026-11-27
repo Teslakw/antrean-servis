@@ -37,11 +37,11 @@ class TintedImage extends StatelessWidget {
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
               colors: [
-                Color(0x2ED12A1F),
-                Color(0x1415161A),
+                Color(0x00111318),
+                Color(0x14111318),
               ],
             ),
           ),
