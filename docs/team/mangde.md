@@ -16,7 +16,7 @@ Kuat di logika dan struktur kode. Nyaman membaca kode orang lain dan mengurus da
 - Jangan menjelaskan dasar Dart kecuali diminta.
 
 ## Batas file
-`lib/models/`, `lib/data/`, `lib/providers/`, `lib/core/validators.dart`, `lib/core/queue_code.dart`, `lib/main.dart`, `lib/services/sync_service.dart`, `test/data/`, `pubspec.*`.
+`lib/models/`, `lib/data/`, `lib/providers/`, `lib/core/validators.dart`, `lib/core/queue_code.dart`, `lib/main.dart`, `lib/services/sync_service.dart`, `supabase/migrations/`, `test/`, `pubspec.*`.
 
 ## Tanggung jawab tambahan
 - Review pull request Mahesa, terutama yang menyentuh data.

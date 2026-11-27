@@ -63,19 +63,19 @@ Kalau tiket masih `blocked` atau belum berlabel `siap`, jangan buat branch. Kome
 
 ## Cara meminta bantuan AI
 
-Tempel salah satu prompt ini di chat AI, lalu ikuti instruksinya.
+Cara utama:
 
-**Teslakw**
+1. Jalankan `.\scripts\ai-brief.ps1 -Member <nama>`.
+2. Tempel seluruh output ke AI. Kalau AI punya terminal, suruh AI menjalankan perintah itu sendiri.
+3. AI wajib membaca file yang disebut di brief dan mengerjakan hanya tiket aktif. Kalau brief bilang belum ada tiket siap, jangan menulis kode.
 
-> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/teslakw.md`. Saya kerjakan tiket #3. Cek dulu apakah tiket ini masih `blocked` atau belum berlabel `siap`. Kalau belum boleh, jelaskan tiket mana yang harus selesai. Kalau boleh, jelaskan rencana teknis singkat, lalu bantu saya sampai pull request dibuka.
+Kalau AI tidak punya akses repo, tempel juga isi `AGENTS.md` dan `docs/team/AI-GUIDE.md`. Brief saja belum memuat seluruh aturan repo.
 
-**Mangde**
+Prompt singkat yang bisa ditempel setelah brief:
 
-> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/mangde.md`. Saya kerjakan tiket #6. Cek dulu apakah tiket ini masih `blocked` atau belum berlabel `siap`. Kalau belum boleh, jelaskan tiket mana yang harus selesai. Kalau boleh, jelaskan rencana teknis singkat, lalu bantu saya langkah demi langkah.
+> Baca brief yang saya tempel. Kerjakan hanya tiket aktif di brief. Cek prasyarat, jangan coding kalau belum boleh. Bimbing saya sampai pull request dibuka, dan jangan lanjut ke tiket berikutnya sebelum label `lulus`.
 
-**Mahesa**
-
-> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/mahesa.md`. Saya kerjakan tiket #2. Cek dulu apakah tiket ini masih `blocked` atau belum berlabel `siap`. Kalau belum boleh, jelaskan tiket mana yang harus selesai. Kalau boleh, jelaskan dengan bahasa sederhana, beri perintah yang bisa saya copy-paste, dan periksa hasilnya satu per satu.
+Profil yang dibaca AI: `docs/team/mangde.md`, `docs/team/mahesa.md`, atau `docs/team/teslakw.md`.
 
 ## Aturan kerja
 

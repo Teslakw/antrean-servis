@@ -10,8 +10,9 @@ Ikuti urutan ini sebelum menulis kode.
 2. Baca profil yang sesuai: `docs/team/mangde.md`, `docs/team/mahesa.md`, atau `docs/team/teslakw.md`.
 3. Baca `docs/team/AI-GUIDE.md`.
 4. Jalankan `.\scripts\next-ticket.ps1 -Member <nama>` untuk melihat tiket yang siap.
-5. Jalankan `.\scripts\check-ticket.ps1 <nomor>` untuk tiket yang dipilih.
-6. Peta ringkas semua tiket ada di issue [#30](https://github.com/Teslakw/antrean-servis/issues/30).
+5. Jalankan `.\scripts\ai-brief.ps1 -Member <nama>`, lalu tempel seluruh output ke AI. Kalau AI punya terminal, suruh AI menjalankan perintah itu sendiri.
+6. Jalankan `.\scripts\check-ticket.ps1 <nomor>` untuk tiket yang dipilih.
+7. Peta ringkas semua tiket ada di issue [#30](https://github.com/Teslakw/antrean-servis/issues/30).
 
 Kalau hasilnya `BELUM BOLEH DIMULAI`:
 

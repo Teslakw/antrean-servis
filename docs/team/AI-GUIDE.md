@@ -11,6 +11,16 @@ Dokumen ini dibaca AI sebelum membantu mengerjakan tiket. Tujuannya supaya penje
 
 Jangan menulis kode sebelum keempat langkah ini selesai.
 
+## Brief otomatis
+
+Cara tercepat supaya AI paham tiket:
+
+1. Manusia menjalankan `.\scripts\ai-brief.ps1 -Member <nama>`.
+2. Tempel seluruh output ke AI.
+3. Kalau AI punya terminal dan akses repo, suruh AI menjalankan perintah itu sendiri.
+
+Output berisi nama anggota, tiket aktif, branch, aturan kerja, dan body issue lengkap. Kalau tidak ada tiket siap, output hanya berisi daftar tiket yang menunggu; AI tidak boleh menulis kode.
+
 ## Cek tiket sebelum mulai
 
 Jalankan:

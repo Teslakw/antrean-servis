@@ -4,7 +4,7 @@ Aplikasi Flutter untuk mencatat antrean servis laptop dan HP di satu konter. Dat
 
 ## Baru membuka repo ini
 
-Baca `docs/team/START-HERE.md` sebelum menyentuh kode. Tanyakan anggota yang dibantu, baca profilnya di `docs/team/`, lalu jalankan `.\scripts\next-ticket.ps1` dan `.\scripts\check-ticket.ps1 <nomor>`.
+Baca `docs/team/START-HERE.md` sebelum menyentuh kode. Tanyakan anggota yang dibantu, baca profilnya di `docs/team/`, lalu jalankan `.\scripts\next-ticket.ps1`, `.\scripts\ai-brief.ps1`, dan `.\scripts\check-ticket.ps1 <nomor>`.
 
 Jangan menulis kode untuk tiket berlabel `blocked` atau belum berlabel `siap`. Setelah pull request dibuka, tunggu label `lulus` dari Review gate dan PR di-merge sebelum mengambil tiket berikutnya.
 
@@ -18,6 +18,7 @@ Jangan menulis kode untuk tiket berlabel `blocked` atau belum berlabel `siap`. S
 | `flutter test` | wajib lulus sebelum pull request |
 | `.\scripts\next-ticket.ps1 -Member <nama>` | melihat tiket yang siap |
 | `.\scripts\check-ticket.ps1 <nomor>` | memastikan tiket boleh dimulai |
+| `.\scripts\ai-brief.ps1 -Member <nama>` | membuat brief tiket siap tempel ke AI |
 | `flutter build apk --release` | membuat APK untuk tiket rilis |
 
 ## Aturan kerja
