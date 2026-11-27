@@ -24,10 +24,11 @@ Aturan keras: tiket berlabel `blocked` belum boleh dikerjakan. Sebelum mulai, bu
 ## Cara mengambil tiket
 
 1. Buka GitHub Issues, filter label nama Anda, misalnya `label:mangde`.
-2. Pilih tiket dengan label `tahap-1` lebih dulu. Jangan lompat ke tahap berikutnya.
-3. Tulis komentar "saya ambil tiket ini" supaya tidak dobel.
-4. Buat branch dengan nomor tiket, contoh `6-database-sqflite`.
-5. Kerjakan, lalu buka pull request yang menulis `Closes #6`.
+2. Jalankan `.\scripts\check-ticket.ps1 <nomor>` untuk memastikan tiket boleh dimulai.
+3. Pilih tiket dengan label `tahap-1` lebih dulu. Jangan lompat ke tahap berikutnya.
+4. Tulis komentar "saya ambil tiket ini" supaya tidak dobel.
+5. Buat branch dengan nomor tiket, contoh `6-database-sqflite`.
+6. Kerjakan, lalu buka pull request yang menulis `Closes #6`.
 
 Kalau tiket masih `blocked`, jangan buat branch. Komentar di tiket: "menunggu #6 selesai".
 

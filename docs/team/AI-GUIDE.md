@@ -16,6 +16,17 @@ Jangan menulis kode sebelum keempat langkah ini selesai.
 Jalankan:
 
 ```powershell
+.\scripts\check-ticket.ps1 <nomor>
+```
+
+Script ini membaca label dan baris **Tergantung**, lalu memeriksa status tiket prasyarat. Hasilnya salah satu:
+
+- `BOLEH DIMULAI`: lanjut buat branch.
+- `BELUM BOLEH DIMULAI`: berhenti, jelaskan tiket mana yang harus selesai.
+
+Pemeriksaan manual juga bisa:
+
+```powershell
 gh issue view <nomor> --repo Teslakw/antrean-servis --json number,title,state,labels,body
 ```
 
