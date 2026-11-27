@@ -13,9 +13,11 @@ const Color outline = Color(0xFFE5E7EB);
 const Color surface = Color(0xFFFFFFFF);
 const Color surfaceSubtle = Color(0xFFF6F7F9);
 
-/// Kaca hanya dipakai untuk bilah navigasi bawah.
-const Color dockTint = Color(0xF218191D);
-const Color dockBorder = Color(0x1FFFFFFF);
+/// Kaca gelap transparan: hanya untuk dock dan kartu perhatian.
+const Color dockTint = Color(0xB318191D);
+const Color dockBorder = Color(0x33FFFFFF);
+const Color attentionTint = Color(0xD918191D);
+const Color attentionBorder = Color(0x26FFFFFF);
 
 const List<BoxShadow> cardShadows = [
   BoxShadow(

@@ -5,6 +5,7 @@ import '../core/app_theme.dart';
 import '../core/formatters.dart';
 import '../models/daily_summary.dart';
 import '../providers/service_provider.dart';
+import '../widgets/glass_surface.dart';
 import '../widgets/service_card.dart';
 import '../widgets/state_views.dart';
 import 'service_detail_screen.dart';
@@ -363,15 +364,14 @@ class _AttentionCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        color: const Color(0xFF18191D),
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: cardShadows,
-      ),
+    return GlassSurface(
+      tintColor: attentionTint,
+      borderColor: attentionBorder,
+      borderRadius: BorderRadius.circular(24),
+      blurSigma: 24,
+      shadows: cardShadows,
       child: Material(
         color: Colors.transparent,
-        borderRadius: BorderRadius.circular(24),
         child: InkWell(
           onTap: onTap,
           borderRadius: BorderRadius.circular(24),
