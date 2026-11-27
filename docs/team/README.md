@@ -2,6 +2,8 @@
 
 Tiga orang. Pembagian mengikuti layar. Setiap layar punya satu PIC, sementara komponen bersama dan lapisan data dipegang orang yang sudah ditentukan supaya tidak bentrok.
 
+Baseline tampilan yang sudah disetujui ada di [UI-BRIEF.md](UI-BRIEF.md). Jangan mendesain ulang header, palet, atau Beranda tanpa persetujuan.
+
 | Nama | GitHub | Fokus | Kekuatan | Tiket | Profil |
 |---|---|---|---|---|---|
 | Teslakw | @Teslakw | Beranda, Daftar, Detail, komponen, nota PDF | Terbiasa Flutter dan UI | #1, #3, #4, #5, #11 | [teslakw.md](teslakw.md) |

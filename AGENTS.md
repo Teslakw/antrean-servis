@@ -39,6 +39,7 @@ Jangan menulis kode untuk tiket berlabel `blocked`. Setelah pull request dibuka,
 | Menyentuh field, tabel, status, atau ringkasan | `docs/DATA-MODEL.md` |
 | Menambah atau memakai method provider dan repository | `docs/CONTRACT.md` |
 | Menyentuh warna, tata letak, atau komponen | `docs/DESIGN.md` |
+| Menyentuh UI, header, atau navigasi | `docs/team/UI-BRIEF.md` |
 | Menulis atau menjalankan pengujian | `docs/TESTING.md` |
 | Menanyakan alasan keputusan teknis | `docs/DECISIONS.md` |
 | Melacak alur layer dan file | `docs/ARCHITECTURE.md` |

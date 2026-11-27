@@ -1,0 +1,70 @@
+# Brief UI Brave Service
+
+Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulang tanpa persetujuan pemilik repo.
+
+![Beranda Brave Service](screenshots/beranda.png)
+
+## Wajib diikuti
+
+- Nama aplikasi: **Brave Service**.
+- Palet monokrom: latar `#F4F5F7`, tinta `#111318`, redup `#666C75`, putih, garis `#E6E7EB`. Tidak ada ungu atau aksen warna lain.
+- Header: gear di kiri, logo Brave Service 44 px di tengah, lonceng notifikasi dan avatar di kanan.
+- Sapaan pagi/siang/sore/malam tidak dipakai. Di bawah header ada tanggal lengkap, lalu judul "Servis hari ini".
+- Navigasi bawah: satu bar kaca terang dengan lekuk tengah, empat ikon outline (Beranda, Antrean, Cari, Profil), dan plus hitam di tengah dengan shine monokrom.
+- Beranda memakai hero foto workshop, kartu antrean SRV-xxx, chip kategori bergambar, banner foto perhatian, dan carousel kartu servis.
+- Notifikasi, Profil, dan Cari adalah halaman penuh, bukan bottom sheet.
+- Cari memakai field autofocus dan ikon cari garis tipis.
+- Foto hanya dari `assets/images/`. Beri grayscale, jangan menambah foto pelanggan asli.
+
+## Jangan
+
+- Jangan mengubah header, palet, atau susunan Beranda tanpa tiket dan persetujuan.
+- Jangan menambah warna baru di luar `lib/core/app_theme.dart`.
+- Jangan memakai bottom sheet untuk Notifikasi atau Profil.
+- Jangan membuat komponen baru kalau `ServiceCard`, `FeaturedServiceCard`, `StatusBadge`, `OverdueBadge`, `SearchGlyph`, atau `TintedImage` sudah cukup.
+- Jangan push langsung ke `main`.
+- Jangan mengubah `docs/DESIGN.md` sendirian.
+
+## Aturan branch
+
+1. Tarik `main` terbaru:
+   ```powershell
+   git checkout main
+   git pull
+   ```
+2. Buat branch sendiri, jangan pakai branch orang lain:
+   ```powershell
+   git checkout -b feat/<nomor-tiket>-<slug>
+   ```
+   Contoh: `feat/3-daftar-antrean`, `fix/12-ringkasan-pendapatan`, `style/5-timeline`.
+3. Commit dengan awalan `feat:`, `fix:`, `style:`, `test:`, atau `docs:`.
+4. Push branch sendiri:
+   ```powershell
+   git push -u origin feat/3-daftar-antrean
+   ```
+5. Buka pull request ke `main`, tulis `Closes #<nomor>`.
+6. Tunggu Review gate memberi label `lulus`. Jangan minta merge sebelum lulus.
+7. Hanya pemilik repo yang merge. Setelah merge, hapus branch.
+
+Jangan pernah:
+- `git push origin main`
+- `git push --force`
+- mengerjakan dua tiket di satu branch
+
+## Checklist sebelum pull request UI
+
+- [ ] Bandingkan dengan `docs/team/screenshots/beranda.png`.
+- [ ] Header, palet, dan susunan tidak berubah tanpa tiket.
+- [ ] Tidak ada warna di luar tema.
+- [ ] `flutter analyze` bersih.
+- [ ] `flutter test` lulus.
+- [ ] Screenshot sebelum dan sesudah dilampirkan di PR.
+- [ ] Diuji di lebar 360 dan skala font 1,3.
+
+## Kalau butuh pola baru
+
+Buka issue dulu, jelaskan layar dan alasannya. Tunggu persetujuan sebelum menulis kode. Jangan mengubah UI yang sudah disetujui secara diam-diam.
+
+## Teks untuk grup
+
+> UI Brave Service sudah di-acc. Sebelum bikin layar, baca `docs/team/UI-BRIEF.md` dan lihat screenshot-nya. Jangan ubah header, palet, atau layout Beranda. Kerja di branch sendiri, PR ke `main`, tunggu label `lulus`, dan jangan push langsung ke `main`.

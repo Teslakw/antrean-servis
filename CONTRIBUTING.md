@@ -8,10 +8,12 @@ Baru pertama kali? Pasang lingkungan lebih dulu lewat `docs/SETUP.md`, lalu kemb
 2. Tulis komentar "saya ambil" supaya tidak dikerjakan dua orang.
 3. Buat branch dari `main`: `git checkout -b 3-daftar-antrean`.
 4. Kerjakan, lalu jalankan `flutter analyze` dan `flutter test`.
-5. Push, buka pull request, isi template, tulis `Closes #3`.
+5. Push branch sendiri, buka pull request, isi template, tulis `Closes #3`.
 6. Tunggu Review gate memberi label `lulus`.
 7. Minta review minimal satu anggota lain. Setelah disetujui, merge.
 8. Baru ambil tiket berikutnya.
+
+Jangan push langsung ke `main`. Jangan memakai branch orang lain. Untuk pekerjaan UI, baca `docs/team/UI-BRIEF.md` lebih dulu.
 
 ## Commit
 
