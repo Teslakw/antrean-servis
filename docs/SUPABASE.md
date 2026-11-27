@@ -2,6 +2,22 @@
 
 Dokumen ini hanya untuk **setup awal**. Belum ada sinkronisasi, belum ada layar login, dan belum ada repository Supabase. Aplikasi tetap memakai data lokal supaya syarat "tersimpan lokal" pada tugas terpenuhi.
 
+## Proyek yang dipakai
+
+| Item | Nilai |
+|---|---|
+| Nama | `brave-service` |
+| Ref | `mnvaeiooauuvarfjnjrj` |
+| Region | `ap-southeast-1` (Singapore) |
+| Status | active |
+| Migrasi | `init`, `fix_function_search_path` |
+| RLS | aktif |
+| Security advisor | bersih |
+
+Config lokal sudah dibuat di `config/supabase.json` dan tidak masuk git.
+
+Yang belum: undangan anggota dan user login. Keduanya butuh email masing-masing.
+
 ## Pembagian data
 
 | Lapisan | Status | Keterangan |
