@@ -268,6 +268,11 @@ void main() {
 
     testWidgets('Beranda menampilkan ringkasan dan servis terbaru',
         (tester) async {
+      tester.view.physicalSize = const Size(420, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       await tester.pumpWidget(
         ChangeNotifierProvider(
           create: (_) =>

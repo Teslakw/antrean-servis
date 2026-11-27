@@ -91,7 +91,28 @@ Ikon jam dan teks "Lewat N hari", hanya bila `Service.isOverdue` benar.
 
 ### Kartu ringkasan
 
-Tiga kartu sejajar: ikon merah, angka besar tabular, label kecil. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
+Tiga angka di dalam kartu antrean: masuk, selesai, dan pendapatan. Angka besar tabular, label kecil, dipisah garis tipis. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
+
+### Kartu servis berfoto
+
+Dipakai di carousel Beranda. Foto perangkat di atas, informasi di bawah: kode, nama, merek dan jenis, tanggal masuk. Badge status di kiri atas foto, badge lewat waktu di bawahnya. Lebar 208, radius 22.
+
+### Chip kategori
+
+Baris horizontal: Semua, Laptop, HP, Lewat. Chip aktif berwarna tinta dengan teks putih. Laptop dan HP memakai thumbnail foto perangkat; Semua dan Lewat memakai ikon. Chip menyaring carousel, bukan data utama.
+
+### Banner foto
+
+Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, dan tautan "Cek sekarang". Warna teks mengikuti status: `#FFDAD6` untuk peringatan, putih redup untuk aman.
+
+### Foto
+
+- `assets/images/hero-workshop.jpg` untuk hero Beranda.
+- `assets/images/banner-repair.jpg` untuk banner perhatian.
+- `assets/images/device-laptop.jpg` dan `device-phone.jpg` untuk thumbnail.
+- Semua foto lokal, sumber di `assets/images/ATTRIBUTION.md`.
+- Foto diberi grayscale dan tint merah 18% lewat `TintedImage` supaya menyatu dengan palet.
+- Tidak ada foto pelanggan asli di aplikasi.
 
 ### Kartu perhatian
 
@@ -113,7 +134,7 @@ Kaca frosted gelap dengan ikon jam di lingkaran merah, label kecil `#FFDAD6`, ju
 
 ## Susunan layar
 
-**Beranda.** Sapaan kecil, judul "Servis hari ini" dua baris, ikon konter bulat di kanan. Kartu putih berisi antrean berikutnya, tanggal, pill "Hari ini", dan tombol plus merah. Tiga kartu ringkasan: masuk, selesai, pendapatan. Kartu perhatian frosted gelap bila ada servis lewat 3 hari. Bagian "Servis terbaru" dengan tautan "Lihat semua" dan empat kartu servis. Dock frosted gelap di bawah.
+**Beranda.** Sapaan dan judul dua baris, dua tombol bulat: notifikasi dan konter. Kartu foto workshop dengan pil "Workshop". Di bawahnya kartu putih antrean berikutnya yang menumpuk: nomor, tombol plus merah, tanggal, pill "Hari ini", dan tiga angka ringkasan. Baris chip Semua, Laptop, HP, Lewat dengan thumbnail perangkat. Banner foto bengkel berisi status perhatian dan tautan cek. Bagian "Servis terbaru" berupa carousel kartu berfoto perangkat. Dock frosted gelap di bawah.
 
 **Antrean.** Kolom pencarian putih, baris chip filter (aktif gelap, non-aktif putih), daftar `ServiceCard`, tarik untuk muat ulang.
 
@@ -132,7 +153,7 @@ Kaca frosted gelap dengan ikon jam di lingkaran merah, label kecil `#FFDAD6`, ju
 
 ## Gerak
 
-Tab dock berubah dalam 180 ms. Tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
+Tab dock berubah dalam 180 ms. Chip kategori berubah dalam 180 ms. Tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
 
 ## Aksesibilitas
 
