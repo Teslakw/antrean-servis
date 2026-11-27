@@ -21,7 +21,7 @@ Permukaan kaca:
 
 | Varian | Warna dasar | Efek | Dipakai untuk |
 |---|---|---|---|
-| Kaca terang | gradien `#FFFFFF` alpha 90% ke `#F7F7F9` alpha 79% + batas putih | Blur 30 px, bayangan 0 8 30 rgba(0,0,0,0.12) | Satu bilah navigasi bawah dengan lekuk tengah |
+| Kaca terang | gradien `#FFFFFF` alpha 60% ke `#E9EBF0` alpha 40% + batas putih | Blur 40 px, bayangan 0 8 30 rgba(0,0,0,0.12) | Satu bilah navigasi bawah dengan lekuk tengah |
 
 Kartu tidak memakai kaca, gradien, atau border. Kedalaman datang dari bayangan lembut dan latar abu. Tidak ada panel hitam pekat dan tidak ada aksen ungu.
 

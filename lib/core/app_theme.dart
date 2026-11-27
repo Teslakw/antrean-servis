@@ -14,7 +14,7 @@ const Color surface = Color(0xFFFFFFFF);
 const Color surfaceSubtle = Color(0xFFF7F7F9);
 
 /// Kaca terang: gradien putih ke abu sangat muda, dengan blur.
-const List<Color> navGradient = [Color(0xE6FFFFFF), Color(0xC9F7F7F9)];
+const List<Color> navGradient = [Color(0x99FFFFFF), Color(0x66E9EBF0)];
 const Color dockBorder = Color(0xD9FFFFFF);
 
 const List<BoxShadow> cardShadows = [
