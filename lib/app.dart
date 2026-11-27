@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:ui' show BlurStyle, ImageFilter, MaskFilter;
 
 import 'package:flutter/material.dart';
@@ -378,7 +379,7 @@ class _BottomNav extends StatelessWidget {
             ),
           ),
           Positioned(
-            bottom: 20,
+            bottom: 16,
             child: _NavAddButton(onTap: onNewService),
           ),
         ],
@@ -463,10 +464,44 @@ class _NavIcon extends StatelessWidget {
   }
 }
 
-class _NavAddButton extends StatelessWidget {
+class _NavAddButton extends StatefulWidget {
   const _NavAddButton({required this.onTap});
 
   final VoidCallback onTap;
+
+  @override
+  State<_NavAddButton> createState() => _NavAddButtonState();
+}
+
+class _NavAddButtonState extends State<_NavAddButton>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _shine;
+
+  @override
+  void initState() {
+    super.initState();
+    _shine = AnimationController(
+      vsync: this,
+      duration: const Duration(seconds: 4),
+    )..repeat();
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final disabled = MediaQuery.maybeOf(context)?.disableAnimations ?? false;
+    if (disabled) {
+      _shine.stop();
+    } else if (!_shine.isAnimating) {
+      _shine.repeat();
+    }
+  }
+
+  @override
+  void dispose() {
+    _shine.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -475,48 +510,112 @@ class _NavAddButton extends StatelessWidget {
       child: Semantics(
         button: true,
         label: 'Servis baru',
-        child: Container(
-          width: 64,
-          height: 64,
-          decoration: BoxDecoration(
-            color: surface,
-            shape: BoxShape.circle,
-            boxShadow: [
-              BoxShadow(
-                color: primary.withValues(alpha: 0.24),
-                blurRadius: 26,
-                offset: const Offset(0, 10),
-              ),
-              const BoxShadow(
-                color: Color(0x0F101828),
-                blurRadius: 12,
-                offset: Offset(0, 4),
-              ),
-            ],
-          ),
-          child: Center(
-            child: Material(
-              color: primary,
-              shape: const CircleBorder(),
-              child: InkWell(
-                onTap: onTap,
-                customBorder: const CircleBorder(),
-                child: const SizedBox(
-                  width: 54,
-                  height: 54,
-                  child: Icon(
-                    Icons.add_rounded,
-                    color: Colors.white,
-                    size: 26,
+        child: SizedBox(
+          width: 76,
+          height: 76,
+          child: AnimatedBuilder(
+            animation: _shine,
+            builder: (context, child) {
+              return Stack(
+                alignment: Alignment.center,
+                children: [
+                  Container(
+                    width: 72,
+                    height: 72,
+                    decoration: BoxDecoration(
+                      color: Colors.transparent,
+                      shape: BoxShape.circle,
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.black.withValues(alpha: 0.18),
+                          blurRadius: 24,
+                          offset: const Offset(0, 10),
+                        ),
+                      ],
+                    ),
                   ),
-                ),
-              ),
-            ),
+                  Transform.rotate(
+                    angle: _shine.value * 2 * math.pi,
+                    child: const CustomPaint(
+                      size: Size.square(72),
+                      painter: _ShineRingPainter(),
+                    ),
+                  ),
+                  Container(
+                    width: 64,
+                    height: 64,
+                    decoration: const BoxDecoration(
+                      color: surface,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                  Material(
+                    color: primary,
+                    shape: const CircleBorder(),
+                    child: InkWell(
+                      onTap: widget.onTap,
+                      customBorder: const CircleBorder(),
+                      child: const SizedBox(
+                        width: 54,
+                        height: 54,
+                        child: Icon(
+                          Icons.add_rounded,
+                          color: Colors.white,
+                          size: 26,
+                        ),
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
           ),
         ),
       ),
     );
   }
+}
+
+class _ShineRingPainter extends CustomPainter {
+  const _ShineRingPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final shader = const SweepGradient(
+      colors: [
+        Color(0xFFE2E3E7),
+        Color(0xFFFFFFFF),
+        Color(0xFF9EA3AC),
+        Color(0xFFFFFFFF),
+        Color(0xFFE2E3E7),
+      ],
+      stops: [0, 0.25, 0.5, 0.75, 1],
+    ).createShader(rect);
+    final center = size.center(Offset.zero);
+    final radius = size.width / 2 - 2;
+
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 5
+        ..color = Colors.white.withValues(alpha: 0.35)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+    );
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 3
+        ..shader = shader,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_ShineRingPainter oldDelegate) => false;
 }
 
 Path _navBarPath(Size size) {
