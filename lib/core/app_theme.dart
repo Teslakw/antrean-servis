@@ -3,21 +3,19 @@ import 'package:flutter/services.dart';
 
 /// Palet glass clean: latar abu rata, kartu putih, aksen merah.
 /// Perubahan warna wajib memperbarui docs/DESIGN.md dan mengecek kontras ulang.
-const Color canvas = Color(0xFFEEF0F3);
+const Color canvas = Color(0xFFF4F5F7);
 const Color paper = canvas;
-const Color ink = Color(0xFF15161A);
-const Color primary = Color(0xFFD12A1F);
-const Color accentSoft = Color(0xFFFDF1F0);
-const Color muted = Color(0xFF5C6370);
-const Color outline = Color(0xFFE5E7EB);
+const Color ink = Color(0xFF111318);
+const Color primary = Color(0xFF111318);
+const Color accentSoft = Color(0xFFF1F2F4);
+const Color muted = Color(0xFF666C75);
+const Color outline = Color(0xFFE6E7EB);
 const Color surface = Color(0xFFFFFFFF);
-const Color surfaceSubtle = Color(0xFFF6F7F9);
+const Color surfaceSubtle = Color(0xFFF7F7F9);
 
-/// Kaca gelap frosted: gradien transparan dengan blur tebal.
-const List<Color> dockGradient = [Color(0xA618191D), Color(0x8018191D)];
-const List<Color> attentionGradient = [Color(0xBF18191D), Color(0x9918191D)];
-const Color dockBorder = Color(0x40FFFFFF);
-const Color attentionBorder = Color(0x30FFFFFF);
+/// Kaca terang: gradien putih ke abu sangat muda, dengan blur.
+const List<Color> navGradient = [Color(0xE6FFFFFF), Color(0xC9F7F7F9)];
+const Color dockBorder = Color(0xD9FFFFFF);
 
 const List<BoxShadow> cardShadows = [
   BoxShadow(

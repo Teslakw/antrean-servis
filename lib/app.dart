@@ -1,11 +1,15 @@
+import 'dart:ui' show BlurStyle, ImageFilter, MaskFilter;
+
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 
 import 'core/app_theme.dart';
+import 'models/enums.dart';
+import 'providers/service_provider.dart';
 import 'screens/home_screen.dart';
 import 'screens/queue_list_screen.dart';
+import 'screens/service_detail_screen.dart';
 import 'screens/service_form_screen.dart';
-import 'widgets/dock_icons.dart';
-import 'widgets/glass_surface.dart';
 
 class AntreanServisApp extends StatelessWidget {
   const AntreanServisApp({super.key});
@@ -13,7 +17,7 @@ class AntreanServisApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Antrean Servis',
+      title: 'Brave Service',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
       home: const RootShell(),
@@ -37,8 +41,199 @@ class _RootShellState extends State<RootShell> {
     );
   }
 
+  void _openDetail(int serviceId) {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(
+        builder: (_) => ServiceDetailScreen(serviceId: serviceId),
+      ),
+    );
+  }
+
+  void _showNotifications() {
+    final provider = context.read<ServiceProvider>();
+    final now = DateTime.now();
+    final overdue = provider.recent
+        .where((service) => service.isOverdue(now))
+        .toList(growable: false);
+
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: surface,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'Notifikasi',
+                  style: Theme.of(context).textTheme.headlineSmall,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  overdue.isEmpty
+                      ? 'Tidak ada servis lewat 3 hari.'
+                      : '${overdue.length} servis perlu dicek.',
+                  style: const TextStyle(color: muted, fontSize: 13),
+                ),
+                const SizedBox(height: 12),
+                if (overdue.isEmpty)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 28),
+                    child: Column(
+                      children: [
+                        Container(
+                          width: 52,
+                          height: 52,
+                          decoration: const BoxDecoration(
+                            color: accentSoft,
+                            shape: BoxShape.circle,
+                          ),
+                          child: const Icon(
+                            Icons.notifications_none_rounded,
+                            color: primary,
+                            size: 24,
+                          ),
+                        ),
+                        const SizedBox(height: 10),
+                        const Text(
+                          'Belum ada notifikasi baru.',
+                          style: TextStyle(
+                            color: muted,
+                            fontSize: 13,
+                          ),
+                        ),
+                      ],
+                    ),
+                  )
+                else
+                  for (final service in overdue)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      leading: Container(
+                        width: 42,
+                        height: 42,
+                        decoration: BoxDecoration(
+                          color: accentSoft,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Icon(
+                          service.deviceType == DeviceType.laptop
+                              ? Icons.laptop_mac_outlined
+                              : Icons.smartphone_outlined,
+                          color: primary,
+                          size: 20,
+                        ),
+                      ),
+                      title: Text(
+                        '${service.queueCode} · ${service.customerName}',
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: ink,
+                          fontSize: 14,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+                      subtitle: Text(
+                        'Lewat ${service.daysSinceDateIn(now)} hari',
+                        style: const TextStyle(color: muted, fontSize: 12),
+                      ),
+                      trailing: const Icon(
+                        Icons.chevron_right_rounded,
+                        color: muted,
+                      ),
+                      onTap: () {
+                        Navigator.of(sheetContext).pop();
+                        _openDetail(service.id);
+                      },
+                    ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  void _showProfile() {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: surface,
+      showDragHandle: true,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (sheetContext) {
+        return SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        'assets/images/logo-brave.png',
+                        width: 42,
+                        height: 42,
+                      ),
+                    ),
+                    const SizedBox(width: 12),
+                    Text(
+                      'Brave Service',
+                      style: Theme.of(context).textTheme.titleLarge,
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+                const Text(
+                  'Aplikasi pencatatan antrean servis laptop dan HP. Data tersimpan lokal di perangkat.',
+                  style: TextStyle(color: muted, fontSize: 13, height: 1.5),
+                ),
+                const SizedBox(height: 16),
+                const Divider(),
+                const ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.info_outline_rounded, color: muted),
+                  title: Text('Versi', style: TextStyle(fontSize: 13)),
+                  trailing: Text(
+                    '0.1.0',
+                    style: TextStyle(color: muted, fontSize: 12),
+                  ),
+                ),
+                const ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  leading: Icon(Icons.photo_outlined, color: muted),
+                  title: Text('Foto', style: TextStyle(fontSize: 13)),
+                  trailing: Text(
+                    'Unsplash',
+                    style: TextStyle(color: muted, fontSize: 12),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final provider = context.watch<ServiceProvider>();
+    final hasOverdue =
+        provider.recent.any((service) => service.isOverdue(DateTime.now()));
+
     final screens = <Widget>[
       HomeScreen(
         onSeeAll: () => setState(() => _index = 1),
@@ -56,11 +251,14 @@ class _RootShellState extends State<RootShell> {
       bottomNavigationBar: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
-          child: _FloatingGlassDock(
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
+          child: _BottomNav(
             selectedIndex: _index,
             onSelect: (value) => setState(() => _index = value),
             onNewService: _openForm,
+            onNotifications: _showNotifications,
+            onProfile: _showProfile,
+            hasOverdue: hasOverdue,
           ),
         ),
       ),
@@ -68,114 +266,193 @@ class _RootShellState extends State<RootShell> {
   }
 }
 
-class _FloatingGlassDock extends StatelessWidget {
-  const _FloatingGlassDock({
+class _BottomNav extends StatelessWidget {
+  const _BottomNav({
     required this.selectedIndex,
     required this.onSelect,
     required this.onNewService,
+    required this.onNotifications,
+    required this.onProfile,
+    required this.hasOverdue,
   });
 
   final int selectedIndex;
   final ValueChanged<int> onSelect;
   final VoidCallback onNewService;
+  final VoidCallback onNotifications;
+  final VoidCallback onProfile;
+  final bool hasOverdue;
 
   @override
   Widget build(BuildContext context) {
-    return GlassSurface(
-      gradient: const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: dockGradient,
-      ),
-      borderColor: dockBorder,
-      borderRadius: BorderRadius.circular(28),
-      blurSigma: 40,
-      shadows: dockShadows,
-      padding: const EdgeInsets.all(8),
-      child: Row(
+    return SizedBox(
+      height: 92,
+      child: Stack(
+        clipBehavior: Clip.none,
+        alignment: Alignment.bottomCenter,
         children: [
-          _DockTab(
-            label: 'Beranda',
-            selected: selectedIndex == 0,
-            onTap: () => onSelect(0),
-            iconBuilder: (selected, color) => HomeGlyph(
-              filled: selected,
-              color: color,
+          const Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 64,
+            child: IgnorePointer(
+              child: CustomPaint(painter: _NavBarShadowPainter()),
             ),
           ),
-          const SizedBox(width: 4),
-          _DockTab(
-            label: 'Antrean',
-            selected: selectedIndex == 1,
-            onTap: () => onSelect(1),
-            iconBuilder: (selected, color) => QueueGlyph(
-              filled: selected,
-              color: color,
+          Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 64,
+            child: ClipPath(
+              clipper: const _NavBarClipper(),
+              child: BackdropFilter(
+                filter: ImageFilter.blur(sigmaX: 30, sigmaY: 30),
+                child: DecoratedBox(
+                  decoration: const BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topLeft,
+                      end: Alignment.bottomRight,
+                      colors: navGradient,
+                    ),
+                  ),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 6),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              _NavIcon(
+                                icon: Icons.home_outlined,
+                                selectedIcon: Icons.home_rounded,
+                                tooltip: 'Beranda',
+                                selected: selectedIndex == 0,
+                                onTap: () => onSelect(0),
+                              ),
+                              _NavIcon(
+                                icon: Icons.receipt_long_outlined,
+                                selectedIcon: Icons.receipt_long_rounded,
+                                tooltip: 'Antrean',
+                                selected: selectedIndex == 1,
+                                onTap: () => onSelect(1),
+                              ),
+                            ],
+                          ),
+                        ),
+                        const SizedBox(width: 88),
+                        Expanded(
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                            children: [
+                              _NavIcon(
+                                icon: Icons.notifications_none_rounded,
+                                tooltip: 'Notifikasi',
+                                onTap: onNotifications,
+                                hasDot: hasOverdue,
+                              ),
+                              _NavIcon(
+                                icon: Icons.person_outline_rounded,
+                                tooltip: 'Profil',
+                                onTap: onProfile,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ),
           ),
-          const Spacer(),
-          _DockAddButton(onTap: onNewService),
+          const Positioned(
+            left: 0,
+            right: 0,
+            bottom: 0,
+            height: 64,
+            child: IgnorePointer(
+              child: CustomPaint(painter: _NavBarBorderPainter()),
+            ),
+          ),
+          Positioned(
+            bottom: 20,
+            child: _NavAddButton(onTap: onNewService),
+          ),
         ],
       ),
     );
   }
 }
 
-class _DockTab extends StatelessWidget {
-  const _DockTab({
-    required this.label,
-    required this.selected,
+class _NavIcon extends StatelessWidget {
+  const _NavIcon({
+    required this.icon,
+    required this.tooltip,
     required this.onTap,
-    required this.iconBuilder,
+    this.selectedIcon,
+    this.selected = false,
+    this.hasDot = false,
   });
 
-  final String label;
-  final bool selected;
+  final IconData icon;
+  final IconData? selectedIcon;
+  final String tooltip;
   final VoidCallback onTap;
-  final Widget Function(bool selected, Color color) iconBuilder;
+  final bool selected;
+  final bool hasDot;
 
   @override
   Widget build(BuildContext context) {
-    final inactiveColor = Colors.white.withValues(alpha: 0.92);
-
-    return Semantics(
-      button: true,
-      selected: selected,
-      label: label,
-      child: Tooltip(
-        message: label,
+    return Tooltip(
+      message: tooltip,
+      child: Semantics(
+        button: true,
+        selected: selected,
+        label: tooltip,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(999),
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
-              curve: Curves.easeOut,
+            customBorder: const CircleBorder(),
+            child: SizedBox(
+              width: 48,
               height: 48,
-              padding: EdgeInsets.symmetric(
-                horizontal: selected ? 16 : 14,
-              ),
-              decoration: BoxDecoration(
-                color: selected ? Colors.white : Colors.transparent,
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
+              child: Stack(
+                alignment: Alignment.center,
                 children: [
-                  iconBuilder(selected, selected ? primary : inactiveColor),
-                  if (selected) ...[
-                    const SizedBox(width: 8),
-                    Text(
-                      label,
-                      softWrap: false,
-                      style: const TextStyle(
-                        color: ink,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w700,
+                  Icon(
+                    selected ? (selectedIcon ?? icon) : icon,
+                    size: 22,
+                    color: selected ? primary : muted,
+                  ),
+                  if (hasDot)
+                    Positioned(
+                      top: 11,
+                      right: 12,
+                      child: Container(
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFB3261E),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: surface, width: 1.2),
+                        ),
                       ),
                     ),
-                  ],
+                  Positioned(
+                    bottom: 7,
+                    child: Container(
+                      width: 4,
+                      height: 4,
+                      decoration: BoxDecoration(
+                        color: selected ? primary : Colors.transparent,
+                        shape: BoxShape.circle,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -186,31 +463,53 @@ class _DockTab extends StatelessWidget {
   }
 }
 
-class _DockAddButton extends StatelessWidget {
-  const _DockAddButton({required this.onTap});
+class _NavAddButton extends StatelessWidget {
+  const _NavAddButton({required this.onTap});
 
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    return Semantics(
-      button: true,
-      label: 'Servis baru',
-      child: Tooltip(
-        message: 'Servis baru',
-        child: Material(
-          color: primary,
-          shape: const CircleBorder(),
-          child: InkWell(
-            onTap: onTap,
-            customBorder: const CircleBorder(),
-            child: const SizedBox(
-              width: 46,
-              height: 46,
-              child: Icon(
-                Icons.add_rounded,
-                color: Colors.white,
-                size: 24,
+    return Tooltip(
+      message: 'Servis baru',
+      child: Semantics(
+        button: true,
+        label: 'Servis baru',
+        child: Container(
+          width: 64,
+          height: 64,
+          decoration: BoxDecoration(
+            color: surface,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: primary.withValues(alpha: 0.24),
+                blurRadius: 26,
+                offset: const Offset(0, 10),
+              ),
+              const BoxShadow(
+                color: Color(0x0F101828),
+                blurRadius: 12,
+                offset: Offset(0, 4),
+              ),
+            ],
+          ),
+          child: Center(
+            child: Material(
+              color: primary,
+              shape: const CircleBorder(),
+              child: InkWell(
+                onTap: onTap,
+                customBorder: const CircleBorder(),
+                child: const SizedBox(
+                  width: 54,
+                  height: 54,
+                  child: Icon(
+                    Icons.add_rounded,
+                    color: Colors.white,
+                    size: 26,
+                  ),
+                ),
               ),
             ),
           ),
@@ -218,4 +517,72 @@ class _DockAddButton extends StatelessWidget {
       ),
     );
   }
+}
+
+Path _navBarPath(Size size) {
+  final width = size.width;
+  final height = size.height;
+  const radius = 28.0;
+  const notch = 38.0;
+  const depth = 30.0;
+  final center = width / 2;
+
+  return Path()
+    ..moveTo(radius, 0)
+    ..lineTo(center - notch, 0)
+    ..quadraticBezierTo(center, depth, center + notch, 0)
+    ..lineTo(width - radius, 0)
+    ..quadraticBezierTo(width, 0, width, radius)
+    ..lineTo(width, height - radius)
+    ..quadraticBezierTo(width, height, width - radius, height)
+    ..lineTo(radius, height)
+    ..quadraticBezierTo(0, height, 0, height - radius)
+    ..lineTo(0, radius)
+    ..quadraticBezierTo(0, 0, radius, 0)
+    ..close();
+}
+
+class _NavBarClipper extends CustomClipper<Path> {
+  const _NavBarClipper();
+
+  @override
+  Path getClip(Size size) => _navBarPath(size);
+
+  @override
+  bool shouldReclip(_NavBarClipper oldClipper) => false;
+}
+
+class _NavBarBorderPainter extends CustomPainter {
+  const _NavBarBorderPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawPath(
+      _navBarPath(size),
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = Colors.white.withValues(alpha: 0.9),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_NavBarBorderPainter oldDelegate) => false;
+}
+
+class _NavBarShadowPainter extends CustomPainter {
+  const _NavBarShadowPainter();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawPath(
+      _navBarPath(size).shift(const Offset(0, 8)),
+      Paint()
+        ..color = Colors.black.withValues(alpha: 0.12)
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 14),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_NavBarShadowPainter oldDelegate) => false;
 }

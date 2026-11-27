@@ -4,13 +4,16 @@ import 'package:provider/provider.dart';
 import '../core/app_theme.dart';
 import '../core/formatters.dart';
 import '../models/daily_summary.dart';
+import '../models/enums.dart';
+import '../models/service.dart';
 import '../providers/service_provider.dart';
-import '../widgets/glass_surface.dart';
-import '../widgets/service_card.dart';
+import '../widgets/featured_service_card.dart';
+import '../widgets/search_glyph.dart';
 import '../widgets/state_views.dart';
+import '../widgets/tinted_image.dart';
 import 'service_detail_screen.dart';
 
-class HomeScreen extends StatelessWidget {
+class HomeScreen extends StatefulWidget {
   const HomeScreen({
     required this.onSeeAll,
     required this.onNewService,
@@ -19,6 +22,15 @@ class HomeScreen extends StatelessWidget {
 
   final VoidCallback onSeeAll;
   final VoidCallback onNewService;
+
+  @override
+  State<HomeScreen> createState() => _HomeScreenState();
+}
+
+enum _HomeFilter { semua, laptop, hp, overdue }
+
+class _HomeScreenState extends State<HomeScreen> {
+  _HomeFilter _filter = _HomeFilter.semua;
 
   @override
   Widget build(BuildContext context) {
@@ -35,10 +47,11 @@ class HomeScreen extends StatelessWidget {
     }
 
     final now = DateTime.now();
+    final base = provider.recent;
     final summary = provider.summaryFor(now);
-    final recent = provider.recent.take(4).toList(growable: false);
-    final hasOverdue =
-        provider.recent.any((service) => service.isOverdue(now));
+    final hasOverdue = base.any((service) => service.isOverdue(now));
+    final filtered = _applyFilter(base, now);
+    final carousel = filtered.take(6).toList(growable: false);
 
     return SafeArea(
       bottom: false,
@@ -50,41 +63,72 @@ class HomeScreen extends StatelessWidget {
           physics: const AlwaysScrollableScrollPhysics(),
           padding: const EdgeInsets.fromLTRB(20, 10, 20, 144),
           children: [
-            _Header(greeting: _greeting(now)),
-            const SizedBox(height: 20),
-            _HeroCard(
-              nextQueueCode: provider.nextQueueCode,
-              onNewService: onNewService,
+            _Header(
+              greeting: _greeting(now),
+              onSearch: widget.onSeeAll,
             ),
-            const SizedBox(height: 12),
-            _StatsRow(summary: summary),
-            if (hasOverdue) ...[
-              const SizedBox(height: 12),
-              _AttentionCard(onTap: onSeeAll),
-            ],
-            const SizedBox(height: 26),
-            _SectionHeader(onSeeAll: onSeeAll),
+            const SizedBox(height: 18),
+            _Hero(
+              nextQueueCode: provider.nextQueueCode,
+              summary: summary,
+              onNewService: widget.onNewService,
+            ),
+            const SizedBox(height: 2),
+            _CategoryRow(
+              filter: _filter,
+              onChanged: (value) => setState(() => _filter = value),
+            ),
+            const SizedBox(height: 14),
+            _PhotoBanner(
+              hasOverdue: hasOverdue,
+              onTap: widget.onSeeAll,
+            ),
+            const SizedBox(height: 24),
+            _SectionHeader(onSeeAll: widget.onSeeAll),
             const SizedBox(height: 10),
-            if (recent.isEmpty)
-              EmptyState(
-                title: 'Belum ada servis',
-                message: 'Servis yang masuk hari ini akan muncul di sini.',
-                actionLabel: 'Servis baru',
-                onAction: onNewService,
-              )
-            else
-              for (final service in recent) ...[
-                ServiceCard(
-                  service: service,
-                  now: now,
-                  onTap: () => _openDetail(context, service.id),
-                ),
-                const SizedBox(height: 10),
-              ],
+            SizedBox(
+              height: 256,
+              child: carousel.isEmpty
+                  ? _EmptyCarousel(
+                      onReset: () => setState(() => _filter = _HomeFilter.semua),
+                    )
+                  : ListView.separated(
+                      scrollDirection: Axis.horizontal,
+                      itemCount: carousel.length,
+                      separatorBuilder: (_, __) => const SizedBox(width: 12),
+                      itemBuilder: (context, index) {
+                        final service = carousel[index];
+                        return FeaturedServiceCard(
+                          service: service,
+                          now: now,
+                          onTap: () => _openDetail(context, service.id),
+                        );
+                      },
+                    ),
+            ),
           ],
         ),
       ),
     );
+  }
+
+  List<Service> _applyFilter(List<Service> base, DateTime now) {
+    switch (_filter) {
+      case _HomeFilter.semua:
+        return base;
+      case _HomeFilter.laptop:
+        return base
+            .where((service) => service.deviceType == DeviceType.laptop)
+            .toList(growable: false);
+      case _HomeFilter.hp:
+        return base
+            .where((service) => service.deviceType == DeviceType.hp)
+            .toList(growable: false);
+      case _HomeFilter.overdue:
+        return base
+            .where((service) => service.isOverdue(now))
+            .toList(growable: false);
+    }
   }
 
   void _openDetail(BuildContext context, int serviceId) {
@@ -112,49 +156,156 @@ BoxDecoration _cardDecoration({double radius = 24}) {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.greeting});
+  const _Header({required this.greeting, required this.onSearch});
 
   final String greeting;
+  final VoidCallback onSearch;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
+    return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                '$greeting,',
-                style: const TextStyle(
-                  color: muted,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
+        Row(
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(9),
+              child: Image.asset(
+                'assets/images/logo-brave.png',
+                width: 30,
+                height: 30,
               ),
-              const SizedBox(height: 6),
-              Text(
-                'Servis\nhari ini',
-                style: Theme.of(context).textTheme.displaySmall,
+            ),
+            const SizedBox(width: 8),
+            const Text(
+              'Brave Service',
+              style: TextStyle(
+                color: ink,
+                fontSize: 13,
+                fontWeight: FontWeight.w700,
               ),
-            ],
+            ),
+            const Spacer(),
+            _HeaderCircle(
+              tooltip: 'Cari servis',
+              onTap: onSearch,
+              child: const SearchGlyph(size: 20, color: ink),
+            ),
+          ],
+        ),
+        const SizedBox(height: 8),
+        Text(
+          '$greeting,',
+          style: const TextStyle(
+            color: muted,
+            fontSize: 13,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        Semantics(
-          label: 'Konter servis',
+        const SizedBox(height: 4),
+        Text(
+          'Servis hari ini',
+          style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                fontSize: 28,
+              ),
+        ),
+      ],
+    );
+  }
+}
+
+class _HeaderCircle extends StatelessWidget {
+  const _HeaderCircle({
+    required this.child,
+    required this.tooltip,
+    required this.onTap,
+  });
+
+  final Widget child;
+  final String tooltip;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.transparent,
+        shape: const CircleBorder(),
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
           child: Container(
-            width: 46,
-            height: 46,
+            width: 44,
+            height: 44,
             decoration: const BoxDecoration(
               color: surface,
               shape: BoxShape.circle,
               boxShadow: cardShadows,
             ),
-            child: const Icon(
-              Icons.home_repair_service_rounded,
-              color: primary,
-              size: 22,
+            child: Center(child: child),
+          ),
+        ),
+      ),
+    );
+  }
+}
+class _Hero extends StatelessWidget {
+  const _Hero({
+    required this.nextQueueCode,
+    required this.summary,
+    required this.onNewService,
+  });
+
+  final String nextQueueCode;
+  final DailySummary summary;
+  final VoidCallback onNewService;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SizedBox(
+          height: 150,
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(28),
+            child: const Stack(
+              fit: StackFit.expand,
+              children: [
+                TintedImage(asset: 'assets/images/hero-workshop.jpg'),
+                DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: [
+                        Color(0x1F15161A),
+                        Color(0xCC15161A),
+                      ],
+                    ),
+                  ),
+                ),
+                Positioned(
+                  top: 12,
+                  left: 12,
+                  child: _LightPill(
+                    icon: Icons.storefront_rounded,
+                    label: 'Workshop',
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+        Transform.translate(
+          offset: const Offset(0, -34),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: _NextQueueCard(
+              nextQueueCode: nextQueueCode,
+              summary: summary,
+              onNewService: onNewService,
             ),
           ),
         ),
@@ -163,25 +314,39 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _HeroCard extends StatelessWidget {
-  const _HeroCard({
+class _NextQueueCard extends StatelessWidget {
+  const _NextQueueCard({
     required this.nextQueueCode,
+    required this.summary,
     required this.onNewService,
   });
 
   final String nextQueueCode;
+  final DailySummary summary;
   final VoidCallback onNewService;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: _cardDecoration(),
+      padding: const EdgeInsets.all(14),
+      decoration: _cardDecoration(radius: 22),
       child: Column(
         children: [
           Row(
             children: [
-              const _IconTile(icon: Icons.confirmation_number_outlined),
+              Container(
+                width: 42,
+                height: 42,
+                decoration: BoxDecoration(
+                  color: accentSoft,
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                child: const Icon(
+                  Icons.confirmation_number_outlined,
+                  color: primary,
+                  size: 20,
+                ),
+              ),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(
@@ -221,9 +386,9 @@ class _HeroCard extends StatelessWidget {
               _CircleAction(onTap: onNewService),
             ],
           ),
-          const SizedBox(height: 14),
-          Container(height: 1, color: outline),
           const SizedBox(height: 12),
+          Container(height: 1, color: outline),
+          const SizedBox(height: 10),
           Row(
             children: [
               const Icon(Icons.calendar_today_rounded, size: 15, color: muted),
@@ -254,243 +419,90 @@ class _HeroCard extends StatelessWidget {
               ),
             ],
           ),
+          const SizedBox(height: 10),
+          Container(height: 1, color: outline),
+          const SizedBox(height: 10),
+          Row(
+            children: [
+              Expanded(
+                child: _MiniStat(
+                  label: 'Masuk',
+                  value: '${summary.inCount}',
+                ),
+              ),
+              Container(width: 1, height: 28, color: outline),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 12),
+                  child: _MiniStat(
+                    label: 'Selesai',
+                    value: '${summary.doneCount}',
+                  ),
+                ),
+              ),
+              Container(width: 1, height: 28, color: outline),
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 12),
+                  child: _MiniStat(
+                    label: 'Pendapatan',
+                    value: formatRupiah(summary.revenue),
+                    valueSize: 14,
+                  ),
+                ),
+              ),
+            ],
+          ),
         ],
       ),
     );
   }
 }
 
-class _StatsRow extends StatelessWidget {
-  const _StatsRow({required this.summary});
-
-  final DailySummary summary;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Expanded(
-          child: _StatTile(
-            label: 'Masuk',
-            value: '${summary.inCount}',
-            icon: Icons.south_west_rounded,
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _StatTile(
-            label: 'Selesai',
-            value: '${summary.doneCount}',
-            icon: Icons.check_rounded,
-          ),
-        ),
-        const SizedBox(width: 10),
-        Expanded(
-          child: _StatTile(
-            label: 'Pendapatan',
-            value: formatRupiah(summary.revenue),
-            icon: Icons.payments_outlined,
-            compact: true,
-          ),
-        ),
-      ],
-    );
-  }
-}
-
-class _StatTile extends StatelessWidget {
-  const _StatTile({
+class _MiniStat extends StatelessWidget {
+  const _MiniStat({
     required this.label,
     required this.value,
-    required this.icon,
-    this.compact = false,
+    this.valueSize = 16,
   });
 
   final String label;
   final String value;
-  final IconData icon;
-  final bool compact;
+  final double valueSize;
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(12),
-      decoration: _cardDecoration(radius: 20),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Icon(icon, size: 18, color: primary),
-          const SizedBox(height: 10),
-          FittedBox(
-            alignment: Alignment.centerLeft,
-            fit: BoxFit.scaleDown,
-            child: Text(
-              value,
-              maxLines: 1,
-              style: TextStyle(
-                color: ink,
-                fontSize: compact ? 15 : 20,
-                fontWeight: FontWeight.w800,
-                letterSpacing: -0.2,
-                fontFeatures: const [FontFeature.tabularFigures()],
-              ),
-            ),
-          ),
-          const SizedBox(height: 3),
-          FittedBox(
-            alignment: Alignment.centerLeft,
-            fit: BoxFit.scaleDown,
-            child: Text(
-              label,
-              maxLines: 1,
-              style: const TextStyle(
-                color: muted,
-                fontSize: 11.5,
-                fontWeight: FontWeight.w500,
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _AttentionCard extends StatelessWidget {
-  const _AttentionCard({required this.onTap});
-
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return GlassSurface(
-      gradient: const LinearGradient(
-        begin: Alignment.topLeft,
-        end: Alignment.bottomRight,
-        colors: attentionGradient,
-      ),
-      borderColor: attentionBorder,
-      borderRadius: BorderRadius.circular(24),
-      blurSigma: 30,
-      shadows: cardShadows,
-      child: Material(
-        color: Colors.transparent,
-        child: InkWell(
-          onTap: onTap,
-          borderRadius: BorderRadius.circular(24),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Container(
-                  width: 42,
-                  height: 42,
-                  decoration: const BoxDecoration(
-                    color: primary,
-                    shape: BoxShape.circle,
-                  ),
-                  child: const Icon(
-                    Icons.schedule_rounded,
-                    color: Colors.white,
-                    size: 21,
-                  ),
-                ),
-                const SizedBox(width: 12),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      const Text(
-                        'PERLU TINDAKAN',
-                        style: TextStyle(
-                          color: Color(0xFFFFDAD6),
-                          fontSize: 10,
-                          fontWeight: FontWeight.w700,
-                          letterSpacing: 1.0,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      const Text(
-                        'Ada servis lewat 3 hari',
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 16,
-                          fontWeight: FontWeight.w700,
-                          height: 1.2,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        'Buka antrean untuk cek',
-                        style: TextStyle(
-                          color: Colors.white.withValues(alpha: 0.85),
-                          fontSize: 12,
-                          fontWeight: FontWeight.w500,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Icon(
-                  Icons.arrow_forward_rounded,
-                  color: Colors.white.withValues(alpha: 0.72),
-                  size: 20,
-                ),
-              ],
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        FittedBox(
+          alignment: Alignment.centerLeft,
+          fit: BoxFit.scaleDown,
+          child: Text(
+            value,
+            maxLines: 1,
+            style: TextStyle(
+              color: ink,
+              fontSize: valueSize,
+              fontWeight: FontWeight.w800,
+              letterSpacing: -0.2,
+              fontFeatures: const [FontFeature.tabularFigures()],
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _SectionHeader extends StatelessWidget {
-  const _SectionHeader({required this.onSeeAll});
-
-  final VoidCallback onSeeAll;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Text('Servis terbaru', style: Theme.of(context).textTheme.titleLarge),
-        const Spacer(),
-        TextButton(
-          onPressed: onSeeAll,
-          child: const Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text('Lihat semua'),
-              SizedBox(width: 4),
-              Icon(Icons.arrow_forward_rounded, size: 16),
-            ],
+        const SizedBox(height: 2),
+        Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: muted,
+            fontSize: 10.5,
+            fontWeight: FontWeight.w500,
           ),
         ),
       ],
-    );
-  }
-}
-
-class _IconTile extends StatelessWidget {
-  const _IconTile({required this.icon});
-
-  final IconData icon;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        color: accentSoft,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Icon(icon, color: primary, size: 21),
     );
   }
 }
@@ -512,11 +524,375 @@ class _CircleAction extends StatelessWidget {
           onTap: onTap,
           customBorder: const CircleBorder(),
           child: const SizedBox(
-            width: 46,
-            height: 46,
+            width: 48,
+            height: 48,
             child: Icon(Icons.add_rounded, color: Colors.white, size: 24),
           ),
         ),
+      ),
+    );
+  }
+}
+
+class _LightPill extends StatelessWidget {
+  const _LightPill({required this.icon, required this.label});
+
+  final IconData icon;
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: surface,
+        borderRadius: BorderRadius.circular(999),
+        boxShadow: cardShadows,
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: primary),
+          const SizedBox(width: 5),
+          Text(
+            label,
+            style: const TextStyle(
+              color: ink,
+              fontSize: 11,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _CategoryRow extends StatelessWidget {
+  const _CategoryRow({required this.filter, required this.onChanged});
+
+  final _HomeFilter filter;
+  final ValueChanged<_HomeFilter> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      child: Row(
+        children: [
+          _FilterChip(
+            label: 'Semua',
+            icon: Icons.grid_view_rounded,
+            selected: filter == _HomeFilter.semua,
+            onTap: () => onChanged(_HomeFilter.semua),
+          ),
+          const SizedBox(width: 8),
+          _FilterChip(
+            label: 'Laptop',
+            asset: 'assets/images/device-laptop.jpg',
+            selected: filter == _HomeFilter.laptop,
+            onTap: () => onChanged(_HomeFilter.laptop),
+          ),
+          const SizedBox(width: 8),
+          _FilterChip(
+            label: 'HP',
+            asset: 'assets/images/device-phone.jpg',
+            selected: filter == _HomeFilter.hp,
+            onTap: () => onChanged(_HomeFilter.hp),
+          ),
+          const SizedBox(width: 8),
+          _FilterChip(
+            label: 'Lewat',
+            icon: Icons.schedule_rounded,
+            iconColor: primary,
+            selected: filter == _HomeFilter.overdue,
+            onTap: () => onChanged(_HomeFilter.overdue),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _FilterChip extends StatelessWidget {
+  const _FilterChip({
+    required this.label,
+    required this.selected,
+    required this.onTap,
+    this.icon,
+    this.asset,
+    this.iconColor,
+  });
+
+  final String label;
+  final bool selected;
+  final VoidCallback onTap;
+  final IconData? icon;
+  final String? asset;
+  final Color? iconColor;
+
+  @override
+  Widget build(BuildContext context) {
+    final foreground = selected ? Colors.white : ink;
+
+    return Material(
+      color: Colors.transparent,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(999),
+        child: AnimatedContainer(
+          duration: const Duration(milliseconds: 180),
+          curve: Curves.easeOut,
+          height: 46,
+          padding: const EdgeInsets.symmetric(horizontal: 10),
+          decoration: BoxDecoration(
+            color: selected ? primary : surface,
+            borderRadius: BorderRadius.circular(999),
+            boxShadow: selected ? null : cardShadows,
+          ),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (asset != null)
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(7),
+                  child: SizedBox(
+                    width: 26,
+                    height: 26,
+                    child: TintedImage(asset: asset!),
+                  ),
+                )
+              else if (icon != null)
+                Icon(
+                  icon,
+                  size: 17,
+                  color: selected ? Colors.white : (iconColor ?? muted),
+                ),
+              const SizedBox(width: 7),
+              Text(
+                label,
+                softWrap: false,
+                style: TextStyle(
+                  color: foreground,
+                  fontSize: 12.5,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _PhotoBanner extends StatelessWidget {
+  const _PhotoBanner({required this.hasOverdue, required this.onTap});
+
+  final bool hasOverdue;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 152,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(24),
+        child: Stack(
+          fit: StackFit.expand,
+          children: [
+            const TintedImage(asset: 'assets/images/banner-repair.jpg'),
+            const DecoratedBox(
+              decoration: BoxDecoration(
+                gradient: LinearGradient(
+                  begin: Alignment.centerLeft,
+                  end: Alignment.centerRight,
+                  colors: [
+                    Color(0xF215161A),
+                    Color(0xB315161A),
+                    Color(0x4D15161A),
+                  ],
+                ),
+              ),
+            ),
+            Material(
+              color: Colors.transparent,
+              child: InkWell(
+                onTap: onTap,
+                child: Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          Expanded(
+                            child: Text(
+                              hasOverdue ? 'PERLU TINDAKAN' : 'SEMUA TERKENDALI',
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                              style: TextStyle(
+                                color: hasOverdue
+                                    ? const Color(0xFFFFDAD6)
+                                    : Colors.white.withValues(alpha: 0.72),
+                                fontSize: 10,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1.0,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          _FrostedPill(
+                            label: hasOverdue ? 'Lewat 3 hari' : 'Aman',
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 8),
+                      Text(
+                        hasOverdue
+                            ? 'Ada servis lewat 3 hari'
+                            : 'Tidak ada servis terlambat',
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w800,
+                          height: 1.15,
+                          letterSpacing: -0.2,
+                        ),
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        hasOverdue
+                            ? 'Buka antrean untuk cek'
+                            : 'Lihat antrean hari ini',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.68),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                      const Spacer(),
+                      Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            hasOverdue ? 'Cek sekarang' : 'Lihat antrean',
+                            style: const TextStyle(
+                              color: Colors.white,
+                              fontSize: 12,
+                              fontWeight: FontWeight.w700,
+                            ),
+                          ),
+                          const SizedBox(width: 4),
+                          const Icon(
+                            Icons.arrow_forward_rounded,
+                            color: Colors.white,
+                            size: 16,
+                          ),
+                        ],
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _FrostedPill extends StatelessWidget {
+  const _FrostedPill({required this.label});
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 5),
+      decoration: BoxDecoration(
+        color: Colors.white.withValues(alpha: 0.16),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: Colors.white.withValues(alpha: 0.26)),
+      ),
+      child: Text(
+        label,
+        style: const TextStyle(
+          color: Colors.white,
+          fontSize: 10.5,
+          fontWeight: FontWeight.w700,
+        ),
+      ),
+    );
+  }
+}
+
+class _SectionHeader extends StatelessWidget {
+  const _SectionHeader({required this.onSeeAll});
+
+  final VoidCallback onSeeAll;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            'Servis terbaru',
+            style: Theme.of(context).textTheme.titleLarge,
+          ),
+        ),
+        TextButton(
+          onPressed: onSeeAll,
+          child: const Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('Lihat semua'),
+              SizedBox(width: 4),
+              Icon(Icons.arrow_forward_rounded, size: 16),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _EmptyCarousel extends StatelessWidget {
+  const _EmptyCarousel({required this.onReset});
+
+  final VoidCallback onReset;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 300,
+      padding: const EdgeInsets.all(20),
+      decoration: _cardDecoration(radius: 22),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          const Icon(Icons.filter_alt_off_outlined, color: muted, size: 22),
+          const SizedBox(height: 10),
+          const Text(
+            'Tidak ada servis di filter ini.',
+            style: TextStyle(
+              color: ink,
+              fontSize: 14,
+              fontWeight: FontWeight.w600,
+            ),
+          ),
+          const SizedBox(height: 6),
+          TextButton(
+            onPressed: onReset,
+            child: const Text('Reset filter'),
+          ),
+        ],
       ),
     );
   }

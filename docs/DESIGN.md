@@ -1,6 +1,6 @@
 # Arah Visual
 
-Dibaca sebagai: aplikasi operasional konter servis di HP Android, dengan gaya **glass clean**: latar abu rata, kartu putih besar, aksen merah tegas, dan kaca gelap transparan di dock serta kartu perhatian.
+Dibaca sebagai: aplikasi operasional konter servis di HP Android, dengan gaya **monochrome clean**: latar abu sejuk, kartu putih besar, aksen hitam, dan bilah navigasi kaca terang yang mengambang.
 
 Tujuan: cepat dibaca sambil berdiri di meja servis. Satu angka penting per kartu, status selalu terbaca, aksi utama langsung terlihat.
 
@@ -8,23 +8,22 @@ Tujuan: cepat dibaca sambil berdiri di meja servis. Satu angka penting per kartu
 
 | Nama | Hex | Dipakai untuk | Kontras |
 |---|---|---|---|
-| Latar | `#EEF0F3` | Latar halaman, rata tanpa gradien | Dasar |
-| Tinta | `#15161A` | Teks utama | 15,84:1 di atas latar, 18,08:1 di atas putih |
-| Redup | `#5C6370` | Teks sekunder, label, ikon non-aktif | 5,30:1 di atas latar, 6,05:1 di atas putih |
-| Aksen | `#D12A1F` | Tombol utama, ikon aksen, tautan | 4,53:1 di atas latar, 5,17:1 di atas putih |
-| Aksen lembut | `#FDF1F0` | Latar tile ikon dan pill kecil | 4,68:1 untuk teks/ikon aksen di atasnya |
-| Putih | `#FFFFFF` | Kartu, input, dock aktif | Dasar |
-| Tile lembut | `#F6F7F9` | Tile ikon di dalam kartu | Dasar sekunder |
-| Garis | `#E5E7EB` | Pemisah tipis | Batas non-teks |
+| Latar | `#F4F5F7` | Latar halaman, rata tanpa gradien | Dasar |
+| Tinta | `#111318` | Teks utama, tombol, ikon aktif | 17,03:1 di atas latar, 18,58:1 di atas putih |
+| Redup | `#666C75` | Teks sekunder, label, ikon non-aktif | 4,85:1 di atas latar, 5,29:1 di atas putih |
+| Aksen | `#111318` | Tombol utama, ikon aktif, tautan | 17,03:1 di atas latar, 18,58:1 untuk teks putih di atasnya |
+| Aksen lembut | `#F1F2F4` | Latar tile ikon dan pill kecil | 16,59:1 untuk teks/ikon tinta di atasnya |
+| Putih | `#FFFFFF` | Kartu, input, kaca | Dasar |
+| Tile lembut | `#F7F7F9` | Tile ikon di dalam kartu | Dasar sekunder |
+| Garis | `#E6E7EB` | Pemisah tipis | Batas non-teks |
 
 Permukaan kaca:
 
 | Varian | Warna dasar | Efek | Dipakai untuk |
 |---|---|---|---|
-| Frosted dock | gradien `#18191D` alpha 65% ke 50% + batas putih 25% | Blur 40 px, bayangan 0 14 30 rgba(16,24,40,0.20) | Bilah navigasi bawah |
-| Frosted card | gradien `#18191D` alpha 75% ke 60% + batas putih 19% | Blur 30 px, bayangan kartu | Kartu perhatian |
+| Kaca terang | gradien `#FFFFFF` alpha 90% ke `#F7F7F9` alpha 79% + batas putih | Blur 30 px, bayangan 0 8 30 rgba(0,0,0,0.12) | Satu bilah navigasi bawah dengan lekuk tengah |
 
-Kartu biasa tidak memakai kaca, gradien, atau border. Kedalaman datang dari bayangan lembut dan latar abu. Tidak ada hitam pekat. Kaca frosted harus tembus pandang, sehingga warna dan bentuk di belakangnya masih terlihat samar dan kabur.
+Kartu tidak memakai kaca, gradien, atau border. Kedalaman datang dari bayangan lembut dan latar abu. Tidak ada panel hitam pekat dan tidak ada aksen ungu.
 
 Warna status memakai pasangan WCAG di `lib/core/status_meta.dart`:
 
@@ -59,7 +58,7 @@ Judul hero memakai tinggi baris 1,06 dan letter spacing -0,8. Angka rupiah dan n
 - Radius kartu 24, kartu stat 20, tile ikon 12, input 16, tombol dan chip berbentuk pil (999).
 - Bayangan kartu: `0 10 24 rgba(16,24,40,0.08)` ditambah `0 2 4 rgba(0,0,0,0.03)`.
 - Tidak ada garis tepi pada kartu. Garis hanya untuk pemisah di dalam kartu.
-- Bilah navigasi bawah: kapsul frosted gelap, radius 28, padding 8, mengambang 16 px dari tepi, dengan tab aktif berupa pil putih dan ikon merah.
+- Bilah navigasi bawah: satu bar kaca terang dengan lekuk di tengah, radius 28, mengambang 12 px dari tepi, empat ikon outline, dan tombol plus hitam di tengah.
 - Layar yang menampilkan daftar memberi ruang bawah 144 px supaya kartu terakhir tidak tertutup dock.
 
 ## Komponen
@@ -91,29 +90,53 @@ Ikon jam dan teks "Lewat N hari", hanya bila `Service.isOverdue` benar.
 
 ### Kartu ringkasan
 
-Tiga kartu sejajar: ikon merah, angka besar tabular, label kecil. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
+Tiga angka di dalam kartu antrean: masuk, selesai, dan pendapatan. Angka besar tabular, label kecil, dipisah garis tipis. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
 
-### Kartu perhatian
+### Kartu servis berfoto
 
-Kaca frosted gelap dengan ikon jam di lingkaran merah, label kecil `#FFDAD6`, judul putih, dan panah putih. Muncul hanya bila ada servis lewat 3 hari. Mengetuk kartu membuka daftar antrean.
+Dipakai di carousel Beranda. Foto perangkat di atas, informasi di bawah: kode, nama, merek dan jenis, tanggal masuk. Badge status di kiri atas foto, badge lewat waktu di bawahnya. Lebar 208, radius 22.
+
+### Chip kategori
+
+Baris horizontal: Semua, Laptop, HP, Lewat. Chip aktif berwarna hitam dengan teks putih. Laptop dan HP memakai thumbnail foto perangkat; Semua dan Lewat memakai ikon. Chip menyaring carousel, bukan data utama.
+
+### Banner foto
+
+Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, dan tautan "Cek sekarang". Warna teks mengikuti status: `#FFDAD6` untuk peringatan, putih redup untuk aman.
+
+### Foto
+
+- `assets/images/hero-workshop.jpg` untuk hero Beranda.
+- `assets/images/banner-repair.jpg` untuk banner perhatian.
+- `assets/images/device-laptop.jpg` dan `device-phone.jpg` untuk thumbnail.
+- Semua foto lokal, sumber di `assets/images/ATTRIBUTION.md`.
+- Foto diberi grayscale dan lapisan gelap tipis lewat `TintedImage` supaya menyatu dengan palet monokrom.
+- Tidak ada foto pelanggan asli di aplikasi.
+
+### Logo
+
+- `assets/images/logo-brave.png`: kotak hitam membulat dengan huruf B putih.
+- Dipakai di header (30 px), sheet Profil (42 px), dan ikon launcher Android.
+- Nama aplikasi: Brave Service.
 
 ### Dock
 
-- Kapsul frosted gelap, tinggi 64, tab aktif berupa pil putih dengan ikon merah dan label tinta.
-- Tab non-aktif hanya ikon putih 72%.
-- Tombol "Servis baru" berupa lingkaran merah 46 px di ujung kanan.
-- Tooltip dan label semantik untuk setiap aksi.
+- Satu bar kaca terang dengan lekuk tengah, tinggi 64, memuat empat ikon outline.
+- Ikon aktif berwarna hitam dengan titik kecil di bawahnya. Ikon non-aktif redup.
+- Tombol "Servis baru" berupa lingkaran hitam 54 px di tengah, dengan cincin putih dan bayangan lembut.
+- Ikon Beranda dan Antrean berpindah tab. Ikon Notifikasi membuka sheet servis lewat 3 hari. Ikon Profil membuka sheet info aplikasi.
+- Semua ikon memakai outline Material dan punya tooltip serta label semantik.
 
 ### Tombol
 
-- Aksi utama: pil merah, teks putih, tinggi 52.
-- Aksi sekunder: pil putih, garis `#E5E7EB`, teks tinta.
-- Aksi teks: merah, tanpa isian.
+- Aksi utama: pil hitam, teks putih, tinggi 52.
+- Aksi sekunder: pil putih, garis `#E6E7EB`, teks tinta.
+- Aksi teks: hitam, tanpa isian.
 - Satu aksi utama per layar.
 
 ## Susunan layar
 
-**Beranda.** Sapaan kecil, judul "Servis hari ini" dua baris, ikon konter bulat di kanan. Kartu putih berisi antrean berikutnya, tanggal, pill "Hari ini", dan tombol plus merah. Tiga kartu ringkasan: masuk, selesai, pendapatan. Kartu perhatian frosted gelap bila ada servis lewat 3 hari. Bagian "Servis terbaru" dengan tautan "Lihat semua" dan empat kartu servis. Dock frosted gelap di bawah.
+**Beranda.** Baris brand: logo Brave Service, tulisan "Brave Service", dan tombol cari dengan ikon garis tipis. Sapaan dan judul satu baris "Servis hari ini". Kartu foto workshop dengan pil "Workshop". Di bawahnya kartu putih antrean berikutnya yang menumpuk: nomor, tombol plus hitam, tanggal, pill "Hari ini", dan tiga angka ringkasan. Baris chip Semua, Laptop, HP, Lewat dengan thumbnail perangkat. Banner foto bengkel berisi status perhatian dan tautan cek. Bagian "Servis terbaru" berupa carousel kartu berfoto perangkat. Dock kaca terang dengan plus di tengah.
 
 **Antrean.** Kolom pencarian putih, baris chip filter (aktif gelap, non-aktif putih), daftar `ServiceCard`, tarik untuk muat ulang.
 
@@ -132,7 +155,7 @@ Kaca frosted gelap dengan ikon jam di lingkaran merah, label kecil `#FFDAD6`, ju
 
 ## Gerak
 
-Tab dock berubah dalam 180 ms. Tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
+Tab dock berubah dalam 180 ms. Chip kategori berubah dalam 180 ms. Tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
 
 ## Aksesibilitas
 
