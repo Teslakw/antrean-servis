@@ -31,11 +31,6 @@ class RootShell extends StatefulWidget {
 class _RootShellState extends State<RootShell> {
   int _index = 0;
 
-  static const List<Widget> _screens = [
-    HomeScreen(),
-    QueueListScreen(),
-  ];
-
   Future<void> _openForm() async {
     await Navigator.of(context).push<void>(
       MaterialPageRoute(builder: (_) => const ServiceFormScreen()),
@@ -44,26 +39,24 @@ class _RootShellState extends State<RootShell> {
 
   @override
   Widget build(BuildContext context) {
+    final screens = <Widget>[
+      HomeScreen(
+        onSeeAll: () => setState(() => _index = 1),
+        onNewService: _openForm,
+      ),
+      const QueueListScreen(),
+    ];
+
     return Scaffold(
       extendBody: true,
-      body: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: [
-              Color(0xFFEDF2F7),
-              canvas,
-              Color(0xFFECEFF4),
-            ],
-          ),
-        ),
-        child: IndexedStack(index: _index, children: _screens),
+      body: ColoredBox(
+        color: canvas,
+        child: IndexedStack(index: _index, children: screens),
       ),
       bottomNavigationBar: SafeArea(
         top: false,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+          padding: const EdgeInsets.fromLTRB(16, 0, 16, 14),
           child: _FloatingGlassDock(
             selectedIndex: _index,
             onSelect: (value) => setState(() => _index = value),
@@ -88,11 +81,14 @@ class _FloatingGlassDock extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GlassSurface.dark(
-      blurSigma: 28,
-      padding: const EdgeInsets.all(6),
+    return GlassSurface(
+      tintColor: dockTint,
+      borderColor: dockBorder,
+      borderRadius: BorderRadius.circular(28),
+      blurSigma: 30,
+      shadows: dockShadows,
+      padding: const EdgeInsets.all(8),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _DockTab(
             label: 'Beranda',
@@ -103,6 +99,7 @@ class _FloatingGlassDock extends StatelessWidget {
               color: color,
             ),
           ),
+          const SizedBox(width: 4),
           _DockTab(
             label: 'Antrean',
             selected: selectedIndex == 1,
@@ -112,11 +109,8 @@ class _FloatingGlassDock extends StatelessWidget {
               color: color,
             ),
           ),
-          _DockIconAction(
-            label: 'Servis baru',
-            onTap: onNewService,
-            icon: const AddServiceGlyph(color: Colors.white),
-          ),
+          const Spacer(),
+          _DockAddButton(onTap: onNewService),
         ],
       ),
     );
@@ -138,6 +132,8 @@ class _DockTab extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final inactiveColor = Colors.white.withValues(alpha: 0.72);
+
     return Semantics(
       button: true,
       selected: selected,
@@ -152,28 +148,27 @@ class _DockTab extends StatelessWidget {
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),
               curve: Curves.easeOut,
-              constraints: const BoxConstraints(minWidth: 52, minHeight: 48),
+              height: 48,
               padding: EdgeInsets.symmetric(
-                horizontal: selected ? 18 : 16,
-                vertical: 12,
+                horizontal: selected ? 16 : 14,
               ),
               decoration: BoxDecoration(
-                color: selected ? primary : Colors.transparent,
+                color: selected ? Colors.white : Colors.transparent,
                 borderRadius: BorderRadius.circular(999),
               ),
               child: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  iconBuilder(selected, Colors.white),
+                  iconBuilder(selected, selected ? primary : inactiveColor),
                   if (selected) ...[
                     const SizedBox(width: 8),
                     Text(
                       label,
                       softWrap: false,
                       style: const TextStyle(
-                        color: Colors.white,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w600,
+                        color: ink,
+                        fontSize: 13,
+                        fontWeight: FontWeight.w700,
                       ),
                     ),
                   ],
@@ -187,35 +182,31 @@ class _DockTab extends StatelessWidget {
   }
 }
 
-class _DockIconAction extends StatelessWidget {
-  const _DockIconAction({
-    required this.label,
-    required this.icon,
-    required this.onTap,
-  });
+class _DockAddButton extends StatelessWidget {
+  const _DockAddButton({required this.onTap});
 
-  final String label;
-  final Widget icon;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
       button: true,
-      label: label,
+      label: 'Servis baru',
       child: Tooltip(
-        message: label,
+        message: 'Servis baru',
         child: Material(
-          color: Colors.transparent,
+          color: primary,
+          shape: const CircleBorder(),
           child: InkWell(
             onTap: onTap,
-            borderRadius: BorderRadius.circular(999),
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(minWidth: 52, minHeight: 48),
-              child: Padding(
-                padding:
-                    const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                child: icon,
+            customBorder: const CircleBorder(),
+            child: const SizedBox(
+              width: 46,
+              height: 46,
+              child: Icon(
+                Icons.add_rounded,
+                color: Colors.white,
+                size: 24,
               ),
             ),
           ),

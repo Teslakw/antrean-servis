@@ -60,8 +60,8 @@ class GlassSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final border = borderColor ?? (dark ? darkGlassBorder : lightGlassBorder);
-    final boxShadows = shadows ?? (dark ? glassShadows : cardShadows);
+    final border = borderColor ?? (dark ? dockBorder : outline);
+    final boxShadows = shadows ?? (dark ? dockShadows : cardShadows);
 
     final gradient = tintColor == null
         ? LinearGradient(
@@ -69,8 +69,8 @@ class GlassSurface extends StatelessWidget {
             end: Alignment.bottomCenter,
             colors: dark
                 ? const [
-                    darkGlassTop,
-                    darkGlass,
+                    Color(0xCC18191D),
+                    Color(0xF218191D),
                   ]
                 : [
                     Colors.white.withValues(alpha: 0.72),
