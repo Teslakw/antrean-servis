@@ -6,7 +6,7 @@ Aplikasi Flutter untuk mencatat antrean servis laptop dan HP di satu konter. Dat
 
 Baca `docs/team/START-HERE.md` sebelum menyentuh kode. Tanyakan anggota yang dibantu, baca profilnya di `docs/team/`, lalu jalankan `.\scripts\next-ticket.ps1` dan `.\scripts\check-ticket.ps1 <nomor>`.
 
-Jangan menulis kode untuk tiket berlabel `blocked`. Setelah pull request dibuka, tunggu label `lulus` dari Review gate dan PR di-merge sebelum mengambil tiket berikutnya.
+Jangan menulis kode untuk tiket berlabel `blocked` atau belum berlabel `siap`. Setelah pull request dibuka, tunggu label `lulus` dari Review gate dan PR di-merge sebelum mengambil tiket berikutnya.
 
 ## Perintah
 
@@ -22,7 +22,7 @@ Jangan menulis kode untuk tiket berlabel `blocked`. Setelah pull request dibuka,
 
 ## Aturan kerja
 
-1. Satu tiket satu branch satu pull request. Nama branch `<nomor>-<slug>`, contoh `3-daftar-antrean`.
+1. Satu tiket satu branch satu pull request. Nama branch `feat/<nomor>-<slug>`, contoh `feat/3-daftar-antrean`. Untuk perbaikan gunakan `fix/`, untuk dokumentasi `docs/`.
 2. Baca `docs/CONTRACT.md` sebelum menulis kode. Field dan method baru diperbarui di file itu pada pull request yang sama.
 3. Uang selalu `int` rupiah. Tanggal di model `DateTime`, di database epoch milidetik.
 4. Status hanya maju lewat `ServiceStatus.next`. Urutan status tidak ditulis ulang di widget.
@@ -64,7 +64,7 @@ Kalau perubahan harus menyentuh file di luar area sendiri, tulis komentar di tik
 
 - Mulai dari tiket: `gh issue view <nomor>`. Body tiket memuat konteks, file yang disentuh, dan kriteria selesai.
 - Sebelum menulis kode, baca `docs/team/AI-GUIDE.md` dan profil anggota yang mengerjakan.
-- Kalau tiket berlabel `blocked` atau prasyaratnya belum tertutup, berhenti dan jelaskan tiket mana yang harus selesai dulu.
+- Kalau tiket berlabel `blocked`, belum berlabel `siap`, atau prasyaratnya belum tertutup, berhenti dan jelaskan tiket mana yang harus selesai dulu.
 - Setelah pull request dibuka, ingatkan anggota untuk menunggu label `lulus` dari Review gate. Jangan menyarankan tiket berikutnya sebelum PR di-merge.
 - Kerjakan hanya isi tiket. Kalau menemukan kebutuhan di luar tiket, buka issue baru dan lanjutkan tiket sekarang.
 - `PlaceholderView` adalah penanda sementara. Hapus saat layar terkait sudah jadi.

@@ -22,7 +22,9 @@ Jalankan:
 Script ini membaca label dan baris **Tergantung**, lalu memeriksa status tiket prasyarat. Hasilnya salah satu:
 
 - `BOLEH DIMULAI`: lanjut buat branch.
-- `BELUM BOLEH DIMULAI`: berhenti, jelaskan tiket mana yang harus selesai.
+- `BELUM BOLEH DIMULAI`: berhenti, jelaskan tiket mana yang harus selesai atau label mana yang belum ada.
+
+Label `siap` adalah tanda dari pemilik tiket bahwa tiket sudah boleh dikerjakan. Label `blocked` adalah larangan. Keduanya tidak dipasang anggota sendiri.
 
 Pemeriksaan manual juga bisa:
 
@@ -30,17 +32,20 @@ Pemeriksaan manual juga bisa:
 gh issue view <nomor> --repo Teslakw/antrean-servis --json number,title,state,labels,body
 ```
 
-Periksa tiga hal:
+Periksa empat hal:
 
-1. Label `blocked` ada atau tidak.
-2. Baris **Tergantung** di body tiket.
-3. Status tiket prasyarat, apakah sudah `CLOSED`.
+1. Label `siap` ada atau tidak.
+2. Label `blocked` ada atau tidak.
+3. Baris **Tergantung** di body tiket.
+4. Status tiket prasyarat, apakah sudah `CLOSED`.
 
-Kalau masih `blocked` atau ada prasyarat yang belum tertutup:
+Kalau belum ada `siap`, masih `blocked`, atau ada prasyarat yang belum tertutup:
 
 - Berhenti. Jangan membuat branch dan jangan menulis kode.
-- Jelaskan tiket mana yang harus selesai lebih dulu.
+- Jelaskan tiket mana yang harus selesai lebih dulu atau minta pemilik menandai `siap`.
 - Tawarkan membantu tiket prasyarat itu, kalau memang tiket tersebut bagian dari anggota yang sama.
+
+Peta tiket yang dipin ada di issue [#30](https://github.com/Teslakw/antrean-servis/issues/30).
 
 Contoh kalimat yang benar:
 
@@ -72,7 +77,7 @@ Contoh kalimat yang salah:
 ## Alur kerja
 
 1. Ambil tiket dan tulis komentar "saya ambil".
-2. Buat branch: `git checkout -b <nomor>-<slug>`.
+2. Buat branch: `git checkout -b feat/<nomor>-<slug>`, contoh `feat/3-daftar-antrean`.
 3. Kerjakan satu bagian kecil, jalankan aplikasi, periksa hasil.
 4. `flutter analyze` dan `flutter test`.
 5. Commit dengan pesan `feat:`, `fix:`, `docs:`, atau `test:`.

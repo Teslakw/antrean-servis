@@ -111,6 +111,15 @@ foreach ($row in $ordered) {
         continue
     }
 
+    if (-not ($issue.labels.name -contains 'siap')) {
+        $waiting += [pscustomobject]@{
+            Number = $issue.number
+            Title = $issue.title
+            Reason = 'belum ditandai siap oleh pemilik'
+        }
+        continue
+    }
+
     $ready += $row
 }
 
@@ -137,5 +146,5 @@ Write-Host 'Cek dulu dengan:' -ForegroundColor Cyan
 Write-Host "  .\scripts\check-ticket.ps1 $($first.number)"
 Write-Host ''
 Write-Host 'Lalu buat branch:' -ForegroundColor Cyan
-Write-Host "  git checkout -b $($first.number)-$slug"
+Write-Host "  git checkout -b feat/$($first.number)-$slug"
 Write-Host ''

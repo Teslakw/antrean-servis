@@ -4,6 +4,8 @@ Tiga orang. Pembagian mengikuti layar. Setiap layar punya satu PIC, sementara ko
 
 Baseline tampilan yang sudah disetujui ada di [UI-BRIEF.md](UI-BRIEF.md). Jangan mendesain ulang header, palet, atau Beranda tanpa persetujuan.
 
+Peta tiket ringkas yang dipin ada di issue [#30](https://github.com/Teslakw/antrean-servis/issues/30). Halaman itu yang paling cepat dibaca sebelum mengambil tiket; detail tetap ada di tiket masing-masing.
+
 | Nama | GitHub | Fokus | Kekuatan | Tiket | Profil |
 |---|---|---|---|---|---|
 | Teslakw | @Teslakw | Beranda, Daftar, Detail, komponen, nota PDF | Terbiasa Flutter dan UI | #1, #3, #4, #5, #11 | [teslakw.md](teslakw.md) |
@@ -37,6 +39,8 @@ Lapisan bersama:
 
 Tiket di tahap yang sama boleh dikerjakan bersamaan. Tiket tahap berikutnya menunggu prasyaratnya selesai.
 
+Tahap hanya urutan kasar. Yang mengikat adalah label `siap`, label `blocked`, dan status tiket prasyarat. Tiket berlabel `siap` boleh dimulai walau nomor tahapnya lebih tinggi.
+
 | Tahap | Tiket | Prasyarat |
 |---|---|---|
 | 1 | #1 komponen, #2 form servis, #6 database sqflite | tidak ada |
@@ -44,18 +48,18 @@ Tiket di tahap yang sama boleh dikerjakan bersamaan. Tiket tahap berikutnya menu
 | 3 | #5 detail servis, #10 WhatsApp, #11 nota | #1 dan #6 |
 | 4 | #9 integrasi, #12 test dan uji manual, #13 rilis, #14 API | #7, #8, dan #5 |
 
-Aturan keras: tiket berlabel `blocked` belum boleh dikerjakan. Sebelum mulai, buka tiket dan periksa baris **Tergantung**. Kalau tiket prasyarat masih terbuka, berhenti.
+Aturan keras: tiket berlabel `blocked` atau belum berlabel `siap` belum boleh dikerjakan. Sebelum mulai, buka tiket dan periksa baris **Tergantung**. Kalau tiket prasyarat masih terbuka, berhenti.
 
 ## Cara mengambil tiket
 
-1. Buka GitHub Issues, filter label nama Anda, misalnya `label:mangde`.
+1. Buka GitHub Issues, filter label nama Anda, misalnya `label:mangde`, lalu cari yang berlabel `siap`.
 2. Jalankan `.\scripts\check-ticket.ps1 <nomor>` untuk memastikan tiket boleh dimulai.
-3. Pilih tiket dengan label `tahap-1` lebih dulu. Jangan lompat ke tahap berikutnya.
+3. Kalau ada beberapa tiket `siap`, pilih tahap paling kecil. Kalau hanya ada tiket tahap lebih tinggi yang `siap`, tiket itu boleh dikerjakan.
 4. Tulis komentar "saya ambil tiket ini" supaya tidak dobel.
-5. Buat branch dengan nomor tiket, contoh `6-database-sqflite`.
+5. Buat branch dengan nomor tiket, contoh `feat/6-database-sqflite`.
 6. Kerjakan, lalu buka pull request yang menulis `Closes #6`.
 
-Kalau tiket masih `blocked`, jangan buat branch. Komentar di tiket: "menunggu #6 selesai".
+Kalau tiket masih `blocked` atau belum berlabel `siap`, jangan buat branch. Komentar di tiket: "menunggu #6 selesai" atau "minta tanda siap".
 
 ## Cara meminta bantuan AI
 
@@ -63,15 +67,15 @@ Tempel salah satu prompt ini di chat AI, lalu ikuti instruksinya.
 
 **Teslakw**
 
-> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/teslakw.md`. Saya kerjakan tiket #1. Cek dulu apakah tiket ini masih `blocked`. Kalau tidak, jelaskan rencana teknis singkat, lalu bantu saya sampai pull request dibuka.
+> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/teslakw.md`. Saya kerjakan tiket #3. Cek dulu apakah tiket ini masih `blocked` atau belum berlabel `siap`. Kalau belum boleh, jelaskan tiket mana yang harus selesai. Kalau boleh, jelaskan rencana teknis singkat, lalu bantu saya sampai pull request dibuka.
 
 **Mangde**
 
-> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/mangde.md`. Saya kerjakan tiket #6. Cek dulu apakah tiket ini masih `blocked`. Kalau ya, jelaskan tiket mana yang harus selesai. Kalau tidak, jelaskan rencana teknis singkat, lalu bantu saya langkah demi langkah.
+> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/mangde.md`. Saya kerjakan tiket #6. Cek dulu apakah tiket ini masih `blocked` atau belum berlabel `siap`. Kalau belum boleh, jelaskan tiket mana yang harus selesai. Kalau boleh, jelaskan rencana teknis singkat, lalu bantu saya langkah demi langkah.
 
 **Mahesa**
 
-> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/mahesa.md`. Saya kerjakan tiket #2. Cek dulu apakah tiket ini masih `blocked`. Kalau ya, jelaskan tiket mana yang harus selesai. Kalau tidak, jelaskan dengan bahasa sederhana, beri perintah yang bisa saya copy-paste, dan periksa hasilnya satu per satu.
+> Kamu asisten coding untuk repo antrean-servis. Baca `AGENTS.md`, `docs/team/AI-GUIDE.md`, dan `docs/team/mahesa.md`. Saya kerjakan tiket #2. Cek dulu apakah tiket ini masih `blocked` atau belum berlabel `siap`. Kalau belum boleh, jelaskan tiket mana yang harus selesai. Kalau boleh, jelaskan dengan bahasa sederhana, beri perintah yang bisa saya copy-paste, dan periksa hasilnya satu per satu.
 
 ## Aturan kerja
 

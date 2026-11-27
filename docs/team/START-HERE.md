@@ -11,6 +11,7 @@ Ikuti urutan ini sebelum menulis kode.
 3. Baca `docs/team/AI-GUIDE.md`.
 4. Jalankan `.\scripts\next-ticket.ps1 -Member <nama>` untuk melihat tiket yang siap.
 5. Jalankan `.\scripts\check-ticket.ps1 <nomor>` untuk tiket yang dipilih.
+6. Peta ringkas semua tiket ada di issue [#30](https://github.com/Teslakw/antrean-servis/issues/30).
 
 Kalau hasilnya `BELUM BOLEH DIMULAI`:
 
@@ -44,7 +45,7 @@ Kalau belum bisa menjalankan script, baca `docs/SETUP.md` untuk memasang Flutter
 ## Aturan yang tidak boleh dilanggar
 
 - Jangan menulis kode sebelum `check-ticket.ps1` menyatakan boleh.
-- Jangan mengerjakan tiket berlabel `blocked`.
+- Jangan mengerjakan tiket berlabel `blocked` atau belum berlabel `siap`.
 - Jangan mengubah file di luar area yang tercantum di profil.
 - Jangan mulai tiket berikutnya sebelum PR sebelumnya mendapat label `lulus` dan di-merge.
 - Jangan mengarang hasil test. Jalankan `flutter analyze` dan `flutter test`.

@@ -36,6 +36,7 @@ foreach ($dependency in $dependencies) {
 }
 
 $hasBlockedLabel = $issue.labels.name -contains 'blocked'
+$hasReadyLabel = $issue.labels.name -contains 'siap'
 
 if ($openDependencies.Count -gt 0) {
     Write-Host 'BELUM BOLEH DIMULAI' -ForegroundColor Red
@@ -53,10 +54,17 @@ if ($hasBlockedLabel) {
     exit 1
 }
 
+if (-not $hasReadyLabel) {
+    Write-Host 'BELUM BOLEH DIMULAI' -ForegroundColor Red
+    Write-Host 'Label siap belum ada. Semua prasyarat sudah tertutup,'
+    Write-Host 'jadi minta pemilik tiket menandai tiket siap lebih dulu.'
+    exit 1
+}
+
 Write-Host 'BOLEH DIMULAI' -ForegroundColor Green
 
 $slug = ($issue.title.ToLower() -replace '[^a-z0-9]+', '-').Trim('-')
 Write-Host ''
 Write-Host 'Buat branch dengan perintah ini:'
-Write-Host "git checkout -b $Number-$slug" -ForegroundColor Cyan
+Write-Host "git checkout -b feat/$Number-$slug" -ForegroundColor Cyan
 Write-Host ''
