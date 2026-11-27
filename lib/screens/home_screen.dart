@@ -8,7 +8,6 @@ import '../models/enums.dart';
 import '../models/service.dart';
 import '../providers/service_provider.dart';
 import '../widgets/featured_service_card.dart';
-import '../widgets/search_glyph.dart';
 import '../widgets/state_views.dart';
 import '../widgets/tinted_image.dart';
 import 'service_detail_screen.dart';
@@ -17,11 +16,15 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({
     required this.onSeeAll,
     required this.onNewService,
+    required this.onOpenNotifications,
+    required this.onOpenProfile,
     super.key,
   });
 
   final VoidCallback onSeeAll;
   final VoidCallback onNewService;
+  final VoidCallback onOpenNotifications;
+  final VoidCallback onOpenProfile;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -64,8 +67,10 @@ class _HomeScreenState extends State<HomeScreen> {
           padding: const EdgeInsets.fromLTRB(20, 10, 20, 144),
           children: [
             _Header(
-              greeting: _greeting(now),
-              onSearch: widget.onSeeAll,
+              now: now,
+              hasOverdue: hasOverdue,
+              onOpenNotifications: widget.onOpenNotifications,
+              onOpenProfile: widget.onOpenProfile,
             ),
             const SizedBox(height: 18),
             _Hero(
@@ -140,13 +145,6 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 }
 
-String _greeting(DateTime now) {
-  if (now.hour < 11) return 'Selamat pagi';
-  if (now.hour < 15) return 'Selamat siang';
-  if (now.hour < 19) return 'Selamat sore';
-  return 'Selamat malam';
-}
-
 BoxDecoration _cardDecoration({double radius = 24}) {
   return BoxDecoration(
     color: surface,
@@ -156,10 +154,17 @@ BoxDecoration _cardDecoration({double radius = 24}) {
 }
 
 class _Header extends StatelessWidget {
-  const _Header({required this.greeting, required this.onSearch});
+  const _Header({
+    required this.now,
+    required this.hasOverdue,
+    required this.onOpenNotifications,
+    required this.onOpenProfile,
+  });
 
-  final String greeting;
-  final VoidCallback onSearch;
+  final DateTime now;
+  final bool hasOverdue;
+  final VoidCallback onOpenNotifications;
+  final VoidCallback onOpenProfile;
 
   @override
   Widget build(BuildContext context) {
@@ -168,37 +173,59 @@ class _Header extends StatelessWidget {
       children: [
         Row(
           children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(9),
-              child: Image.asset(
-                'assets/images/logo-brave.png',
-                width: 30,
-                height: 30,
+            _CircleIcon(
+              icon: Icons.settings_outlined,
+              tooltip: 'Profil dan pengaturan',
+              onTap: onOpenProfile,
+            ),
+            Expanded(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(12),
+                      child: Image.asset(
+                        'assets/images/logo-brave.png',
+                        width: 44,
+                        height: 44,
+                      ),
+                    ),
+                    const SizedBox(width: 8),
+                    const Text(
+                      'Brave Service',
+                      style: TextStyle(
+                        color: ink,
+                        fontSize: 15,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.2,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+            ),
+            _CircleIcon(
+              icon: Icons.notifications_none_rounded,
+              tooltip: 'Notifikasi',
+              onTap: onOpenNotifications,
+              hasDot: hasOverdue,
             ),
             const SizedBox(width: 8),
-            const Text(
-              'Brave Service',
-              style: TextStyle(
-                color: ink,
-                fontSize: 13,
-                fontWeight: FontWeight.w700,
-              ),
-            ),
-            const Spacer(),
-            _HeaderCircle(
-              tooltip: 'Cari servis',
-              onTap: onSearch,
-              child: const SearchGlyph(size: 20, color: ink),
+            _CircleIcon(
+              icon: Icons.person_outline_rounded,
+              tooltip: 'Profil',
+              onTap: onOpenProfile,
             ),
           ],
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 14),
         Text(
-          '$greeting,',
+          formatTanggalLengkap(now),
           style: const TextStyle(
             color: muted,
-            fontSize: 13,
+            fontSize: 12,
             fontWeight: FontWeight.w600,
           ),
         ),
@@ -214,42 +241,67 @@ class _Header extends StatelessWidget {
   }
 }
 
-class _HeaderCircle extends StatelessWidget {
-  const _HeaderCircle({
-    required this.child,
+class _CircleIcon extends StatelessWidget {
+  const _CircleIcon({
+    required this.icon,
     required this.tooltip,
     required this.onTap,
+    this.hasDot = false,
   });
 
-  final Widget child;
+  final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
+  final bool hasDot;
 
   @override
   Widget build(BuildContext context) {
     return Tooltip(
       message: tooltip,
-      child: Material(
-        color: Colors.transparent,
-        shape: const CircleBorder(),
-        child: InkWell(
-          onTap: onTap,
-          customBorder: const CircleBorder(),
-          child: Container(
-            width: 44,
-            height: 44,
-            decoration: const BoxDecoration(
-              color: surface,
-              shape: BoxShape.circle,
-              boxShadow: cardShadows,
+      child: Semantics(
+        button: true,
+        label: tooltip,
+        child: Material(
+          color: Colors.transparent,
+          shape: const CircleBorder(),
+          child: InkWell(
+            onTap: onTap,
+            customBorder: const CircleBorder(),
+            child: Container(
+              width: 40,
+              height: 40,
+              decoration: const BoxDecoration(
+                color: surface,
+                shape: BoxShape.circle,
+                boxShadow: cardShadows,
+              ),
+              child: Stack(
+                children: [
+                  Center(child: Icon(icon, color: ink, size: 19)),
+                  if (hasDot)
+                    Positioned(
+                      top: 8,
+                      right: 9,
+                      child: Container(
+                        width: 7,
+                        height: 7,
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFB3261E),
+                          shape: BoxShape.circle,
+                          border: Border.all(color: surface, width: 1.2),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
             ),
-            child: Center(child: child),
           ),
         ),
       ),
     );
   }
 }
+
 class _Hero extends StatelessWidget {
   const _Hero({
     required this.nextQueueCode,

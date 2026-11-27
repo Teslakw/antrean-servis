@@ -52,7 +52,7 @@ Jangan menulis kode untuk tiket berlabel `blocked`. Setelah pull request dibuka,
 
 | Nama | File yang dipegang |
 |---|---|
-| Teslakw | `lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/widgets/`, `lib/app.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/services/receipt_service.dart`, `assets/`, `android/app/src/main/res/`, `AndroidManifest.xml` |
+| Teslakw | `lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/screens/notifications_screen.dart`, `lib/screens/profile_screen.dart`, `lib/screens/search_screen.dart`, `lib/widgets/`, `lib/app.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/services/receipt_service.dart`, `assets/`, `android/app/src/main/res/`, `AndroidManifest.xml` |
 | Mangde | `lib/models/`, `lib/data/`, `lib/providers/`, `lib/core/validators.dart`, `lib/core/queue_code.dart`, `lib/services/sync_service.dart` |
 | Mahesa | `lib/screens/service_form_screen.dart`, `lib/screens/service_detail_screen.dart` (hanya tombol aksi), `lib/services/`, `test/`, `README.md`, `android/app/src/main/AndroidManifest.xml` |
 
