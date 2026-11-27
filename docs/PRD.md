@@ -233,7 +233,7 @@ Tiga orang. Satu orang memegang seluruh tampilan supaya konsisten, dua orang mem
 |---|---|---|
 | FE | Semua layar, komponen bersama, tema, format tampilan | #1 sampai #5 |
 | BE inti | Model, sqflite, provider, aturan status, integrasi | #6 sampai #9 |
-| BE pendukung | WhatsApp, nota, pengujian, rilis, laporan | #10 sampai #13 |
+| BE pendukung | WhatsApp, nota, pengujian, rilis, laporan | #10 sampai #14 |
 
 Pekerjaan mengikuti tiket GitHub, bukan jadwal tanggal. Urutan yang disarankan:
 

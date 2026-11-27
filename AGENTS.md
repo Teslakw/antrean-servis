@@ -35,6 +35,7 @@ Aplikasi Flutter untuk mencatat antrean servis laptop dan HP di satu konter. Dat
 | Menanyakan alasan keputusan teknis | `docs/DECISIONS.md` |
 | Melacak alur layer dan file | `docs/ARCHITECTURE.md` |
 | Mulai berkontribusi | `CONTRIBUTING.md` |
+| Melihat urutan tiket dan ketergantungan | `docs/BACKLOG.md` |
 
 ## Area file per orang
 
