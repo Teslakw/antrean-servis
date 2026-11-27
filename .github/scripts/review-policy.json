@@ -1,10 +1,17 @@
 {
   "areas": {
     "owner": [
-      "lib/screens/",
+      "lib/screens/home_screen.dart",
+      "lib/screens/queue_list_screen.dart",
+      "lib/screens/service_detail_screen.dart",
       "lib/widgets/",
+      "lib/app.dart",
       "lib/core/app_theme.dart",
       "lib/core/formatters.dart",
+      "lib/services/receipt_service.dart",
+      "test/widgets/",
+      "pubspec.yaml",
+      "pubspec.lock",
       ".github/",
       "scripts/"
     ],
@@ -15,13 +22,15 @@
       "lib/core/validators.dart",
       "lib/core/queue_code.dart",
       "lib/main.dart",
+      "lib/services/sync_service.dart",
       "test/",
       "pubspec.yaml",
       "pubspec.lock"
     ],
     "mahesa": [
-      "lib/services/",
+      "lib/screens/service_form_screen.dart",
       "lib/screens/service_detail_screen.dart",
+      "lib/services/",
       "android/app/src/main/AndroidManifest.xml",
       "test/",
       "pubspec.yaml",

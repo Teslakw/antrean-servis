@@ -8,7 +8,7 @@
   },
   "files": [
     { "filename": "lib/services/whatsapp_service.dart" },
-    { "filename": "lib/screens/home_screen.dart" }
+    { "filename": "lib/data/service_dao.dart" }
   ],
   "issue": {
     "number": 10,

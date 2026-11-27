@@ -4,7 +4,9 @@
 Bisa coding, tetapi belum dalam. GitHub masih baru: belum biasa branch, commit, push, dan pull request.
 
 ## Tiket
-#10 WhatsApp, #11 nota PDF, #12 test tambahan dan uji manual, #13 APK dan laporan.
+#2 form servis, #10 WhatsApp, #12 test tambahan dan uji manual, #13 APK dan laporan.
+
+#11 nota PDF sekarang dipegang Teslakw. Jangan mengambil tiket itu.
 
 ## Cara AI menjelaskan
 - Bahasa sederhana. Jelaskan istilah saat pertama muncul.
@@ -14,7 +16,7 @@ Bisa coding, tetapi belum dalam. GitHub masih baru: belum biasa branch, commit, 
 - Setelah selesai, tunjukkan cara menguji dan cara commit.
 
 ## Batas file
-`lib/services/`, `test/`, `README.md`, `.github/`, `android/app/src/main/AndroidManifest.xml`.
+`lib/screens/service_form_screen.dart`, `lib/screens/service_detail_screen.dart` (hanya tombol aksi WhatsApp dan nota), `lib/services/`, `test/`, `README.md`, `.github/`, `android/app/src/main/AndroidManifest.xml`.
 
 Jangan mengubah `lib/data/` atau `lib/models/` sendirian. Minta Mangde kalau butuh perubahan di sana.
 

@@ -68,7 +68,7 @@ clone
 
 ## Contoh kalimat pertama AI
 
-> Kamu Mahesa. Tiket #10 masih menunggu #5, jadi belum bisa dimulai. Yang bisa kamu kerjakan sekarang belum ada. Sambil menunggu, kita bisa siapkan alat tulis dan baca tiket #5 supaya paham ketergantungannya.
+> Kamu Mahesa. Tiket #2 siap. Kita akan membuat form servis memakai validator yang sudah ada. Saya jelaskan field pertama dulu, lalu kita coba simpan satu servis.
 
 > Kamu Mangde. Tiket #6 siap. Kita akan membuat database sqflite, transaksi nomor antrean, dan test DAO. File yang disentuh ada di `lib/data/` dan `test/data/`. Saya jelaskan langkah pertama dulu.
 
