@@ -44,6 +44,9 @@ class ServiceProvider extends ChangeNotifier {
 
   List<Service> get recent => _all.take(5).toList();
 
+  /// Semua servis tanpa filter, dipakai feed notifikasi.
+  List<Service> get allServices => List.unmodifiable(_all);
+
   /// Dipakai layar detail supaya tidak terpengaruh filter daftar.
   Service? findById(int id) {
     for (final service in _all) {

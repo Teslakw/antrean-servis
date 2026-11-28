@@ -159,6 +159,7 @@ class ServiceProvider extends ChangeNotifier {
 
   List<Service> get items;          // sudah difilter dan dicari
   List<Service> get recent;         // 5 terbaru
+  List<Service> get allServices;    // semua, untuk feed notifikasi
   Service? findById(int id);        // untuk layar detail
   String get nextQueueCode;         // untuk tampilan saja
   int countFor(ServiceStatus? status);
@@ -177,6 +178,7 @@ class ServiceProvider extends ChangeNotifier {
 Perilaku wajib:
 
 - `items` menyaring berdasarkan `filter` dan `query` sekaligus. Pencarian tidak peka huruf besar kecil dan mencocokkan nama pelanggan atau kode antrean.
+- `allServices` tidak terpengaruh filter/pencarian dan dipakai feed notifikasi.
 - `summaryFor` menghitung masuk, selesai, dan pendapatan sesuai `docs/DATA-MODEL.md`.
 - `create` menambahkan hasil ke daftar tanpa memuat ulang seluruh data, dan mengurut ulang daftar dengan aturan `findAll` (`dateIn` terbaru, lalu `id` terbesar) karena entri boleh mundur tanggal.
 - `advanceStatus` mengganti satu baris di daftar, tidak memuat ulang.
