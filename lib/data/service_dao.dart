@@ -106,6 +106,11 @@ class ServiceDao {
     final now = _clock();
     await db.transaction((txn) async {
       final current = await _readCurrent(txn, id);
+      // Pengaman integritas, dibaca ulang di dalam transaksi: dua aksi yang
+      // berdekatan tidak bisa menulis status dan riwayat ganda.
+      if (current.status.next != toStatus) {
+        throw StateError('Transisi status tidak valid.');
+      }
       await txn.update(
         'services',
         {
