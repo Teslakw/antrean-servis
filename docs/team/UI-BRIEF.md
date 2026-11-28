@@ -6,6 +6,8 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 
 ![Daftar antrean Brave Service](screenshots/antrean.png)
 
+![Detail servis Brave Service](screenshots/detail.png)
+
 ## Wajib diikuti
 
 - Nama aplikasi: **Brave Service**.

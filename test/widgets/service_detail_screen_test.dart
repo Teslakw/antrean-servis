@@ -1,0 +1,115 @@
+import 'package:antrean_servis/data/service_repository.dart';
+import 'package:antrean_servis/models/enums.dart';
+import 'package:antrean_servis/providers/service_provider.dart';
+import 'package:antrean_servis/screens/service_detail_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
+import 'package:provider/provider.dart';
+
+void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('id_ID');
+  });
+
+  Future<ServiceProvider> pumpDetail(
+    WidgetTester tester, {
+    required int serviceId,
+  }) async {
+    tester.view.physicalSize = const Size(420, 1000);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    final provider = ServiceProvider(InMemoryServiceRepository.seeded());
+    await provider.load();
+
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: provider,
+        child: MaterialApp(
+          home: ServiceDetailScreen(serviceId: serviceId),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    return provider;
+  }
+
+  testWidgets('menampilkan info servis, biaya, dan riwayat',
+      (tester) async {
+    await pumpDetail(tester, serviceId: 6);
+
+    expect(find.text('SRV-006'), findsOneWidget);
+    expect(find.text('Dewi Lestari'), findsOneWidget);
+    expect(find.text('Acer · Laptop'), findsOneWidget);
+    expect(find.text('Keyboard tidak berfungsi'), findsOneWidget);
+    expect(find.text('Belum diestimasi'), findsOneWidget);
+    expect(find.text('Belum ada'), findsOneWidget);
+    expect(find.text('Ubah ke Dicek'), findsOneWidget);
+    expect(find.text('Diterima'), findsWidgets);
+  });
+
+  testWidgets('tombol ubah status memajukan satu langkah', (tester) async {
+    final provider = await pumpDetail(tester, serviceId: 6);
+
+    await tester.tap(find.text('Ubah ke Dicek'));
+    await tester.pumpAndSettle();
+
+    expect(provider.findById(6)!.status, ServiceStatus.dicek);
+    expect(find.text('Ubah ke Dikerjakan'), findsOneWidget);
+    expect(await provider.historyFor(6), hasLength(2));
+  });
+
+  testWidgets('dialog Selesai memakai estimasi dan bisa dibatalkan',
+      (tester) async {
+    final provider = await pumpDetail(tester, serviceId: 3);
+
+    await tester.tap(find.text('Ubah ke Selesai'));
+    await tester.pumpAndSettle();
+    expect(find.text('Biaya final'), findsWidgets);
+    expect(find.text('200000'), findsOneWidget);
+
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+    expect(provider.findById(3)!.status, ServiceStatus.dikerjakan);
+  });
+
+  testWidgets('menyimpan biaya final mengubah status menjadi Selesai',
+      (tester) async {
+    final provider = await pumpDetail(tester, serviceId: 3);
+
+    await tester.tap(find.text('Ubah ke Selesai'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextFormField), '300000');
+    await tester.tap(find.text('Simpan'));
+    await tester.pumpAndSettle();
+
+    final service = provider.findById(3)!;
+    expect(service.status, ServiceStatus.selesai);
+    expect(service.finalCost, 300000);
+    expect(find.text('Ubah ke Diambil'), findsOneWidget);
+  });
+
+  testWidgets('Diambil memakai konfirmasi dan tidak menyisakan tombol',
+      (tester) async {
+    final provider = await pumpDetail(tester, serviceId: 4);
+
+    await tester.tap(find.text('Ubah ke Diambil'));
+    await tester.pumpAndSettle();
+    expect(find.text('Tandai diambil?'), findsOneWidget);
+    expect(find.text('Rp 180.000'), findsOneWidget);
+
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+    expect(provider.findById(4)!.status, ServiceStatus.selesai);
+
+    await tester.tap(find.text('Ubah ke Diambil'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Ya, ambil'));
+    await tester.pumpAndSettle();
+
+    expect(provider.findById(4)!.status, ServiceStatus.diambil);
+    expect(find.textContaining('Ubah ke'), findsNothing);
+  });
+}
