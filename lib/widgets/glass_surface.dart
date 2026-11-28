@@ -14,6 +14,7 @@ class GlassSurface extends StatelessWidget {
     this.blurSigma = 24,
     this.padding,
     this.tintColor,
+    this.gradient,
     this.borderColor,
     this.shadows,
     super.key,
@@ -55,6 +56,7 @@ class GlassSurface extends StatelessWidget {
   final double blurSigma;
   final EdgeInsetsGeometry? padding;
   final Color? tintColor;
+  final Gradient? gradient;
   final Color? borderColor;
   final List<BoxShadow>? shadows;
 
@@ -63,21 +65,22 @@ class GlassSurface extends StatelessWidget {
     final border = borderColor ?? (dark ? dockBorder : outline);
     final boxShadows = shadows ?? (dark ? dockShadows : cardShadows);
 
-    final gradient = tintColor == null
-        ? LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: dark
-                ? const [
-                    Color(0xCC18191D),
-                    Color(0xF218191D),
-                  ]
-                : [
-                    Colors.white.withValues(alpha: 0.72),
-                    Colors.white.withValues(alpha: 0.42),
-                  ],
-          )
-        : null;
+    final effectiveGradient = gradient ??
+        (tintColor == null
+            ? LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: dark
+                    ? const [
+                        Color(0xCC18191D),
+                        Color(0xF218191D),
+                      ]
+                    : [
+                        Colors.white.withValues(alpha: 0.72),
+                        Colors.white.withValues(alpha: 0.42),
+                      ],
+              )
+            : null);
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -91,8 +94,8 @@ class GlassSurface extends StatelessWidget {
           child: Container(
             padding: padding,
             decoration: BoxDecoration(
-              color: tintColor,
-              gradient: gradient,
+              color: effectiveGradient == null ? tintColor : null,
+              gradient: effectiveGradient,
               borderRadius: borderRadius,
               border: Border.all(color: border, width: 1.2),
             ),

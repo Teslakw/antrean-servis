@@ -19,7 +19,7 @@ Bisa coding, tetapi belum dalam. GitHub masih baru: belum biasa branch, commit, 
 - Setelah selesai, tunjukkan cara menguji dan cara commit.
 
 ## Batas file
-`lib/screens/service_form_screen.dart`, `lib/screens/service_detail_screen.dart` (hanya tombol aksi WhatsApp dan nota), `lib/services/`, `test/`, `README.md`, `.github/`, `android/app/src/main/AndroidManifest.xml`.
+`lib/screens/service_form_screen.dart`, `lib/screens/service_detail_screen.dart` (hanya tombol aksi WhatsApp dan nota), `lib/services/`, `test/`, `README.md`, `android/app/src/main/AndroidManifest.xml`.
 
 Jangan mengubah `lib/data/` atau `lib/models/` sendirian. Minta Mangde kalau butuh perubahan di sana.
 
@@ -28,7 +28,7 @@ Jangan mengubah `lib/data/` atau `lib/models/` sendirian. Minta Mangde kalau but
 ```powershell
 git clone https://github.com/Teslakw/antrean-servis.git
 cd antrean-servis
-git checkout -b 10-whatsapp
+git checkout -b feat/10-whatsapp
 ```
 
 Setelah mengubah file:
@@ -37,7 +37,7 @@ Setelah mengubah file:
 git status
 git add lib/services/whatsapp_service.dart
 git commit -m "feat(whatsapp): buka chat dengan pesan siap kirim"
-git push -u origin 10-whatsapp
+git push -u origin feat/10-whatsapp
 ```
 
 Lalu buka tautan yang muncul di terminal, isi pull request, dan tulis `Closes #10`.

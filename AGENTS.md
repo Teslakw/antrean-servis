@@ -4,9 +4,9 @@ Aplikasi Flutter untuk mencatat antrean servis laptop dan HP di satu konter. Dat
 
 ## Baru membuka repo ini
 
-Baca `docs/team/START-HERE.md` sebelum menyentuh kode. Tanyakan anggota yang dibantu, baca profilnya di `docs/team/`, lalu jalankan `.\scripts\next-ticket.ps1` dan `.\scripts\check-ticket.ps1 <nomor>`.
+Baca `docs/team/START-HERE.md` sebelum menyentuh kode. Tanyakan anggota yang dibantu, baca profilnya di `docs/team/`, lalu jalankan `.\scripts\next-ticket.ps1`, `.\scripts\ai-brief.ps1`, dan `.\scripts\check-ticket.ps1 <nomor>`.
 
-Jangan menulis kode untuk tiket berlabel `blocked`. Setelah pull request dibuka, tunggu label `lulus` dari Review gate dan PR di-merge sebelum mengambil tiket berikutnya.
+Jangan menulis kode untuk tiket berlabel `blocked` atau belum berlabel `siap`. Setelah pull request dibuka, tunggu label `lulus` dari Review gate dan PR di-merge sebelum mengambil tiket berikutnya.
 
 ## Perintah
 
@@ -18,11 +18,12 @@ Jangan menulis kode untuk tiket berlabel `blocked`. Setelah pull request dibuka,
 | `flutter test` | wajib lulus sebelum pull request |
 | `.\scripts\next-ticket.ps1 -Member <nama>` | melihat tiket yang siap |
 | `.\scripts\check-ticket.ps1 <nomor>` | memastikan tiket boleh dimulai |
+| `.\scripts\ai-brief.ps1 -Member <nama>` | membuat brief tiket siap tempel ke AI |
 | `flutter build apk --release` | membuat APK untuk tiket rilis |
 
 ## Aturan kerja
 
-1. Satu tiket satu branch satu pull request. Nama branch `<nomor>-<slug>`, contoh `3-daftar-antrean`.
+1. Satu tiket satu branch satu pull request. Nama branch `feat/<nomor>-<slug>`, contoh `feat/3-daftar-antrean`. Untuk perbaikan gunakan `fix/`, untuk dokumentasi `docs/`.
 2. Baca `docs/CONTRACT.md` sebelum menulis kode. Field dan method baru diperbarui di file itu pada pull request yang sama.
 3. Uang selalu `int` rupiah. Tanggal di model `DateTime`, di database epoch milidetik.
 4. Status hanya maju lewat `ServiceStatus.next`. Urutan status tidak ditulis ulang di widget.
@@ -39,6 +40,7 @@ Jangan menulis kode untuk tiket berlabel `blocked`. Setelah pull request dibuka,
 | Menyentuh field, tabel, status, atau ringkasan | `docs/DATA-MODEL.md` |
 | Menambah atau memakai method provider dan repository | `docs/CONTRACT.md` |
 | Menyentuh warna, tata letak, atau komponen | `docs/DESIGN.md` |
+| Menyentuh UI, header, atau navigasi | `docs/team/UI-BRIEF.md` |
 | Menulis atau menjalankan pengujian | `docs/TESTING.md` |
 | Menanyakan alasan keputusan teknis | `docs/DECISIONS.md` |
 | Melacak alur layer dan file | `docs/ARCHITECTURE.md` |
@@ -47,13 +49,14 @@ Jangan menulis kode untuk tiket berlabel `blocked`. Setelah pull request dibuka,
 | Mengerjakan tiket sebagai anggota tim | `docs/team/README.md`, lalu profil di `docs/team/` |
 | Menjadi AI pendamping anggota | `docs/team/AI-GUIDE.md` |
 | Memasang atau memperbaiki toolchain | `docs/SETUP.md` |
+| Menyiapkan atau memakai Supabase | `docs/SUPABASE.md` |
 
 ## Area file per orang
 
 | Nama | File yang dipegang |
 |---|---|
-| Teslakw | `lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/widgets/`, `lib/app.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/services/receipt_service.dart` |
-| Mangde | `lib/models/`, `lib/data/`, `lib/providers/`, `lib/core/validators.dart`, `lib/core/queue_code.dart`, `lib/services/sync_service.dart` |
+| Teslakw | `lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/screens/notifications_screen.dart`, `lib/screens/profile_screen.dart`, `lib/screens/search_screen.dart`, `lib/screens/splash_screen.dart`, `lib/widgets/`, `lib/app.dart`, `lib/main.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/core/supabase_bootstrap.dart`, `lib/services/receipt_service.dart`, `assets/`, `config/`, `supabase/`, `android/app/src/main/res/`, `AndroidManifest.xml`, `.gitignore` |
+| Mangde | `lib/models/`, `lib/data/`, `lib/providers/`, `lib/core/validators.dart`, `lib/core/queue_code.dart`, `lib/services/sync_service.dart`, `supabase/migrations/` |
 | Mahesa | `lib/screens/service_form_screen.dart`, `lib/screens/service_detail_screen.dart` (hanya tombol aksi), `lib/services/`, `test/`, `README.md`, `android/app/src/main/AndroidManifest.xml` |
 
 Kalau perubahan harus menyentuh file di luar area sendiri, tulis komentar di tiket dulu dan tunggu pemilik file setuju.
@@ -62,7 +65,7 @@ Kalau perubahan harus menyentuh file di luar area sendiri, tulis komentar di tik
 
 - Mulai dari tiket: `gh issue view <nomor>`. Body tiket memuat konteks, file yang disentuh, dan kriteria selesai.
 - Sebelum menulis kode, baca `docs/team/AI-GUIDE.md` dan profil anggota yang mengerjakan.
-- Kalau tiket berlabel `blocked` atau prasyaratnya belum tertutup, berhenti dan jelaskan tiket mana yang harus selesai dulu.
+- Kalau tiket berlabel `blocked`, belum berlabel `siap`, atau prasyaratnya belum tertutup, berhenti dan jelaskan tiket mana yang harus selesai dulu.
 - Setelah pull request dibuka, ingatkan anggota untuk menunggu label `lulus` dari Review gate. Jangan menyarankan tiket berikutnya sebelum PR di-merge.
 - Kerjakan hanya isi tiket. Kalau menemukan kebutuhan di luar tiket, buka issue baru dan lanjutkan tiket sekarang.
 - `PlaceholderView` adalah penanda sementara. Hapus saat layar terkait sudah jadi.

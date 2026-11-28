@@ -1,4 +1,4 @@
-# PRD: Aplikasi Antrean Servis Laptop dan HP
+# PRD: Brave Service (Aplikasi Antrean Servis Laptop dan HP)
 
 Versi 1.0 · 27 November 2026 · Flutter, Provider, sqflite
 
@@ -196,7 +196,9 @@ Nama, alamat, dan logo bengkel belum ada, jadi nota memakai `[NAMA BENGKEL]` sam
 
 ### 11.3 API
 
-Dikerjakan hanya kalau MVP dan nilai tambah sudah lulus uji. Tiketnya #14 dan berlabel `blocked` sampai #9 dan #12 selesai. Pilihan: Supabase dengan pola local-first. Aplikasi menulis ke sqflite dulu, lalu mendorong baris dengan `updated_at` lebih baru ke server dan menarik perubahan saat aplikasi dibuka. Konflik diselesaikan dengan `updated_at` terbaru menang dan dicatat di log.
+Backend yang dipilih: **Supabase**. Setup awal (skema, RLS, auth, config) ada di `docs/SUPABASE.md` dan `supabase/migrations/`. Sinkronisasi penuh belum dikerjakan; tiketnya #14 dan berlabel `blocked` sampai #9 dan #12 selesai.
+
+Aplikasi tetap memakai data lokal (sqflite) supaya syarat tugas terpenuhi. Supabase dipakai untuk akses beberapa perangkat setelah MVP lulus uji. Aplikasi menulis ke sqflite dulu, lalu mendorong baris dengan `updated_at` lebih baru ke server dan menarik perubahan saat aplikasi dibuka. Konflik diselesaikan dengan `updated_at` terbaru menang dan dicatat di log.
 
 Mockapi.io lebih cepat dipasang tetapi tanpa autentikasi, sehingga data pelanggan terbuka bagi siapa pun yang tahu URL. Untuk tugas yang menampilkan data pelanggan, Supabase lebih mudah dipertanggungjawabkan.
 

@@ -1,6 +1,6 @@
 # Arah Visual
 
-Dibaca sebagai: aplikasi operasional konter servis di HP Android, dengan gaya **glass clean**: latar abu rata, kartu putih besar, aksen merah tegas, dan satu bilah kaca gelap di bawah.
+Dibaca sebagai: aplikasi operasional konter servis di HP Android, dengan gaya **monochrome clean**: latar abu sejuk, kartu putih besar, aksen hitam, dan bilah navigasi kaca terang yang mengambang.
 
 Tujuan: cepat dibaca sambil berdiri di meja servis. Satu angka penting per kartu, status selalu terbaca, aksi utama langsung terlihat.
 
@@ -8,22 +8,22 @@ Tujuan: cepat dibaca sambil berdiri di meja servis. Satu angka penting per kartu
 
 | Nama | Hex | Dipakai untuk | Kontras |
 |---|---|---|---|
-| Latar | `#EEF0F3` | Latar halaman, rata tanpa gradien | Dasar |
-| Tinta | `#15161A` | Teks utama | 15,84:1 di atas latar, 18,08:1 di atas putih |
-| Redup | `#5C6370` | Teks sekunder, label, ikon non-aktif | 5,30:1 di atas latar, 6,05:1 di atas putih |
-| Aksen | `#D12A1F` | Tombol utama, ikon aksen, tautan | 4,53:1 di atas latar, 5,17:1 di atas putih |
-| Aksen lembut | `#FDF1F0` | Latar tile ikon dan pill kecil | 4,68:1 untuk teks/ikon aksen di atasnya |
-| Putih | `#FFFFFF` | Kartu, input, dock aktif | Dasar |
-| Tile lembut | `#F6F7F9` | Tile ikon di dalam kartu | Dasar sekunder |
-| Garis | `#E5E7EB` | Pemisah tipis | Batas non-teks |
+| Latar | `#F4F5F7` | Latar halaman, rata tanpa gradien | Dasar |
+| Tinta | `#111318` | Teks utama, tombol, ikon aktif | 17,03:1 di atas latar, 18,58:1 di atas putih |
+| Redup | `#666C75` | Teks sekunder, label, ikon non-aktif | 4,85:1 di atas latar, 5,29:1 di atas putih |
+| Aksen | `#111318` | Tombol utama, ikon aktif, tautan | 17,03:1 di atas latar, 18,58:1 untuk teks putih di atasnya |
+| Aksen lembut | `#F1F2F4` | Latar tile ikon dan pill kecil | 16,59:1 untuk teks/ikon tinta di atasnya |
+| Putih | `#FFFFFF` | Kartu, input, kaca | Dasar |
+| Tile lembut | `#F7F7F9` | Tile ikon di dalam kartu | Dasar sekunder |
+| Garis | `#E6E7EB` | Pemisah tipis | Batas non-teks |
 
-Permukaan kaca hanya satu:
+Permukaan kaca:
 
 | Varian | Warna dasar | Efek | Dipakai untuk |
 |---|---|---|---|
-| Kaca gelap | `#18191D` alpha 95% + batas putih 12% | Blur 30 px, bayangan 0 14 30 rgba(16,24,40,0.20) | Bilah navigasi bawah mengambang |
+| Kaca terang | gradien `#FFFFFF` alpha 60% ke `#E9EBF0` alpha 40% + batas putih | Blur 40 px, bayangan 0 8 30 rgba(0,0,0,0.12) | Satu bilah navigasi bawah dengan lekuk tengah |
 
-Kartu tidak memakai kaca, gradien, atau border. Kedalaman datang dari bayangan lembut dan latar abu.
+Kartu tidak memakai kaca, gradien, atau border. Kedalaman datang dari bayangan lembut dan latar abu. Tidak ada panel hitam pekat dan tidak ada aksen ungu.
 
 Warna status memakai pasangan WCAG di `lib/core/status_meta.dart`:
 
@@ -58,7 +58,7 @@ Judul hero memakai tinggi baris 1,06 dan letter spacing -0,8. Angka rupiah dan n
 - Radius kartu 24, kartu stat 20, tile ikon 12, input 16, tombol dan chip berbentuk pil (999).
 - Bayangan kartu: `0 10 24 rgba(16,24,40,0.08)` ditambah `0 2 4 rgba(0,0,0,0.03)`.
 - Tidak ada garis tepi pada kartu. Garis hanya untuk pemisah di dalam kartu.
-- Bilah navigasi bawah: kapsul kaca gelap, radius 28, padding 8, mengambang 16 px dari tepi, dengan tab aktif berupa pil putih dan ikon merah.
+- Bilah navigasi bawah: satu bar kaca terang dengan lekuk di tengah, radius 28, mengambang 12 px dari tepi, empat ikon outline, dan tombol plus hitam di tengah.
 - Layar yang menampilkan daftar memberi ruang bawah 144 px supaya kartu terakhir tidak tertutup dock.
 
 ## Komponen
@@ -66,15 +66,15 @@ Judul hero memakai tinggi baris 1,06 dan letter spacing -0,8. Angka rupiah dan n
 ### Kartu servis
 
 ```text
-[ikon]  SRV-012              [Selesai]
-        Budi Santoso
+[foto 86]  SRV-012              [Selesai]
+           Budi Santoso
 
-        Lenovo · Laptop
-        Masuk 24 Nov 2026    [Lewat 4 hari]
+           Lenovo · Laptop
+           Masuk 24 Nov 2026    [Lewat 4 hari]
 ```
 
-- Tile ikon perangkat 38 px, latar `#F6F7F9`, ikon merah.
-- Kode antrean 13 px berat 700 warna redup.
+- Thumbnail foto perangkat 86 px, radius 16, warna asli dengan saturasi sedikit diturunkan.
+- Kode antrean 11,5 px berat 700 warna redup.
 - Nama pelanggan 15 px berat 700.
 - Badge status di kanan atas.
 - Baris bawah: tanggal masuk dan badge lewat waktu.
@@ -90,35 +90,70 @@ Ikon jam dan teks "Lewat N hari", hanya bila `Service.isOverdue` benar.
 
 ### Kartu ringkasan
 
-Tiga kartu sejajar: ikon merah, angka besar tabular, label kecil. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
+Label kecil "Ringkasan hari ini" di atas tiga angka di dalam kartu antrean: masuk, selesai, dan pendapatan. Angka besar tabular, label kecil, dipisah garis tipis. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
 
-### Kartu perhatian
+### Kartu servis berfoto
 
-Kartu gelap `#18191D` dengan ikon jam di lingkaran merah, label kecil `#FFB4AB`, judul putih, dan panah. Muncul hanya bila ada servis lewat 3 hari. Mengetuk kartu membuka daftar antrean.
+Dipakai di carousel Beranda. Foto perangkat di atas, informasi di bawah: kode, nama, merek dan jenis, tanggal masuk. Badge status di kiri atas foto, badge lewat waktu di bawahnya. Lebar 208, radius 22.
+
+### Chip kategori
+
+Baris horizontal: Semua, Laptop, HP, Lewat. Chip aktif berwarna hitam dengan teks putih. Semua, Laptop, HP, dan Lewat memakai ikon, bukan foto. Chip menyaring carousel, bukan data utama.
+
+### Banner foto
+
+Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, dan tautan "Cek sekarang". Warna teks mengikuti status: `#FFDAD6` untuk peringatan, putih redup untuk aman.
+
+### Foto
+
+- `assets/images/hero-workshop.jpg` untuk hero Beranda.
+- `assets/images/banner-repair.jpg` untuk banner perhatian.
+- `assets/images/device-laptop.jpg` dan `device-phone.jpg` untuk thumbnail.
+- Semua foto lokal, sumber di `assets/images/ATTRIBUTION.md`.
+- Foto memakai warna asli dengan saturasi sedikit diturunkan lewat `TintedImage`; jangan grayscale penuh. Lapisan gelap tipis tetap dipakai di area teks.
+- Tidak ada foto pelanggan asli di aplikasi.
+
+### Logo
+
+- `assets/images/logo-brave.png`: varian terang, huruf B hitam dengan bilah diagonal putih, latar transparan. Dipakai di header (30 px) dan sheet Profil (42 px).
+- `assets/images/logo-brave-dark.png`: varian gelap, huruf B putih dengan bilah hitam bergaris putih, latar transparan.
+- `assets/images/logo-brave-launcher.png`: komposisi kotak hitam membulat dengan varian gelap untuk ikon Android.
+- Nama aplikasi: Brave Service.
+- Logo dibuat ulang sebagai vektor lokal; tidak memakai gambar dari jaringan.
 
 ### Dock
 
-- Kapsul kaca gelap, tinggi 64, tab aktif berupa pil putih dengan ikon merah dan label tinta.
-- Tab non-aktif hanya ikon putih 72%.
-- Tombol "Servis baru" berupa lingkaran merah 46 px di ujung kanan.
-- Tooltip dan label semantik untuk setiap aksi.
+- Satu bar kaca terang dengan lekuk tengah, tinggi 64, memuat empat ikon outline.
+- Ikon aktif berwarna hitam dengan titik kecil di bawahnya. Ikon non-aktif redup.
+- Tombol "Servis baru" berupa lingkaran hitam 54 px di tengah, dengan cincin putih dan animasi shine monokrom yang berputar 4 detik.
+- Animasi shine berhenti saat pengaturan kurangi gerak aktif.
+- Ikon Beranda dan Antrean berpindah tab. Ikon Cari membuka halaman pencarian. Ikon Profil membuka halaman profil. Lonceng di header membuka halaman Notifikasi.
+- Semua ikon memakai outline Material dan punya tooltip serta label semantik.
 
 ### Tombol
 
-- Aksi utama: pil merah, teks putih, tinggi 52.
-- Aksi sekunder: pil putih, garis `#E5E7EB`, teks tinta.
-- Aksi teks: merah, tanpa isian.
+- Aksi utama: pil hitam, teks putih, tinggi 52.
+- Aksi sekunder: pil putih, garis `#E6E7EB`, teks tinta.
+- Aksi teks: hitam, tanpa isian.
 - Satu aksi utama per layar.
 
 ## Susunan layar
 
-**Beranda.** Sapaan kecil, judul "Servis hari ini" dua baris, ikon konter bulat di kanan. Kartu putih berisi antrean berikutnya, tanggal, pill "Hari ini", dan tombol plus merah. Tiga kartu ringkasan: masuk, selesai, pendapatan. Kartu gelap perhatian bila ada servis lewat 3 hari. Bagian "Servis terbaru" dengan tautan "Lihat semua" dan empat kartu servis. Dock kaca di bawah.
+**Splash.** Latar canvas, logo launcher 96 px di tengah, ring tipis yang membesar dan memudar, teks Brave Service muncul setelah logo. Animasi total sekitar 2,4 detik. Logo tidak fade dari transparan; cukup scale dari 0,68 ke 1 agar tidak berkedip. Ketuk di mana saja untuk lewati. Splash native memakai warna canvas yang sama.
+
+**Beranda.** Header: gear di kiri, logo Brave Service dan nama di tengah, lonceng notifikasi di kanan. Ikon profil ada di navigasi bawah, bukan di header. Di bawahnya tanggal hari ini, bukan sapaan, lalu judul "Servis hari ini". Kartu foto workshop dengan pil "Workshop". Di bawahnya kartu putih antrean berikutnya yang menumpuk: nomor, tombol plus hitam, tanggal, pill "Hari ini", dan tiga angka ringkasan. Baris chip Semua, Laptop, HP, Lewat dengan thumbnail perangkat. Banner foto bengkel berisi status perhatian dan tautan cek. Bagian "Servis terbaru" berupa carousel kartu berfoto perangkat. Dock kaca terang dengan plus di tengah.
+
+**Notifikasi.** Halaman penuh berisi daftar servis lewat 3 hari, dibuka dari lonceng di header. Keadaan kosong menjelaskan belum ada notifikasi.
+
+**Profil.** Halaman penuh berisi logo, nama Brave Service, versi, penyimpanan lokal, dan sumber foto. Dibuka dari ikon profil di dock.
+
+**Cari.** Halaman penuh dengan field pencarian autofocus, hasil nama atau nomor antrean, dan keadaan kosong. Dibuka dari ikon Cari di dock.
 
 **Antrean.** Kolom pencarian putih, baris chip filter (aktif gelap, non-aktif putih), daftar `ServiceCard`, tarik untuk muat ulang.
 
 **Form.** Field putih dengan label, pemilih jenis perangkat berupa dua tombol segmen, date picker, tombol simpan pil merah penuh di bawah.
 
-**Detail.** Kode besar dan badge status, kartu pelanggan, kartu perangkat, kartu biaya, timeline riwayat, dan bilah aksi bawah. Tombol WhatsApp dan nota memakai gaya sekunder.
+**Detail.** Hero foto kondisi setinggi 304 px dengan tombol kembali melayang dan pil "Foto kondisi". Di bawahnya satu sheet putih tanpa kartu: kode besar, status, pelanggan, keluhan, perangkat, biaya, dan timeline riwayat. Bilah aksi bawah berisi satu tombol status. Tombol WhatsApp dan nota memakai gaya sekunder.
 
 ## Keadaan
 
@@ -131,7 +166,7 @@ Kartu gelap `#18191D` dengan ikon jam di lingkaran merah, label kecil `#FFB4AB`,
 
 ## Gerak
 
-Tab dock berubah dalam 180 ms. Tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
+Tab dock berubah dalam 180 ms. Chip kategori berubah dalam 180 ms. Splash memakai animasi logo dan teks sekitar 2,4 detik, termasuk pengecualian yang disengaja. Shine tombol plus berjalan satu kali saat aplikasi dibuka, tidak berulang, supaya emulator dan baterai tidak terbebani. Selain itu, tidak ada animasi masuk, parallax, atau animasi dekoratif. Alasannya, aplikasi dipakai berulang setiap hari.
 
 ## Aksesibilitas
 

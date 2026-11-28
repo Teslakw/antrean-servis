@@ -29,6 +29,7 @@ macos/Pods/
 # Secrets and local config
 .env
 .env.*
+config/supabase.json
 *.secret
 google-services.json
 

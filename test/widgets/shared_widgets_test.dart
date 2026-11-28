@@ -245,6 +245,7 @@ void main() {
           data: const MediaQueryData(
             size: Size(360, 780),
             textScaler: TextScaler.linear(1.3),
+            disableAnimations: true,
           ),
           child: ChangeNotifierProvider(
             create: (_) =>
@@ -253,9 +254,10 @@ void main() {
           ),
         ),
       );
+      await tester.pump(const Duration(seconds: 4));
       await tester.pumpAndSettle();
 
-      expect(find.text('Beranda'), findsWidgets);
+      expect(find.byTooltip('Beranda'), findsOneWidget);
       expect(find.byTooltip('Servis baru'), findsOneWidget);
       expect(tester.takeException(), isNull);
 
@@ -268,6 +270,11 @@ void main() {
 
     testWidgets('Beranda menampilkan ringkasan dan servis terbaru',
         (tester) async {
+      tester.view.physicalSize = const Size(420, 1400);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+
       await tester.pumpWidget(
         ChangeNotifierProvider(
           create: (_) =>
@@ -276,13 +283,16 @@ void main() {
             home: HomeScreen(
               onSeeAll: () {},
               onNewService: () {},
+              onOpenNotifications: () {},
+              onOpenProfile: () {},
             ),
           ),
         ),
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('Servis\nhari ini'), findsOneWidget);
+      expect(find.text('Brave Service'), findsOneWidget);
+      expect(find.text('Ringkasan hari ini'), findsOneWidget);
       expect(find.text('Masuk'), findsOneWidget);
       expect(find.text('Pendapatan'), findsOneWidget);
       expect(find.text('SRV-007'), findsOneWidget);

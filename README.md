@@ -1,4 +1,4 @@
-# Antrean Servis
+# Brave Service
 
 Aplikasi Flutter untuk konter servis laptop dan HP. Mencatat perangkat masuk, memindahkan status pengerjaan, mengirim kabar lewat WhatsApp, dan menampilkan ringkasan harian. Data disimpan di perangkat, jadi aplikasi tetap jalan tanpa internet.
 
@@ -38,6 +38,8 @@ flutter build apk --release
 | [docs/team/README.md](docs/team/README.md) | Pembagian tiket per orang dan urutan pengerjaan |
 | [docs/team/START-HERE.md](docs/team/START-HERE.md) | Langkah pertama setelah clone, untuk manusia dan AI |
 | [docs/team/REVIEW-GATE.md](docs/team/REVIEW-GATE.md) | Pemeriksaan otomatis setiap pull request |
+| [docs/team/UI-BRIEF.md](docs/team/UI-BRIEF.md) | Baseline UI yang disetujui dan aturan branch |
+| [docs/SUPABASE.md](docs/SUPABASE.md) | Setup awal Supabase, skema, RLS, dan config |
 | [docs/SETUP.md](docs/SETUP.md) | Versi toolchain dan cara memasang lingkungan |
 | [AGENTS.md](AGENTS.md) | Aturan kerja untuk agen AI |
 | [CONTRIBUTING.md](CONTRIBUTING.md) | Alur branch, commit, pull request |

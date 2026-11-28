@@ -1,5 +1,5 @@
 name: antrean_servis
-description: Aplikasi antrean servis laptop dan HP untuk konter servis kecil.
+description: Brave Service, aplikasi antrean servis laptop dan HP.
 publish_to: 'none'
 version: 0.1.0+1
 
@@ -17,6 +17,7 @@ dependencies:
   pdf: ^3.11.0
   printing: ^5.13.0
   share_plus: ^10.0.0
+  supabase_flutter: ^2.18.3
 
 dev_dependencies:
   flutter_test:
@@ -26,3 +27,5 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+  assets:
+    - assets/images/
