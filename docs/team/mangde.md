@@ -7,7 +7,7 @@
 Kuat di logika dan struktur kode. Nyaman membaca kode orang lain dan mengurus database.
 
 ## Tiket
-#6 database sqflite, #7 provider sqflite, #8 status dan riwayat, #9 integrasi, #14 API, #31 perapian skema Supabase.
+#6 database sqflite, #7 provider sqflite, #8 status dan riwayat, #9 integrasi, #14 API, #31 perapian skema Supabase, #39 path foto kondisi.
 
 ## Cara AI menjelaskan
 - Ringkas dan teknis. Boleh langsung ke transaksi, indeks, dan penanganan galat.

@@ -7,7 +7,7 @@
 Bisa coding, tetapi belum dalam. GitHub masih baru: belum biasa branch, commit, push, dan pull request.
 
 ## Tiket
-#2 form servis, #10 WhatsApp, #12 test tambahan dan uji manual, #13 APK dan laporan.
+#2 form servis, #10 WhatsApp, #12 test tambahan dan uji manual, #13 APK dan laporan, #40 foto kondisi perangkat.
 
 #11 nota PDF sekarang dipegang Teslakw. Jangan mengambil tiket itu.
 

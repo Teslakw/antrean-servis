@@ -19,6 +19,8 @@ Sumber kebenaran adalah GitHub Issues. Tabel ini ringkasan supaya agen dan anggo
 | 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12 | menunggu #9, #12 | MVP |
 | 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | menunggu #9, #12; setup Supabase selesai (#28) | Bonus |
 | 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 7, 8 | siap setelah #9 | Bonus |
+| 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | menunggu #9 | Bonus |
+| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | menunggu #2, #39 | Bonus |
 | 32 | Rapikan ringkasan hari ini dan daftar terbaru di Beranda | Teslakw | 3 | - | selesai | MVP |
 
 Setup awal Supabase sudah selesai di #28. Tiket #31 mengaudit skema, lalu #14 mengerjakan sinkronisasi.
