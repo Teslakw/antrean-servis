@@ -90,7 +90,7 @@ Ikon jam dan teks "Lewat N hari", hanya bila `Service.isOverdue` benar.
 
 ### Kartu ringkasan
 
-Tiga angka di dalam kartu antrean: masuk, selesai, dan pendapatan. Angka besar tabular, label kecil, dipisah garis tipis. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
+Label kecil "Ringkasan hari ini" di atas tiga angka di dalam kartu antrean: masuk, selesai, dan pendapatan. Angka besar tabular, label kecil, dipisah garis tipis. Pendapatan memakai `formatRupiah`. Angka nol ditulis `0` atau `Rp 0`.
 
 ### Kartu servis berfoto
 

@@ -292,6 +292,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Brave Service'), findsOneWidget);
+      expect(find.text('Ringkasan hari ini'), findsOneWidget);
       expect(find.text('Masuk'), findsOneWidget);
       expect(find.text('Pendapatan'), findsOneWidget);
       expect(find.text('SRV-007'), findsOneWidget);

@@ -54,7 +54,7 @@ class _HomeScreenState extends State<HomeScreen> {
     final summary = provider.summaryFor(now);
     final hasOverdue = base.any((service) => service.isOverdue(now));
     final filtered = _applyFilter(base, now);
-    final carousel = filtered.take(6).toList(growable: false);
+    final carousel = filtered.take(5).toList(growable: false);
 
     return SafeArea(
       bottom: false,
@@ -468,6 +468,18 @@ class _NextQueueCard extends StatelessWidget {
           const SizedBox(height: 10),
           Container(height: 1, color: outline),
           const SizedBox(height: 10),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: Text(
+              'Ringkasan hari ini',
+              style: TextStyle(
+                color: muted,
+                fontSize: 11,
+                fontWeight: FontWeight.w700,
+              ),
+            ),
+          ),
+          const SizedBox(height: 6),
           Row(
             children: [
               Expanded(
