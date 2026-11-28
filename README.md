@@ -60,7 +60,8 @@ docs/          dokumen proyek
 
 ## Batasan yang diketahui
 
-- Data masih di memori dan hilang saat aplikasi ditutup. Penggantian ke sqflite ada di tiket #6.
+- Data sudah tersimpan di sqflite pada perangkat dan bertahan setelah aplikasi ditutup. Enam data contoh hanya dipakai di test, tidak muncul di aplikasi.
+- Form servis masih placeholder (tiket #2), jadi entri baru belum bisa dibuat dari antarmuka. `PlaceholderView` dihapus setelah layar itu selesai.
 - Belum ada login. Satu perangkat dipakai bergantian di konter.
 - Belum ada sinkronisasi antarperangkat. API hanya dikerjakan kalau MVP selesai.
 - Nama bengkel, alamat, dan logo belum ditentukan, jadi nota memakai placeholder.
