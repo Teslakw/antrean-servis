@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
@@ -91,6 +92,13 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
       helpText: 'Pilih tanggal masuk',
       cancelText: 'Batal',
       confirmText: 'Pilih',
+      builder: (dialogContext, child) {
+        return Localizations(
+          locale: const Locale('id', 'ID'),
+          delegates: GlobalMaterialLocalizations.delegates,
+          child: child!,
+        );
+      },
     );
     if (picked == null || !mounted) return;
     final date = DateUtils.dateOnly(picked);

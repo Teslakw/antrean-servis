@@ -7,7 +7,6 @@ import 'package:antrean_servis/providers/service_provider.dart';
 import 'package:antrean_servis/screens/service_detail_screen.dart';
 import 'package:antrean_servis/screens/service_form_screen.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
@@ -60,9 +59,6 @@ void main() {
       ChangeNotifierProvider.value(
         value: provider,
         child: MaterialApp(
-          locale: const Locale('id', 'ID'),
-          supportedLocales: const [Locale('id', 'ID')],
-          localizationsDelegates: GlobalMaterialLocalizations.delegates,
           builder: (context, child) {
             return MediaQuery(
               data: MediaQuery.of(context).copyWith(
@@ -131,6 +127,24 @@ void main() {
     expect(find.text('Nomor HP wajib diisi.'), findsOneWidget);
     expect(find.text('Merek perangkat wajib diisi.'), findsOneWidget);
     expect(find.text('Keluhan wajib diisi.'), findsOneWidget);
+  });
+
+  testWidgets('date picker memakai locale Indonesia', (tester) async {
+    await pumpForm(tester);
+
+    await tester.tap(find.byKey(const ValueKey('field-date')));
+    await tester.pumpAndSettle();
+
+    final dialog = find.byType(DatePickerDialog);
+    expect(dialog, findsOneWidget);
+    expect(
+      Localizations.localeOf(tester.element(dialog)),
+      const Locale('id', 'ID'),
+    );
+
+    await tester.tap(find.text('Batal'));
+    await tester.pumpAndSettle();
+    expect(find.byType(DatePickerDialog), findsNothing);
   });
 
   testWidgets('simpan valid mengirim draft dan membuka detail', (tester) async {
@@ -233,7 +247,7 @@ void main() {
 
     await tester.pump(const Duration(seconds: 5));
     await tester.pumpAndSettle();
-    await tester.tap(find.byType(BackButton));
+    await tester.tap(find.byTooltip('Kembali'));
     await tester.pumpAndSettle();
     await tester.tap(find.text('Buka form'));
     await tester.pumpAndSettle();
