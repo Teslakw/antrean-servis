@@ -70,11 +70,30 @@ Perilaku wajib:
 - `advanceStatus` mengisi `dateDone` saat menjadi `selesai` dan `dateTaken` saat menjadi `diambil`.
 - `historyFor` mengurutkan `changedAt` dari lama ke baru.
 
-`InMemoryServiceRepository` adalah implementasi sementara. `SqfliteServiceRepository` dibuat di tiket #9 dan wajib memenuhi interface yang sama.
+`InMemoryServiceRepository` adalah implementasi sementara untuk pengembangan layar. `SqfliteServiceRepository` dibuat di tiket #7, memenuhi interface yang sama, dan dipakai `main.dart`.
 
 ## Lapisan sqflite
 
-Dibuat di tiket #6. Tidak mengubah interface `ServiceRepository`.
+`AppDatabase` dan `ServiceDao` dibuat di tiket #6, `SqfliteServiceRepository`
+di tiket #7. Interface `ServiceRepository` tidak berubah.
+
+### `SqfliteServiceRepository`
+
+```dart
+SqfliteServiceRepository(AppDatabase database, {DateTime Function()? clock});
+```
+
+Meneruskan `findAll`, `insert`, dan `historyFor` ke DAO. `advanceStatus`
+memegang seluruh aturan transisi, hanya di kelas ini:
+
+- Membaca servis lewat `ServiceDao.findById`, lalu menghitung `status.next`.
+- Melempar `StateError` bila id tidak ada atau status sudah `diambil`.
+- Melempar `ArgumentError` bila tujuan `selesai` tanpa `finalCost`.
+- Mengisi `dateDone` saat `selesai` dan `dateTaken` saat `diambil`, memakai jam
+  yang sama dengan DAO lewat `clock`.
+- Update baris dan insert riwayat tetap satu transaksi di dalam DAO.
+
+`clock` hanya untuk test supaya tanggal deterministik.
 
 ### `AppDatabase`
 
@@ -96,22 +115,25 @@ Future<void> close();
 ```dart
 ServiceDao(AppDatabase database, {DateTime Function()? clock});
 Future<List<Service>> findAll();
+Future<Service> findById(int id);
 Future<Service> insert(ServiceDraft draft);
-Future<Service> updateStatus(int id, ServiceStatus toStatus, {int? finalCost, String? note});
+Future<Service> updateStatus(int id, ServiceStatus toStatus, {int? finalCost, String? note, DateTime? dateDone, DateTime? dateTaken});
 Future<List<StatusHistory>> findHistory(int serviceId);
 Future<int> updateQueueCounter(DatabaseExecutor db);
 ```
 
 - `findAll` mengurutkan `date_in DESC, id DESC`.
+- `findById` melempar `StateError` bila id tidak ada.
 - `findHistory` mengurutkan `changed_at ASC, id ASC`.
 - `insert` berjalan dalam satu transaksi: `updateQueueCounter`, insert servis,
   lalu insert riwayat pertama. Gagal di tengah berarti nomor tidak terpakai.
 - `updateQueueCounter` membaca `last_queue_seq`, menaikkannya satu, dan
   mengembalikan nilai baru. Dipanggil dengan `Transaction` dari pemanggil.
-- `updateStatus` menulis `status`, `final_cost`, `updated_at`, dan satu baris
-  riwayat dalam satu transaksi. Melempar `StateError` bila id tidak ada.
-- Aturan satu langkah, biaya final wajib, dan pengisian `date_done`/`date_taken`
-  dikerjakan di tiket #8, bukan di DAO.
+- `updateStatus` menulis `status`, `final_cost`, `date_done`, `date_taken`,
+  `updated_at`, dan satu baris riwayat dalam satu transaksi. Argumen yang null
+  mempertahankan nilai kolom sebelumnya. Melempar `StateError` bila id tidak ada.
+- DAO tidak menentukan kapan kolom tanggal diisi. Itu keputusan
+  `SqfliteServiceRepository.advanceStatus`.
 - `clock` hanya untuk test supaya tanggal deterministik.
 
 ## `ServiceProvider`

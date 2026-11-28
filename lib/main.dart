@@ -4,7 +4,8 @@ import 'package:provider/provider.dart';
 
 import 'app.dart';
 import 'core/supabase_bootstrap.dart';
-import 'data/service_repository.dart';
+import 'data/app_database.dart';
+import 'data/sqflite_service_repository.dart';
 import 'providers/service_provider.dart';
 
 Future<void> main() async {
@@ -14,8 +15,8 @@ Future<void> main() async {
 
   runApp(
     ChangeNotifierProvider(
-      create: (_) => ServiceProvider(InMemoryServiceRepository.seeded())
-        ..load(),
+      create: (_) =>
+          ServiceProvider(SqfliteServiceRepository(AppDatabase()))..load(),
       child: const AntreanServisApp(),
     ),
   );

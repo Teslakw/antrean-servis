@@ -70,7 +70,7 @@ class ServiceDao {
       );
       return newId;
     });
-    return _findById(id);
+    return findById(id);
   }
 
   /// Membaca lalu menaikkan `last_queue_seq`. Dipanggil di dalam transaksi
@@ -93,11 +93,14 @@ class ServiceDao {
   }
 
   /// Menulis status baru beserta satu baris riwayat dalam satu transaksi.
+  /// Kolom yang null mempertahankan nilai lama.
   Future<Service> updateStatus(
     int id,
     ServiceStatus toStatus, {
     int? finalCost,
     String? note,
+    DateTime? dateDone,
+    DateTime? dateTaken,
   }) async {
     final db = await _appDatabase.database;
     final now = _clock();
@@ -108,6 +111,9 @@ class ServiceDao {
         {
           'status': toStatus.name,
           'final_cost': finalCost ?? current.finalCost,
+          'date_done': (dateDone ?? current.dateDone)?.millisecondsSinceEpoch,
+          'date_taken':
+              (dateTaken ?? current.dateTaken)?.millisecondsSinceEpoch,
           'updated_at': now.millisecondsSinceEpoch,
         },
         where: 'id = ?',
@@ -126,7 +132,7 @@ class ServiceDao {
           ..remove('id'),
       );
     });
-    return _findById(id);
+    return findById(id);
   }
 
   Future<Service> _readCurrent(DatabaseExecutor db, int id) async {
@@ -135,6 +141,7 @@ class ServiceDao {
     return Service.fromMap(rows.first);
   }
 
-  Future<Service> _findById(int id) =>
+  /// Melempar [StateError] bila id tidak ada.
+  Future<Service> findById(int id) =>
       _appDatabase.database.then((db) => _readCurrent(db, id));
 }
