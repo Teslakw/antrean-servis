@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' show BlurStyle, ImageFilter, MaskFilter;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/app_theme.dart';
 import 'screens/home_screen.dart';
@@ -21,6 +22,9 @@ class AntreanServisApp extends StatelessWidget {
       title: 'Brave Service',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
+      locale: const Locale('id', 'ID'),
+      supportedLocales: const [Locale('id', 'ID')],
+      localizationsDelegates: GlobalMaterialLocalizations.delegates,
       home: const _SplashGate(),
     );
   }
