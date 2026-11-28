@@ -8,6 +8,8 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 
 ![Detail servis Brave Service](screenshots/detail.png)
 
+- Detail memakai foto kondisi besar dan satu sheet putih tanpa kartu. Jangan mengembalikan kartu-kartu terpisah.
+
 ## Wajib diikuti
 
 - Nama aplikasi: **Brave Service**.

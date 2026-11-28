@@ -153,7 +153,7 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 **Form.** Field putih dengan label, pemilih jenis perangkat berupa dua tombol segmen, date picker, tombol simpan pil merah penuh di bawah.
 
-**Detail.** Kode besar dan badge status, kartu pelanggan, kartu perangkat, kartu biaya, timeline riwayat, dan bilah aksi bawah. Tombol WhatsApp dan nota memakai gaya sekunder.
+**Detail.** Hero foto kondisi setinggi 304 px dengan tombol kembali melayang dan pil "Foto kondisi". Di bawahnya satu sheet putih tanpa kartu: kode besar, status, pelanggan, keluhan, perangkat, biaya, dan timeline riwayat. Bilah aksi bawah berisi satu tombol status. Tombol WhatsApp dan nota memakai gaya sekunder.
 
 ## Keadaan
 

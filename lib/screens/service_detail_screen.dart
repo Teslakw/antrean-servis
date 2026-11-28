@@ -99,7 +99,6 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
         return const Scaffold(body: LoadingState());
       }
       return Scaffold(
-        appBar: AppBar(title: const Text('Detail servis')),
         body: ErrorState(
           message: 'Servis tidak ditemukan.',
           retryLabel: 'Kembali',
@@ -110,61 +109,67 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
 
     final next = service.status.next;
     return Scaffold(
-      appBar: AppBar(title: const Text('Detail servis')),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 28),
+      backgroundColor: canvas,
+      body: Stack(
         children: [
-          _ServiceHero(service: service),
-          const SizedBox(height: 14),
-          _SectionCard(
-            title: 'Pelanggan',
-            icon: Icons.person_outline_rounded,
-            child: _CustomerInfo(service: service),
+          ListView(
+            padding: EdgeInsets.zero,
+            children: [
+              _ConditionHero(service: service),
+              Transform.translate(
+                offset: const Offset(0, -28),
+                child: Container(
+                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 40),
+                  decoration: const BoxDecoration(
+                    color: surface,
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(28),
+                    ),
+                  ),
+                  child: _DetailContent(
+                    service: service,
+                    historyFuture: _historyFuture,
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          _SectionCard(
-            title: 'Perangkat',
-            icon: service.deviceType == DeviceType.laptop
-                ? Icons.laptop_mac_outlined
-                : Icons.smartphone_outlined,
-            child: _DeviceInfo(service: service),
-          ),
-          const SizedBox(height: 12),
-          _SectionCard(
-            title: 'Biaya',
-            icon: Icons.payments_outlined,
-            child: _CostInfo(service: service),
-          ),
-          const SizedBox(height: 12),
-          _SectionCard(
-            title: 'Riwayat status',
-            icon: Icons.history_rounded,
-            child: _HistoryTimeline(historyFuture: _historyFuture),
+          Positioned(
+            top: MediaQuery.paddingOf(context).top + 10,
+            left: 16,
+            child: _RoundIconButton(
+              tooltip: 'Kembali',
+              icon: Icons.arrow_back_rounded,
+              onTap: () => Navigator.of(context).pop(),
+            ),
           ),
         ],
       ),
       bottomNavigationBar: next == null
           ? null
-          : SafeArea(
-              top: false,
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                child: SizedBox(
-                  height: 52,
-                  child: FilledButton(
-                    onPressed: _isAdvancing
-                        ? null
-                        : () => _advanceWithFlow(service),
-                    child: _isAdvancing
-                        ? const SizedBox(
-                            width: 20,
-                            height: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        : Text('Ubah ke ${next.label}'),
+          : Container(
+              color: surface,
+              child: SafeArea(
+                top: false,
+                child: Padding(
+                  padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
+                  child: SizedBox(
+                    height: 52,
+                    child: FilledButton(
+                      onPressed: _isAdvancing
+                          ? null
+                          : () => _advanceWithFlow(service),
+                      child: _isAdvancing
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text('Ubah ke ${next.label}'),
+                    ),
                   ),
                 ),
               ),
@@ -173,8 +178,8 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
   }
 }
 
-class _ServiceHero extends StatelessWidget {
-  const _ServiceHero({required this.service});
+class _ConditionHero extends StatelessWidget {
+  const _ConditionHero({required this.service});
 
   final Service service;
 
@@ -183,195 +188,104 @@ class _ServiceHero extends StatelessWidget {
     final asset = service.deviceType == DeviceType.laptop
         ? 'assets/images/device-laptop.jpg'
         : 'assets/images/device-phone.jpg';
-    final now = DateTime.now();
 
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: surface,
-        borderRadius: BorderRadius.circular(24),
-        boxShadow: cardShadows,
-      ),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+    return SizedBox(
+      height: 304,
+      child: Stack(
+        fit: StackFit.expand,
         children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(18),
-            child: SizedBox(
-              width: 92,
-              height: 92,
-              child: TintedImage(asset: asset),
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const Text(
-                  'Kode antrean',
-                  style: TextStyle(
-                    color: muted,
-                    fontSize: 11,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
-                const SizedBox(height: 2),
-                Text(
-                  service.queueCode,
-                  style: const TextStyle(
-                    color: ink,
-                    fontSize: 25,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: -0.5,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
-                ),
-                const SizedBox(height: 7),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    StatusBadge(status: service.status),
-                    OverdueBadge(service: service, now: now),
-                  ],
-                ),
-                const SizedBox(height: 8),
-                Text(
-                  'Masuk ${formatTanggal(service.dateIn)}',
-                  style: const TextStyle(
-                    color: muted,
-                    fontSize: 11.5,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class _SectionCard extends StatelessWidget {
-  const _SectionCard({
-    required this.title,
-    required this.icon,
-    required this.child,
-  });
-
-  final String title;
-  final IconData icon;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: surface,
-        borderRadius: BorderRadius.circular(22),
-        boxShadow: cardShadows,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            children: [
-              Icon(icon, size: 17, color: muted),
-              const SizedBox(width: 7),
-              Text(
-                title,
-                style: const TextStyle(
-                  color: ink,
-                  fontSize: 13,
-                  fontWeight: FontWeight.w700,
-                ),
-              ),
-            ],
-          ),
-          const SizedBox(height: 12),
-          child,
-        ],
-      ),
-    );
-  }
-}
-
-class _CustomerInfo extends StatelessWidget {
-  const _CustomerInfo({required this.service});
-
-  final Service service;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
-      children: [
-        Container(
-          width: 44,
-          height: 44,
-          decoration: const BoxDecoration(
-            color: accentSoft,
-            shape: BoxShape.circle,
-          ),
-          child: Center(
-            child: Text(
-              service.customerName.substring(0, 1).toUpperCase(),
-              style: const TextStyle(
-                color: ink,
-                fontSize: 18,
-                fontWeight: FontWeight.w800,
+          TintedImage(asset: asset),
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topCenter,
+                end: Alignment.bottomCenter,
+                colors: [
+                  Color(0x33111318),
+                  Color(0x00111318),
+                  Color(0x99111318),
+                ],
+                stops: [0, 0.45, 1],
               ),
             ),
           ),
-        ),
-        const SizedBox(width: 12),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                service.customerName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: ink,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
+          Positioned(
+            left: 20,
+            bottom: 46,
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: 0.9),
+                borderRadius: BorderRadius.circular(999),
               ),
-              const SizedBox(height: 4),
-              Row(
+              child: const Row(
+                mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Icon(
-                    Icons.phone_outlined,
-                    size: 14,
-                    color: muted,
+                  Icon(
+                    Icons.photo_camera_outlined,
+                    size: 15,
+                    color: ink,
                   ),
-                  const SizedBox(width: 5),
+                  SizedBox(width: 6),
                   Text(
-                    service.phone,
-                    style: const TextStyle(
-                      color: muted,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w500,
+                    'Foto kondisi',
+                    style: TextStyle(
+                      color: ink,
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
                     ),
                   ),
                 ],
               ),
-            ],
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-class _DeviceInfo extends StatelessWidget {
-  const _DeviceInfo({required this.service});
+class _RoundIconButton extends StatelessWidget {
+  const _RoundIconButton({
+    required this.tooltip,
+    required this.icon,
+    required this.onTap,
+  });
+
+  final String tooltip;
+  final IconData icon;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return Tooltip(
+      message: tooltip,
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.94),
+        shape: const CircleBorder(),
+        elevation: 0,
+        child: InkWell(
+          onTap: onTap,
+          customBorder: const CircleBorder(),
+          child: SizedBox(
+            width: 44,
+            height: 44,
+            child: Icon(icon, color: ink, size: 21),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _DetailContent extends StatelessWidget {
+  const _DetailContent({
+    required this.service,
+    required this.historyFuture,
+  });
 
   final Service service;
+  final Future<List<StatusHistory>> historyFuture;
 
   @override
   Widget build(BuildContext context) {
@@ -381,23 +295,173 @@ class _DeviceInfo extends StatelessWidget {
         Text(
           '${service.brand} · ${service.deviceType.label}',
           style: const TextStyle(
-            color: ink,
-            fontSize: 14,
-            fontWeight: FontWeight.w700,
+            color: muted,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
           ),
         ),
-        const SizedBox(height: 8),
-        _InfoRow(label: 'Keluhan', value: service.complaint),
+        const SizedBox(height: 4),
+        const Text(
+          'Kode antrean',
+          style: TextStyle(
+            color: muted,
+            fontSize: 10,
+            fontWeight: FontWeight.w600,
+            letterSpacing: 0.8,
+          ),
+        ),
+        const SizedBox(height: 2),
+        Text(
+          service.queueCode,
+          style: const TextStyle(
+            color: ink,
+            fontSize: 32,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.8,
+            height: 1,
+            fontFeatures: [FontFeature.tabularFigures()],
+          ),
+        ),
+        const SizedBox(height: 10),
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                service.customerName,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(
+                  color: ink,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            const SizedBox(width: 8),
+            StatusBadge(status: service.status),
+          ],
+        ),
+        const SizedBox(height: 7),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.center,
+          spacing: 8,
+          runSpacing: 4,
+          children: [
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.phone_outlined, size: 14, color: muted),
+                const SizedBox(width: 5),
+                Text(
+                  service.phone,
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(
+                  Icons.calendar_today_rounded,
+                  size: 13,
+                  color: muted,
+                ),
+                const SizedBox(width: 5),
+                Text(
+                  'Masuk ${formatTanggal(service.dateIn)}',
+                  style: const TextStyle(
+                    color: muted,
+                    fontSize: 12,
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+              ],
+            ),
+            OverdueBadge(service: service),
+          ],
+        ),
+        const _SheetDivider(),
+        const _SectionLabel('Keluhan'),
+        Text(
+          service.complaint,
+          style: const TextStyle(
+            color: ink,
+            fontSize: 13.5,
+            height: 1.5,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
         if (service.note != null && service.note!.trim().isNotEmpty) ...[
-          const SizedBox(height: 7),
-          _InfoRow(label: 'Catatan', value: service.note!),
+          const SizedBox(height: 12),
+          const _SectionLabel('Catatan'),
+          Text(
+            service.note!,
+            style: const TextStyle(
+              color: muted,
+              fontSize: 13,
+              height: 1.45,
+              fontWeight: FontWeight.w500,
+            ),
+          ),
         ],
+        const _SheetDivider(),
+        const _SectionLabel('Perangkat'),
+        _InfoRow(
+          label: 'Jenis',
+          value: service.deviceType.label,
+        ),
+        const SizedBox(height: 7),
+        _InfoRow(label: 'Merek', value: service.brand),
         const SizedBox(height: 7),
         _InfoRow(
           label: 'Tanggal masuk',
           value: formatTanggal(service.dateIn),
         ),
+        const _SheetDivider(),
+        const _SectionLabel('Biaya'),
+        _CostInfo(service: service),
+        const _SheetDivider(),
+        const _SectionLabel('Riwayat status'),
+        _HistoryTimeline(historyFuture: historyFuture),
       ],
+    );
+  }
+}
+
+class _SheetDivider extends StatelessWidget {
+  const _SheetDivider();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Padding(
+      padding: EdgeInsets.symmetric(vertical: 18),
+      child: Divider(height: 1, color: outline),
+    );
+  }
+}
+
+class _SectionLabel extends StatelessWidget {
+  const _SectionLabel(this.text);
+
+  final String text;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 8),
+      child: Text(
+        text.toUpperCase(),
+        style: const TextStyle(
+          color: muted,
+          fontSize: 10,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 1.1,
+        ),
+      ),
     );
   }
 }
@@ -414,7 +478,7 @@ class _InfoRow extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         SizedBox(
-          width: 96,
+          width: 104,
           child: Text(
             label,
             style: const TextStyle(
@@ -431,7 +495,7 @@ class _InfoRow extends StatelessWidget {
               color: ink,
               fontSize: 12.5,
               height: 1.35,
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w600,
             ),
           ),
         ),
@@ -498,7 +562,7 @@ class _CostRow extends StatelessWidget {
           value,
           style: TextStyle(
             color: emphasized ? ink : muted,
-            fontSize: emphasized ? 14 : 13,
+            fontSize: emphasized ? 16 : 13,
             fontWeight: emphasized ? FontWeight.w800 : FontWeight.w600,
             fontFeatures: const [FontFeature.tabularFigures()],
           ),
