@@ -9,6 +9,8 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
+Hasil 29 November 2026: `flutter test` 104 lulus. `flutter analyze` tidak menemukan error atau warning; Flutter 3.50.1 memunculkan 30 info deprecation `material.dart`, sedangkan CI memakai Flutter 3.47.5.
+
 ## Test otomatis yang sudah ada
 
 | File | Yang diuji |
@@ -16,33 +18,43 @@ Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang
 | `test/validators_test.dart` | Nomor HP, keluhan, biaya, tanggal, normalisasi WhatsApp, parse rupiah |
 | `test/formatters_test.dart` | Rupiah, tanggal singkat, tanggal lengkap, tanggal dan jam |
 | `test/service_test.dart` | Nomor antrean, penanda lewat waktu, urutan status, `toMap` dan `fromMap` |
-| `test/provider_test.dart` | Pemuatan data, pencarian, filter, ringkasan, nomor berikutnya |
+| `test/provider_test.dart` | Pemuatan data, pencarian, filter, ringkasan, nomor berikutnya, keadaan galat, `findById` |
+| `test/data/service_dao_test.dart` | Nomor antrean, riwayat, foreign key, data bertahan setelah database dibuka ulang |
+| `test/data/sqflite_service_repository_test.dart` | Transisi status, rollback, urutan riwayat, galat database |
+| `test/full_flow_test.dart` | Alur penuh, pencarian, filter, ringkasan, persistensi |
+| `test/widgets/service_form_screen_test.dart` | Validasi, simpan, tombol tidak dobel, locale date picker, lebar 360 dan font 1,3 |
+| `test/widgets/service_detail_screen_test.dart` | Info servis, transisi status, dialog biaya |
+| `test/widgets/queue_list_screen_test.dart` | Pencarian, filter, keadaan kosong |
+| `test/widgets/notifications_screen_test.dart` | Grup dan aktivitas notifikasi |
+| `test/widgets/shared_widgets_test.dart` | Ringkasan dan dock tanpa overflow |
+| `test/widgets/splash_screen_test.dart` | Splash selesai otomatis |
+| `test/core/notification_feed_test.dart` | Event notifikasi dan label grup |
 
 ## Daftar uji
 
-| ID | Skenario | Harapan | Tiket |
-|---|---|---|---|
-| T-01 | Nomor HP kosong, 9 digit, 10 digit, 13 digit, 14 digit, huruf, spasi | Hanya 10 sampai 13 digit angka lolos | #2 |
-| T-02 | Keluhan berisi spasi saja | Ditolak | #2 |
-| T-03 | Biaya kosong, 0, negatif, teks | Kosong dan 0 lolos, negatif dan teks ditolak | #2 |
-| T-04 | Nomor `0812...`, `62812...`, `+62812...` | Semua menjadi `62812...` | #10 |
-| T-05 | Rupiah 0 dan 1250000 | `Rp 0` dan `Rp 1.250.000` | #1 |
-| T-06 | Tanggal dan waktu | `27 Nov 2026` dan `27 Nov 2026, 14.05` | #1 |
-| T-07 | Lewat waktu hari ke-3, hari ke-4, status selesai | Tidak, ya, tidak | #3 |
-| T-08 | Langkah status tiap enum | Sesuai urutan, `diambil` menghasilkan null | #5 |
-| T-09 | Simpan tiga kali | `SRV-001` sampai `SRV-003` | #6 |
-| T-10 | Hapus data terakhir lalu simpan lagi | Nomor melanjutkan, tidak dipakai ulang | #6 |
-| T-11 | Ringkasan dari data uji yang dihitung tangan | Tiga angka cocok | #4 |
-| T-12 | Pencarian `srv-01` dan `BUDI` | Menemukan data yang tepat | #3 |
-| T-13 | URL WhatsApp dari nama dan kode berisi spasi | Pesan ter-encode, nomor berawalan `62` | #10 |
-| T-14 | Form kosong tekan simpan | Semua pesan validasi muncul, tidak ada data tersimpan | #2 |
-| T-15 | Daftar kosong | Keadaan kosong dengan tombol aksi | #1, #3 |
-| T-16 | Pencarian tanpa hasil | "Tidak ada servis yang cocok." dan tombol hapus filter | #3 |
-| T-17 | Ubah status sampai `Diambil` | Timeline 5 baris, tombol status hilang | #5 |
-| T-18 | Tekan "Selesai" lalu batal di dialog biaya | Status tetap `Dikerjakan` | #5 |
-| T-19 | WhatsApp tidak terpasang | SnackBar dengan tombol salin pesan | #10 |
-| T-20 | Rotasi layar dan skala font 1,3 | Tidak ada teks terpotong atau overflow | #1 sampai #5 |
-| T-21 | Mode pesawat | Semua alur wajib tetap berjalan | #13 |
+| ID | Skenario | Harapan | Tiket | Status |
+|---|---|---|---|---|
+| T-01 | Nomor HP kosong, 9 digit, 10 digit, 13 digit, 14 digit, huruf, spasi | Hanya 10 sampai 13 digit angka lolos | #2 | Lulus otomatis |
+| T-02 | Keluhan berisi spasi saja | Ditolak | #2 | Lulus otomatis |
+| T-03 | Biaya kosong, 0, negatif, teks | Kosong dan 0 lolos, negatif dan teks ditolak | #2 | Lulus otomatis |
+| T-04 | Nomor `0812...`, `62812...`, `+62812...` | Semua menjadi `62812...` | #10 | Lulus otomatis |
+| T-05 | Rupiah 0 dan 1250000 | `Rp 0` dan `Rp 1.250.000` | #1 | Lulus otomatis |
+| T-06 | Tanggal dan waktu | `27 Nov 2026` dan `27 Nov 2026, 14.05` | #1 | Lulus otomatis |
+| T-07 | Lewat waktu hari ke-3, hari ke-4, status selesai | Tidak, ya, tidak | #3 | Lulus otomatis |
+| T-08 | Langkah status tiap enum | Sesuai urutan, `diambil` menghasilkan null | #5 | Lulus otomatis |
+| T-09 | Simpan tiga kali | `SRV-001` sampai `SRV-003` | #6 | Lulus otomatis |
+| T-10 | Hapus data terakhir lalu simpan lagi | Nomor melanjutkan, tidak dipakai ulang | #6 | Lulus otomatis |
+| T-11 | Ringkasan dari data uji yang dihitung tangan | Tiga angka cocok | #4 | Lulus otomatis |
+| T-12 | Pencarian `srv-01` dan `BUDI` | Menemukan data yang tepat | #3 | Lulus otomatis |
+| T-13 | URL WhatsApp dari nama dan kode berisi spasi | Pesan ter-encode, nomor berawalan `62` | #10 | Belum diuji, menunggu #10 |
+| T-14 | Form kosong tekan simpan | Semua pesan validasi muncul, tidak ada data tersimpan | #2 | Lulus manual |
+| T-15 | Daftar kosong | Keadaan kosong dengan tombol aksi | #1, #3 | Lulus manual |
+| T-16 | Pencarian tanpa hasil | "Tidak ada servis yang cocok." dan tombol hapus filter | #3 | Lulus manual, catatan copy |
+| T-17 | Ubah status sampai `Diambil` | Timeline 5 baris, tombol status hilang | #5 | Lulus manual |
+| T-18 | Tekan "Selesai" lalu batal di dialog biaya | Status tetap `Dikerjakan` | #5 | Lulus manual |
+| T-19 | WhatsApp tidak terpasang | SnackBar dengan tombol salin pesan | #10 | Belum diuji, menunggu #10 |
+| T-20 | Rotasi layar dan skala font 1,3 | Tidak ada teks terpotong atau overflow | #1 sampai #5 | Bug #47 |
+| T-21 | Mode pesawat | Semua alur wajib tetap berjalan | #13 | Lulus manual |
 
 ## Uji manual di perangkat
 
@@ -52,7 +64,7 @@ Emulator tidak cukup untuk WhatsApp dan date picker. Jalankan di minimal satu HP
 2. Catat versi Android dan ukuran layar.
 3. Jalankan T-14 sampai T-21 berurutan.
 4. Untuk setiap kegagalan, catat langkah, hasil yang diharapkan, hasil nyata, dan tangkapan layar.
-5. Simpan catatan di deskripsi pull request tiket #13.
+5. Simpan catatan di komentar issue tiket uji dan deskripsi pull request.
 
 ## Format bukti
 
@@ -64,3 +76,20 @@ tombol ubah status hilang setelah Diambil. Lulus.
 ```
 
 Bukti berupa daftar seperti di atas, bukan kalimat "sudah dites".
+
+## Hasil uji manual 29 November 2026
+
+Perangkat: Infinix X6879, Android 16 (API 36), layar 1208x2644, APK rilis.
+
+- T-14 form kosong tekan simpan: pesan nama, nomor HP, merek, dan keluhan muncul; tetap di form; tidak ada data tersimpan. Lulus.
+- T-15 daftar kosong: tampil "Belum ada servis" dan tombol "Servis baru". Lulus.
+- T-16 pencarian tanpa hasil: layar Cari menampilkan "Tidak ada servis yang cocok" dan tombol "Hapus pencarian". Daftar Antrean memakai "Tidak ada hasil" dan "Hapus filter"; alur tetap berjalan. Lulus dengan catatan copy.
+- T-17 ubah status sampai Diambil: SRV-001 Diterima, Dicek, Dikerjakan, Selesai (biaya final Rp 350.000), Diambil; timeline 5 baris; tombol ubah status hilang. Lulus.
+- T-18 tekan "Ubah ke Selesai" lalu Batal: status tetap Dikerjakan; biaya final tetap "Belum ada". Lulus.
+- T-19 WhatsApp tidak terpasang: belum diuji karena fitur WhatsApp belum ada (#10).
+- T-20 rotasi dan skala font 1,3: gagal. "Pendapatan" terpotong di Beranda; kartu Beranda dan Antrean tertutup dock di lanskap; detail lanskap menyisakan sekitar 220 px untuk konten. Bukti di #47.
+- T-21 mode pesawat: SRV-002 berhasil dibuat, status maju ke Dicek, pencarian "Offline" menemukan data; alur lokal berjalan. Lulus. Diuji lebih awal karena #13 belum dikerjakan.
+
+## Bug terbuka
+
+- #47 T-20: teks terpotong dan layout tertutup dock pada font 1,3/lanskap.
