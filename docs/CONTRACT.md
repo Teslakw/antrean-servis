@@ -75,7 +75,8 @@ Perilaku wajib:
 ## Lapisan sqflite
 
 `AppDatabase` dan `ServiceDao` dibuat di tiket #6, `SqfliteServiceRepository`
-di tiket #7. Interface `ServiceRepository` tidak berubah.
+di tiket #7, pengaman transisi di dalam transaksi ditambah di tiket #8.
+Interface `ServiceRepository` tidak berubah.
 
 ### `SqfliteServiceRepository`
 
@@ -91,7 +92,10 @@ memegang seluruh aturan transisi, hanya di kelas ini:
 - Melempar `ArgumentError` bila tujuan `selesai` tanpa `finalCost`.
 - Mengisi `dateDone` saat `selesai` dan `dateTaken` saat `diambil`, memakai jam
   yang sama dengan DAO lewat `clock`.
-- Update baris dan insert riwayat tetap satu transaksi di dalam DAO.
+- Update baris dan insert riwayat tetap satu transaksi di dalam DAO. Kalau
+  transaksi gagal, status dan riwayat sama-sama tidak berubah.
+- Status yang dipakai memvalidasi dibaca ulang oleh DAO di dalam transaksi,
+  jadi pembacaan awal yang kedaluwarsa tidak menghasilkan riwayat ganda.
 
 `clock` hanya untuk test supaya tanggal deterministik.
 
@@ -132,6 +136,10 @@ Future<int> updateQueueCounter(DatabaseExecutor db);
 - `updateStatus` menulis `status`, `final_cost`, `date_done`, `date_taken`,
   `updated_at`, dan satu baris riwayat dalam satu transaksi. Argumen yang null
   mempertahankan nilai kolom sebelumnya. Melempar `StateError` bila id tidak ada.
+- `updateStatus` membaca ulang status di dalam transaksi dan menolak dengan
+  `StateError` bila `current.status.next != toStatus`. Ini pengaman integritas:
+  dua aksi yang membaca status lama tidak bisa menulis riwayat ganda. Aturan
+  transisinya sendiri tetap ditentukan repository, bukan DAO.
 - DAO tidak menentukan kapan kolom tanggal diisi. Itu keputusan
   `SqfliteServiceRepository.advanceStatus`.
 - `clock` hanya untuk test supaya tanggal deterministik.

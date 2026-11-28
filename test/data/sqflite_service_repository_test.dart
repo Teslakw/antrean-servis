@@ -126,6 +126,53 @@ void main() {
     );
   });
 
+  test('transaksi gagal membatalkan update status dan riwayat', () async {
+    final service = await repository.insert(draft());
+    await repository.advanceStatus(service.id);
+    await repository.advanceStatus(service.id);
+    final before = (await repository.findAll()).single;
+    final historyBefore = await repository.historyFor(service.id);
+
+    // final_cost negatif melanggar CHECK, sehingga update di dalam transaksi
+    // gagal setelah validasi repository lolos.
+    await expectLater(
+      repository.advanceStatus(service.id, finalCost: -1),
+      throwsA(isA<DatabaseException>()),
+    );
+
+    final after = (await repository.findAll()).single;
+    expect(after.status, before.status);
+    expect(after.dateDone, isNull);
+    expect(after.dateTaken, isNull);
+    expect(after.finalCost, before.finalCost);
+    expect(after.updatedAt, before.updatedAt);
+    expect(await repository.historyFor(service.id),
+        hasLength(historyBefore.length));
+  });
+
+  test('historyFor mengurutkan changedAt dari lama ke baru', () async {
+    var tick = 0;
+    final ticking = SqfliteServiceRepository(
+      database,
+      clock: () => _now.add(Duration(minutes: tick++)),
+    );
+    final service = await ticking.insert(draft());
+    await ticking.advanceStatus(service.id);
+    await ticking.advanceStatus(service.id);
+    await ticking.advanceStatus(service.id, finalCost: 250000);
+    await ticking.advanceStatus(service.id);
+
+    final history = await ticking.historyFor(service.id);
+    expect(history, hasLength(5));
+    for (var i = 1; i < history.length; i++) {
+      expect(
+        history[i].changedAt.isAfter(history[i - 1].changedAt),
+        isTrue,
+        reason: 'baris $i harus lebih baru dari baris ${i - 1}',
+      );
+    }
+  });
+
   test('galat database diteruskan, tidak ditelan repository', () async {
     // Path menunjuk folder, bukan file, sehingga SQLite menolak membukanya.
     final broken = SqfliteServiceRepository(

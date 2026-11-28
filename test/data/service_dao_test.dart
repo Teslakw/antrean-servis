@@ -146,4 +146,40 @@ void main() {
       throwsA(isA<StateError>()),
     );
   });
+
+  test('updateStatus menolak lompatan status', () async {
+    final service = await dao.insert(draft());
+
+    await expectLater(
+      dao.updateStatus(service.id, ServiceStatus.dikerjakan),
+      throwsA(isA<StateError>()),
+    );
+    expect((await dao.findById(service.id)).status, ServiceStatus.diterima);
+    expect(await dao.findHistory(service.id), hasLength(1));
+  });
+
+  test('updateStatus menolak status mundur', () async {
+    final service = await dao.insert(draft());
+    await dao.updateStatus(service.id, ServiceStatus.dicek);
+
+    await expectLater(
+      dao.updateStatus(service.id, ServiceStatus.diterima),
+      throwsA(isA<StateError>()),
+    );
+    expect((await dao.findById(service.id)).status, ServiceStatus.dicek);
+    expect(await dao.findHistory(service.id), hasLength(2));
+  });
+
+  test('updateStatus menolak pengulangan status yang sama', () async {
+    final service = await dao.insert(draft());
+    await dao.updateStatus(service.id, ServiceStatus.dicek);
+
+    // Dua aksi yang membaca status lama sama-sama membidik dicek. Yang kedua
+    // harus gagal, bukan menulis riwayat ganda.
+    await expectLater(
+      dao.updateStatus(service.id, ServiceStatus.dicek),
+      throwsA(isA<StateError>()),
+    );
+    expect(await dao.findHistory(service.id), hasLength(2));
+  });
 }
