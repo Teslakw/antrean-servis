@@ -9,16 +9,16 @@ Sumber kebenaran adalah GitHub Issues. Tabel ini ringkasan supaya agen dan anggo
 | 3 | Daftar antrean | Teslakw | 2 | 1 | selesai | MVP |
 | 4 | Beranda | Teslakw | 2 | 1 | selesai | MVP |
 | 5 | Detail servis | Teslakw | 3 | 1 | selesai | MVP |
-| 6 | Database sqflite | Mangde | 1 | - | siap | MVP |
-| 7 | Provider dengan sqflite | Mangde | 2 | 6 | menunggu #6 | MVP |
-| 8 | Aturan status dan riwayat di sqflite | Mangde | 2 | 6 | menunggu #6 | MVP |
+| 6 | Database sqflite | Mangde | 1 | - | selesai | MVP |
+| 7 | Provider dengan sqflite | Mangde | 2 | 6 | siap | MVP |
+| 8 | Aturan status dan riwayat di sqflite | Mangde | 2 | 6 | siap | MVP |
 | 9 | Integrasi repository nyata | Mangde | 4 | 5, 7, 8 | menunggu #7, #8 | MVP |
 | 10 | Kabari pelanggan lewat WhatsApp | Mahesa | 3 | 5 | antre setelah #2 | Bonus |
 | 11 | Nota PDF | Teslakw | 3 | 5, 7 | menunggu #7 | Bonus |
 | 12 | Test tambahan dan uji manual | Mahesa | 4 | 7, 8 | menunggu #7, #8 | MVP |
 | 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12 | menunggu #9, #12 | MVP |
 | 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | menunggu #9, #12; setup Supabase selesai (#28) | Bonus |
-| 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 6 | menunggu #6 | Bonus |
+| 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 7, 8 | menunggu #7, #8 | Bonus |
 | 32 | Rapikan ringkasan hari ini dan daftar terbaru di Beranda | Teslakw | 3 | - | selesai | MVP |
 
 Setup awal Supabase sudah selesai di #28. Tiket #31 mengaudit skema, lalu #14 mengerjakan sinkronisasi.
