@@ -70,7 +70,49 @@ Perilaku wajib:
 - `advanceStatus` mengisi `dateDone` saat menjadi `selesai` dan `dateTaken` saat menjadi `diambil`.
 - `historyFor` mengurutkan `changedAt` dari lama ke baru.
 
-`InMemoryServiceRepository` adalah implementasi sementara. `SqfliteServiceRepository` dibuat di tiket #6 dan wajib memenuhi interface yang sama.
+`InMemoryServiceRepository` adalah implementasi sementara. `SqfliteServiceRepository` dibuat di tiket #9 dan wajib memenuhi interface yang sama.
+
+## Lapisan sqflite
+
+Dibuat di tiket #6. Tidak mengubah interface `ServiceRepository`.
+
+### `AppDatabase`
+
+```dart
+AppDatabase({String? path});
+Future<Database> get database;
+Future<void> close();
+```
+
+- `path` null berarti file `antrean_servis.db` di lokasi bawaan platform.
+- Versi database 1. `onConfigure` menyalakan `PRAGMA foreign_keys = ON`.
+- `onCreate` membuat `services`, `status_history`, `app_meta`, semua indeks di
+  `docs/DATA-MODEL.md`, dan baris `last_queue_seq = 0`.
+- `close` menutup koneksi dan mengosongkan cache, jadi `database` berikutnya
+  membuka file lagi.
+
+### `ServiceDao`
+
+```dart
+ServiceDao(AppDatabase database, {DateTime Function()? clock});
+Future<List<Service>> findAll();
+Future<Service> insert(ServiceDraft draft);
+Future<Service> updateStatus(int id, ServiceStatus toStatus, {int? finalCost, String? note});
+Future<List<StatusHistory>> findHistory(int serviceId);
+Future<int> updateQueueCounter(DatabaseExecutor db);
+```
+
+- `findAll` mengurutkan `date_in DESC, id DESC`.
+- `findHistory` mengurutkan `changed_at ASC, id ASC`.
+- `insert` berjalan dalam satu transaksi: `updateQueueCounter`, insert servis,
+  lalu insert riwayat pertama. Gagal di tengah berarti nomor tidak terpakai.
+- `updateQueueCounter` membaca `last_queue_seq`, menaikkannya satu, dan
+  mengembalikan nilai baru. Dipanggil dengan `Transaction` dari pemanggil.
+- `updateStatus` menulis `status`, `final_cost`, `updated_at`, dan satu baris
+  riwayat dalam satu transaksi. Melempar `StateError` bila id tidak ada.
+- Aturan satu langkah, biaya final wajib, dan pengisian `date_done`/`date_taken`
+  dikerjakan di tiket #8, bukan di DAO.
+- `clock` hanya untuk test supaya tanggal deterministik.
 
 ## `ServiceProvider`
 
