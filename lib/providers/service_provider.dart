@@ -106,7 +106,11 @@ class ServiceProvider extends ChangeNotifier {
 
   Future<Service> create(ServiceDraft draft) async {
     final created = await _repository.insert(draft);
-    _all = [created, ..._all];
+    // Entri boleh mundur tanggal, jadi daftar diurut ulang seperti findAll.
+    _all = [..._all, created]..sort((a, b) {
+        final byDate = b.dateIn.compareTo(a.dateIn);
+        return byDate != 0 ? byDate : b.id.compareTo(a.id);
+      });
     notifyListeners();
     return created;
   }

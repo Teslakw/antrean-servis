@@ -178,7 +178,7 @@ Perilaku wajib:
 
 - `items` menyaring berdasarkan `filter` dan `query` sekaligus. Pencarian tidak peka huruf besar kecil dan mencocokkan nama pelanggan atau kode antrean.
 - `summaryFor` menghitung masuk, selesai, dan pendapatan sesuai `docs/DATA-MODEL.md`.
-- `create` menambahkan hasil ke daftar tanpa memuat ulang seluruh data.
+- `create` menambahkan hasil ke daftar tanpa memuat ulang seluruh data, dan mengurut ulang daftar dengan aturan `findAll` (`dateIn` terbaru, lalu `id` terbesar) karena entri boleh mundur tanggal.
 - `advanceStatus` mengganti satu baris di daftar, tidak memuat ulang.
 - `load` menangani galat: `state` menjadi `error` dan `errorMessage` berisi kalimat untuk pengguna.
 
