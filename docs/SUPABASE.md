@@ -10,9 +10,10 @@ Dokumen ini hanya untuk **setup awal**. Belum ada sinkronisasi, belum ada layar 
 | Ref | `mnvaeiooauuvarfjnjrj` |
 | Region | `ap-southeast-1` (Singapore) |
 | Status | active |
-| Migrasi | `init`, `fix_function_search_path` |
+| Migrasi | `init`, `fix_function_search_path`, `rapikan_skema` |
 | RLS | aktif |
-| Security advisor | bersih |
+| Security advisor | skema bersih; 1 warning Auth: leaked password protection belum aktif |
+| Performance advisor | 2 unused index INFO karena database masih kosong |
 
 Config lokal sudah dibuat di `config/supabase.json` dan tidak masuk git.
 
@@ -24,10 +25,41 @@ Status 27 November 2026: dua user aplikasi sudah diundang dan dikonfirmasi. Logi
 |---|---|---|
 | Lokal | Wajib | sqflite, tiket #6 dan #7 |
 | Supabase | Setup awal | Skema, RLS, auth, config. Belum dipanggil aplikasi |
-| Perapian skema | Belum | Tiket #31, audit sebelum sinkronisasi |
+| Perapian skema | Dikerjakan | Tiket #31, audit sebelum sinkronisasi |
 | Sinkronisasi | Belum | Tiket #14, setelah MVP lulus uji |
 
 Jangan mengganti sqflite dengan Supabase saja. Data pelanggan harus tetap bisa dibaca tanpa internet.
+
+## Perapian skema (#31)
+
+Migrasi `supabase/migrations/20261129100000_rapikan_skema.sql` sudah diterapkan
+ke proyek remote pada 29 November 2026. Tidak ada migrasi lama yang diubah.
+Uji insert menghasilkan `SRV-001`, riwayat dua baris, dan data uji dibersihkan.
+
+Hasil audit terhadap `docs/DATA-MODEL.md`:
+
+| Bagian | Kondisi |
+|---|---|
+| `queue_code` dari trigger | Sudah cocok dengan `formatQueueCode`, tidak diubah |
+| Trigger `updated_at` | Sudah ada dan `search_path` sudah diamankan di migrasi kedua |
+| Indeks daftar | Diganti `idx_services_date_in_id (date_in desc, id desc)`, indeks `date_in` tunggal dihapus |
+| Akses `anon` pada sequence | Dicabut di migrasi ini, tabel sudah dicabut sejak `init` |
+| `status_history` | Ditegaskan append-only, privilege update/delete dicabut |
+| `shop_id` | Sengaja belum ditambahkan |
+
+Keputusan penting: **riwayat status ditulis aplikasi, bukan trigger database**,
+supaya tidak terduplikasi saat sinkronisasi #14. Alasan lengkap dan peta skema
+lokal vs Supabase ada di `docs/DATA-MODEL.md`.
+
+Cara menjalankan dan memverifikasi:
+
+1. Backup proyek dari dashboard.
+2. Jalankan migrasi lewat SQL Editor atau `supabase db push`.
+3. Jalankan `test/supabase/skema_test.sql`. Bagian yang memang diharapkan gagal:
+   update dan delete pada `status_history`, serta select sebagai `anon`.
+4. Buka Database, Advisors. Tempel hasil security dan performance advisor di
+   pull request.
+5. Pastikan tidak ada data `Uji Skema` yang tersisa.
 
 ## 1. Buat proyek
 
