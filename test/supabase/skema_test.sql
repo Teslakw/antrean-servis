@@ -11,6 +11,12 @@ values
   ('Uji Skema', '081234567890', 'laptop', 'Lenovo', 'Uji migrasi #31')
 returning id, queue_seq, queue_code, status, date_in, created_at, updated_at;
 
+-- Riwayat pertama juga ditulis aplikasi, bukan trigger database.
+insert into public.status_history (service_id, from_status, to_status)
+select id, null, 'diterima'
+from public.services
+where customer_name = 'Uji Skema';
+
 -- 2. Perubahan status ditulis aplikasi, bukan trigger database.
 -- Ini keputusan desain tiket #31: lokal sqflite sudah menulis riwayat dalam
 -- transaksi yang sama (#8), jadi trigger di server akan menggandakan baris
@@ -38,9 +44,11 @@ where s.customer_name = 'Uji Skema'
 order by h.changed_at, h.id;
 
 -- 3. Riwayat append-only: update dan delete harus ditolak.
--- Dua perintah ini diharapkan gagal dengan "permission denied".
+-- Jalankan sebagai authenticated, bukan sebagai postgres/SQL Editor owner.
+set role authenticated;
 update public.status_history set note = 'coba ubah';
 delete from public.status_history;
+reset role;
 
 -- 4. Anon tidak boleh membaca maupun menulis.
 -- Diharapkan gagal dengan "permission denied for table services".
