@@ -1,4 +1,5 @@
 import '../models/service.dart';
+import 'formatters.dart';
 
 enum ServiceNotificationKind { received, done, taken, overdue }
 
@@ -89,10 +90,11 @@ String notificationGroupLabel(DateTime value, DateTime now) {
     return 'Hari ini';
   }
 
-  final start = DateTime(now.year, now.month, now.day);
-  final date = DateTime(value.year, value.month, value.day);
-  if (start.difference(date).inDays < 7) {
-    return 'Minggu ini';
+  final yesterday = DateTime(now.year, now.month, now.day)
+      .subtract(const Duration(days: 1));
+  if (sameDay(value, yesterday)) {
+    return 'Kemarin';
   }
-  return 'Sebelumnya';
+
+  return formatTanggalBulan(value);
 }

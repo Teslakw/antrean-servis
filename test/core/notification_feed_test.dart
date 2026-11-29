@@ -2,6 +2,7 @@ import 'package:antrean_servis/core/notification_feed.dart';
 import 'package:antrean_servis/models/enums.dart';
 import 'package:antrean_servis/models/service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/date_symbol_data_local.dart';
 
 Service _service({
   required int id,
@@ -30,6 +31,10 @@ Service _service({
 }
 
 void main() {
+  setUpAll(() async {
+    await initializeDateFormatting('id_ID');
+  });
+
   final now = DateTime(2026, 11, 28, 12);
 
   test('feed membuat event masuk, selesai, diambil, dan lewat waktu',
@@ -83,18 +88,18 @@ void main() {
     );
   });
 
-  test('label grup membedakan hari ini, minggu ini, dan sebelumnya', () {
+  test('label grup membedakan hari ini, kemarin, dan tanggal', () {
     expect(
       notificationGroupLabel(DateTime(2026, 11, 28, 8), now),
       'Hari ini',
     );
     expect(
-      notificationGroupLabel(DateTime(2026, 11, 25, 8), now),
-      'Minggu ini',
+      notificationGroupLabel(DateTime(2026, 11, 27, 8), now),
+      'Kemarin',
     );
     expect(
       notificationGroupLabel(DateTime(2026, 11, 18, 8), now),
-      'Sebelumnya',
+      '18 November 2026',
     );
   });
 }
