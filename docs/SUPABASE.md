@@ -12,7 +12,8 @@ Dokumen ini hanya untuk **setup awal**. Belum ada sinkronisasi, belum ada layar 
 | Status | active |
 | Migrasi | `init`, `fix_function_search_path`, `rapikan_skema` |
 | RLS | aktif |
-| Security advisor | bersih pada 27 November 2026, jalankan ulang setelah `rapikan_skema` |
+| Security advisor | skema bersih; 1 warning Auth: leaked password protection belum aktif |
+| Performance advisor | 2 unused index INFO karena database masih kosong |
 
 Config lokal sudah dibuat di `config/supabase.json` dan tidak masuk git.
 
@@ -31,8 +32,9 @@ Jangan mengganti sqflite dengan Supabase saja. Data pelanggan harus tetap bisa d
 
 ## Perapian skema (#31)
 
-Migrasi `supabase/migrations/20261129100000_rapikan_skema.sql`. Tidak ada
-migrasi lama yang diubah.
+Migrasi `supabase/migrations/20261129100000_rapikan_skema.sql` sudah diterapkan
+ke proyek remote pada 29 November 2026. Tidak ada migrasi lama yang diubah.
+Uji insert menghasilkan `SRV-001`, riwayat dua baris, dan data uji dibersihkan.
 
 Hasil audit terhadap `docs/DATA-MODEL.md`:
 
