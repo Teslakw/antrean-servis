@@ -207,7 +207,7 @@ void main() {
     expect(find.text('  Budi Santoso  '), findsOneWidget);
     expect(find.text('  Samsung  '), findsOneWidget);
     expect(find.text('  Layar retak  '), findsOneWidget);
-    expect(find.text('350000'), findsOneWidget);
+    expect(find.text('350000'), findsWidgets);
 
     final button = tester.widget<FilledButton>(
       find.byKey(const ValueKey('button-save')),

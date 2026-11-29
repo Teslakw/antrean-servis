@@ -62,7 +62,7 @@ class _SearchScreenState extends State<SearchScreen> {
           textInputAction: TextInputAction.search,
           onChanged: (value) => _provider?.setQuery(value),
           decoration: InputDecoration(
-            hintText: 'Cari nama atau nomor antrean',
+            hintText: 'Cari nama atau kode',
             prefixIcon: const Padding(
               padding: EdgeInsets.all(12),
               child: SearchGlyph(size: 20, color: muted),

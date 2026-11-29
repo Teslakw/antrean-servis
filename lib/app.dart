@@ -99,7 +99,7 @@ class _RootShellState extends State<RootShell> {
     ];
 
     return Scaffold(
-      extendBody: true,
+      extendBody: false,
       body: ColoredBox(
         color: canvas,
         child: IndexedStack(index: _index, children: screens),

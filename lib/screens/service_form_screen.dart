@@ -217,7 +217,7 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
                           textCapitalization: TextCapitalization.words,
                           decoration: const InputDecoration(
                             labelText: 'Nama pelanggan',
-                            hintText: 'Contoh: Budi Santoso',
+                            hintText: 'Budi Santoso',
                           ),
                           validator: validateCustomerName,
                         ),
@@ -271,7 +271,7 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
                           textCapitalization: TextCapitalization.words,
                           decoration: const InputDecoration(
                             labelText: 'Merek perangkat',
-                            hintText: 'Contoh: Lenovo',
+                            hintText: 'Lenovo',
                           ),
                           validator: validateBrand,
                         ),
@@ -285,7 +285,7 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
                           textCapitalization: TextCapitalization.sentences,
                           decoration: const InputDecoration(
                             labelText: 'Keluhan',
-                            hintText: 'Contoh: Mati total setelah kena air',
+                            hintText: 'Contoh: Mati total',
                           ),
                           validator: validateComplaint,
                         ),
@@ -319,7 +319,7 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
                           onFieldSubmitted: (_) => _save(),
                           decoration: const InputDecoration(
                             labelText: 'Estimasi biaya',
-                            hintText: 'Contoh: 350000',
+                            hintText: '350000',
                             prefixText: 'Rp ',
                             helperText: 'Boleh dikosongkan.',
                           ),

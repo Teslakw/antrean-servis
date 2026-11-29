@@ -108,39 +108,50 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
     }
 
     final next = service.status.next;
+    final isLandscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
+    final heroHeight = isLandscape ? 170.0 : 304.0;
     return Scaffold(
       backgroundColor: canvas,
-      body: Stack(
-        children: [
-          ListView(
-            padding: EdgeInsets.zero,
-            children: [
-              _ConditionHero(service: service),
-              Transform.translate(
-                offset: const Offset(0, -28),
-                child: Container(
-                  padding: const EdgeInsets.fromLTRB(20, 22, 20, 40),
-                  decoration: const BoxDecoration(
-                    color: surface,
-                    borderRadius: BorderRadius.vertical(
-                      top: Radius.circular(28),
-                    ),
-                  ),
-                  child: _DetailContent(
-                    service: service,
-                    historyFuture: _historyFuture,
+      body: CustomScrollView(
+        slivers: [
+          SliverAppBar(
+            pinned: true,
+            expandedHeight: heroHeight,
+            automaticallyImplyLeading: false,
+            backgroundColor: surface,
+            surfaceTintColor: Colors.transparent,
+            elevation: 0,
+            scrolledUnderElevation: 0,
+            leadingWidth: 60,
+            leading: Padding(
+              padding: const EdgeInsets.only(left: 8),
+              child: _RoundIconButton(
+                tooltip: 'Kembali',
+                icon: Icons.arrow_back_rounded,
+                onTap: () => Navigator.of(context).pop(),
+              ),
+            ),
+            flexibleSpace: FlexibleSpaceBar(
+              background: _ConditionHero(service: service),
+            ),
+          ),
+          SliverToBoxAdapter(
+            child: Transform.translate(
+              offset: const Offset(0, -28),
+              child: Container(
+                padding: const EdgeInsets.fromLTRB(20, 22, 20, 40),
+                decoration: const BoxDecoration(
+                  color: surface,
+                  borderRadius: BorderRadius.vertical(
+                    top: Radius.circular(28),
                   ),
                 ),
+                child: _DetailContent(
+                  service: service,
+                  historyFuture: _historyFuture,
+                ),
               ),
-            ],
-          ),
-          Positioned(
-            top: MediaQuery.paddingOf(context).top + 10,
-            left: 16,
-            child: _RoundIconButton(
-              tooltip: 'Kembali',
-              icon: Icons.arrow_back_rounded,
-              onTap: () => Navigator.of(context).pop(),
             ),
           ),
         ],
@@ -189,58 +200,55 @@ class _ConditionHero extends StatelessWidget {
         ? 'assets/images/device-laptop.jpg'
         : 'assets/images/device-phone.jpg';
 
-    return SizedBox(
-      height: 304,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          TintedImage(asset: asset),
-          const DecoratedBox(
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        TintedImage(asset: asset),
+        const DecoratedBox(
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              begin: Alignment.topCenter,
+              end: Alignment.bottomCenter,
+              colors: [
+                Color(0x33111318),
+                Color(0x00111318),
+                Color(0x99111318),
+              ],
+              stops: [0, 0.45, 1],
+            ),
+          ),
+        ),
+        Positioned(
+          left: 20,
+          bottom: 46,
+          child: Container(
+            padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topCenter,
-                end: Alignment.bottomCenter,
-                colors: [
-                  Color(0x33111318),
-                  Color(0x00111318),
-                  Color(0x99111318),
-                ],
-                stops: [0, 0.45, 1],
-              ),
+              color: Colors.white.withValues(alpha: 0.9),
+              borderRadius: BorderRadius.circular(999),
             ),
-          ),
-          Positioned(
-            left: 20,
-            bottom: 46,
-            child: Container(
-              padding: const EdgeInsets.symmetric(horizontal: 11, vertical: 7),
-              decoration: BoxDecoration(
-                color: Colors.white.withValues(alpha: 0.9),
-                borderRadius: BorderRadius.circular(999),
-              ),
-              child: const Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Icon(
-                    Icons.photo_camera_outlined,
-                    size: 15,
+            child: const Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  Icons.photo_camera_outlined,
+                  size: 15,
+                  color: ink,
+                ),
+                SizedBox(width: 6),
+                Text(
+                  'Foto kondisi',
+                  style: TextStyle(
                     color: ink,
+                    fontSize: 11,
+                    fontWeight: FontWeight.w700,
                   ),
-                  SizedBox(width: 6),
-                  Text(
-                    'Foto kondisi',
-                    style: TextStyle(
-                      color: ink,
-                      fontSize: 11,
-                      fontWeight: FontWeight.w700,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

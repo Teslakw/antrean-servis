@@ -55,6 +55,9 @@ class _HomeScreenState extends State<HomeScreen> {
     final hasOverdue = base.any((service) => service.isOverdue(now));
     final filtered = _applyFilter(base, now);
     final carousel = filtered.take(5).toList(growable: false);
+    final isLandscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
+    final bottomClearance = isLandscape ? 16.0 : 24.0;
 
     return SafeArea(
       bottom: false,
@@ -64,7 +67,7 @@ class _HomeScreenState extends State<HomeScreen> {
         onRefresh: provider.load,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 10, 20, 144),
+          padding: EdgeInsets.fromLTRB(20, 10, 20, bottomClearance),
           children: [
             _Header(
               now: now,
@@ -550,14 +553,17 @@ class _MiniStat extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 2),
-        Text(
-          label,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          style: const TextStyle(
-            color: muted,
-            fontSize: 10.5,
-            fontWeight: FontWeight.w500,
+        FittedBox(
+          alignment: Alignment.centerLeft,
+          fit: BoxFit.scaleDown,
+          child: Text(
+            label,
+            maxLines: 1,
+            style: const TextStyle(
+              color: muted,
+              fontSize: 10.5,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
       ],

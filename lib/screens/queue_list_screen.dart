@@ -125,6 +125,10 @@ class _QueueListScreenState extends State<QueueListScreen> {
     required int total,
     required bool hasFilter,
   }) {
+    final isLandscape =
+        MediaQuery.orientationOf(context) == Orientation.landscape;
+    final bottomClearance = isLandscape ? 16.0 : 24.0;
+
     if (provider.state == LoadState.loading && items.isEmpty) {
       return const LoadingState();
     }
@@ -141,7 +145,7 @@ class _QueueListScreenState extends State<QueueListScreen> {
         onRefresh: provider.load,
         child: ListView(
           physics: const AlwaysScrollableScrollPhysics(),
-          padding: const EdgeInsets.fromLTRB(20, 18, 20, 144),
+          padding: EdgeInsets.fromLTRB(20, 18, 20, bottomClearance),
           children: [
             SizedBox(
               height: 360,
@@ -169,7 +173,7 @@ class _QueueListScreenState extends State<QueueListScreen> {
       child: ListView.separated(
         physics: const AlwaysScrollableScrollPhysics(),
         keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-        padding: const EdgeInsets.fromLTRB(20, 4, 20, 144),
+        padding: EdgeInsets.fromLTRB(20, 4, 20, bottomClearance),
         itemCount: items.length,
         separatorBuilder: (_, __) => const SizedBox(height: 12),
         itemBuilder: (context, index) {
@@ -254,7 +258,7 @@ class _SearchField extends StatelessWidget {
           fontWeight: FontWeight.w500,
         ),
         decoration: InputDecoration(
-          hintText: 'Cari nama atau kode antrean',
+          hintText: 'Cari nama atau kode',
           hintStyle: const TextStyle(
             color: muted,
             fontSize: 14,
