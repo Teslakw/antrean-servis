@@ -39,7 +39,21 @@ class NotificationsScreen extends StatelessWidget {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Notifikasi')),
+      backgroundColor: surface,
+      appBar: AppBar(
+        backgroundColor: surface,
+        surfaceTintColor: Colors.transparent,
+        centerTitle: true,
+        title: const Text(
+          'Notifikasi',
+          style: TextStyle(
+            color: ink,
+            fontSize: 18,
+            fontWeight: FontWeight.w700,
+            letterSpacing: -0.2,
+          ),
+        ),
+      ),
       body: items.isEmpty
           ? const EmptyState(
               title: 'Belum ada notifikasi',
@@ -47,23 +61,27 @@ class NotificationsScreen extends StatelessWidget {
               icon: Icons.notifications_none_rounded,
             )
           : ListView(
-              padding: const EdgeInsets.fromLTRB(20, 4, 20, 32),
+              padding: const EdgeInsets.fromLTRB(20, 0, 20, 32),
               children: [
                 for (final entry in groups.entries) ...[
                   Padding(
-                    padding: const EdgeInsets.fromLTRB(0, 14, 0, 4),
+                    padding: const EdgeInsets.fromLTRB(0, 16, 0, 2),
                     child: Text(
                       entry.key,
                       style: const TextStyle(
-                        color: ink,
-                        fontSize: 14,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.1,
+                        color: muted,
+                        fontSize: 11.5,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 0.1,
                       ),
                     ),
                   ),
                   for (final item in entry.value)
-                    _NotificationRow(item: item, now: now),
+                    _NotificationRow(
+                      key: ValueKey(item.key),
+                      item: item,
+                      now: now,
+                    ),
                 ],
               ],
             ),
@@ -72,7 +90,11 @@ class NotificationsScreen extends StatelessWidget {
 }
 
 class _NotificationRow extends StatelessWidget {
-  const _NotificationRow({required this.item, required this.now});
+  const _NotificationRow({
+    required this.item,
+    required this.now,
+    super.key,
+  });
 
   final ServiceNotification item;
   final DateTime now;
@@ -93,7 +115,6 @@ class _NotificationRow extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       child: InkWell(
-        borderRadius: BorderRadius.circular(16),
         onTap: () {
           Navigator.of(context).push<void>(
             MaterialPageRoute(
@@ -101,65 +122,72 @@ class _NotificationRow extends StatelessWidget {
             ),
           );
         },
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 44,
-                height: 44,
-                decoration: BoxDecoration(
-                  color: visual.background,
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  visual.icon,
-                  size: 20,
-                  color: visual.foreground,
-                ),
+        child: Column(
+          children: [
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 10),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Container(
+                    width: 32,
+                    height: 32,
+                    decoration: BoxDecoration(
+                      color: visual.background,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      visual.icon,
+                      size: 16,
+                      color: visual.foreground,
+                    ),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          title,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: ink,
+                            fontSize: 13,
+                            height: 1.2,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                        const SizedBox(height: 3),
+                        Text(
+                          '${service.customerName} · ${service.brand} · ${service.deviceType.label}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            color: muted,
+                            fontSize: 11.5,
+                            height: 1.2,
+                            fontWeight: FontWeight.w400,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(
+                    formatJam(item.occurredAt),
+                    style: const TextStyle(
+                      color: muted,
+                      fontSize: 10.5,
+                      fontWeight: FontWeight.w500,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
               ),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      maxLines: 2,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: ink,
-                        fontSize: 13.5,
-                        height: 1.25,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      '${service.customerName} · ${service.brand} · ${service.deviceType.label}',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: muted,
-                        fontSize: 12,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                    const SizedBox(height: 3),
-                    Text(
-                      formatTanggalWaktu(item.occurredAt),
-                      style: const TextStyle(
-                        color: muted,
-                        fontSize: 10.5,
-                        fontWeight: FontWeight.w500,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
+            ),
+            const Divider(height: 1, color: outline),
+          ],
         ),
       ),
     );
@@ -170,7 +198,7 @@ class _NotificationRow extends StatelessWidget {
       case ServiceNotificationKind.received:
         final style = styleForStatus(ServiceStatus.diterima);
         return _NotificationVisual(
-          icon: Icons.inbox_rounded,
+          icon: Icons.calendar_today_outlined,
           background: style.background,
           foreground: style.foreground,
         );

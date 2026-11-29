@@ -13,7 +13,7 @@ void main() {
   });
 
   Future<ServiceProvider> pumpNotifications(WidgetTester tester) async {
-    tester.view.physicalSize = const Size(420, 1000);
+    tester.view.physicalSize = const Size(420, 2000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -35,8 +35,8 @@ void main() {
     await pumpNotifications(tester);
 
     expect(find.text('Hari ini'), findsOneWidget);
-    expect(find.text('Minggu ini'), findsOneWidget);
-    expect(find.text('Sebelumnya'), findsOneWidget);
+    expect(find.text('Kemarin'), findsOneWidget);
+    expect(find.text('26 November 2026'), findsOneWidget);
     expect(find.text('Servis SRV-006 diterima'), findsOneWidget);
     expect(find.text('Servis SRV-004 selesai'), findsOneWidget);
     expect(find.text('Servis SRV-003 lewat 4 hari'), findsOneWidget);
@@ -45,7 +45,7 @@ void main() {
   testWidgets('ketuk notifikasi membuka detail servis', (tester) async {
     await pumpNotifications(tester);
 
-    await tester.tap(find.text('Servis SRV-006 diterima'));
+    await tester.tap(find.byKey(const ValueKey('received-6')));
     await tester.pumpAndSettle();
 
     expect(find.byType(ServiceDetailScreen), findsOneWidget);
