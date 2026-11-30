@@ -20,6 +20,7 @@
       "lib/providers/service_provider.dart",
       "test/core/",
       "test/widgets/",
+      "test/services/",
       "assets/",
       "config/",
       "supabase/",

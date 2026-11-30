@@ -26,7 +26,7 @@ Peringatan, bukan kegagalan:
 
 | PIC | Area |
 |---|---|
-| owner | `lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/screens/notifications_screen.dart`, `lib/screens/profile_screen.dart`, `lib/screens/search_screen.dart`, `lib/widgets/`, `lib/main.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/core/supabase_bootstrap.dart`, `lib/services/receipt_service.dart`, `assets/`, `config/`, `supabase/`, `android/app/src/main/res/`, `.gitignore` |
+| owner | `lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/screens/notifications_screen.dart`, `lib/screens/profile_screen.dart`, `lib/screens/search_screen.dart`, `lib/widgets/`, `lib/main.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/core/supabase_bootstrap.dart`, `lib/services/receipt_service.dart`, `test/core/`, `test/widgets/`, `test/services/`, `assets/`, `config/`, `supabase/`, `android/app/src/main/res/`, `.gitignore` |
 | mangde | `lib/models/`, `lib/data/`, `lib/providers/`, `lib/core/validators.dart`, `lib/core/queue_code.dart`, `lib/main.dart`, `lib/services/sync_service.dart`, `test/`, `pubspec.*` |
 | mahesa | `lib/screens/service_form_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/services/`, `android/app/src/main/AndroidManifest.xml`, `test/`, `pubspec.*` |
 
