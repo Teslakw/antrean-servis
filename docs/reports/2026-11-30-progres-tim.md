@@ -7,6 +7,7 @@ Laporan ini merangkum pekerjaan sampai 30 November 2026 pukul 14.00 WITA. Semua 
 - Semua tiket wajib MVP sudah selesai kecuali #13 (APK, README, laporan, video).
 - Hari ini #11 Nota PDF selesai lewat PR #53 dan tiketnya tertutup otomatis.
 - Revisi UI #54 selesai lewat PR #55: bilah aksi detail kembali satu tombol, tombol nota pindah ke sheet biaya, dan desain PDF nota dirapikan.
+- Tindak lanjut #56 selesai lewat PR #57: detail memakai kartu mengambang dan ringkasan biaya di atas, mengikuti pola referensi pemilik dengan palet monokrom.
 - Hari ini #10 dan #14 dibuka (`blocked` dilepas, `siap` dipasang). #44 sempat diubah dari `siap` ke `blocked` karena #11 masih terbuka; setelah #11 selesai, #44 dibuka kembali (`siap`).
 - Pemeriksaan sistem gerbang menemukan bahwa aturan "tidak boleh mulai sebelum `siap`" dan "wajib `lulus` sebelum merge" belum dipaksa oleh GitHub. Detail ada di bagian Pemeriksaan sistem gerbang.
 
@@ -32,6 +33,7 @@ Laporan ini merangkum pekerjaan sampai 30 November 2026 pukul 14.00 WITA. Semua 
 | #49 Notifikasi sesuai referensi | [#50](https://github.com/Teslakw/antrean-servis/pull/50) | 29 Nov 11.23 |
 | #11 Nota PDF | [#53](https://github.com/Teslakw/antrean-servis/pull/53) | 30 Nov 13.55 |
 | #54 Rapikan aksi detail dan desain nota | [#55](https://github.com/Teslakw/antrean-servis/pull/55) | 30 Nov |
+| #56 Detail memakai kartu ringkasan | [#57](https://github.com/Teslakw/antrean-servis/pull/57) | 30 Nov |
 
 Tiket terbuka: #44 Pengaturan dan Profil (`siap`), #45 Onboarding dan login (`blocked`, ditunda).
 
@@ -60,7 +62,7 @@ Belum ada commit atau PR baru dari Mangde maupun Mahesa sejak 29 Nov 17.19.
 
 ## Tiket ditutup hari ini
 
-Hari ini #11 dan #54 ditutup lewat PR #53 dan #55. Tiket lain yang sudah selesai tertutup sebelumnya: #1, #2, #3, #4, #5, #6, #7, #8, #9, #12, #18, #20, #22, #24, #26, #28, #31, #32, #42, #47, #49. Tiket #8 diperiksa khusus karena PR #38 ditutup tanpa merge; commit b4f03fe "kunci transisi status di dalam transaksi" ada di riwayat `main`, jadi status tertutupnya benar.
+Hari ini #11, #54, dan #56 ditutup lewat PR #53, #55, dan #57. Tiket lain yang sudah selesai tertutup sebelumnya: #1, #2, #3, #4, #5, #6, #7, #8, #9, #12, #18, #20, #22, #24, #26, #28, #31, #32, #42, #47, #49. Tiket #8 diperiksa khusus karena PR #38 ditutup tanpa merge; commit b4f03fe "kunci transisi status di dalam transaksi" ada di riwayat `main`, jadi status tertutupnya benar.
 
 ## Tiket yang sekarang `siap`
 
@@ -87,7 +89,7 @@ Satu orang tetap satu tiket aktif. Tiket berikutnya diambil setelah PR sebelumny
 
 - `scripts/check-ticket.ps1` benar secara logika: membaca baris `Tergantung:`, memeriksa semua prasyarat sudah `CLOSED`, menolak tiket berlabel `blocked`, dan menolak tiket tanpa `siap`.
 - Workflow `Review gate` berjalan di setiap PR non-draft. Gate memeriksa `Closes #<nomor>`, tiket masih terbuka, satu label PIC, prasyarat tertutup, file sensitif, area file per PIC, ringkasan, cara menguji, `flutter analyze`, dan `flutter test`, lalu memasang `lulus` atau `revisi`.
-- Semua PR yang di-merge (#36, #37, #41, #46, #48, #51, #53, #55) mendapat komentar gate LULUS dan label `lulus` sebelum merge.
+- Semua PR yang di-merge (#36, #37, #41, #46, #48, #51, #53, #55, #57) mendapat komentar gate LULUS dan label `lulus` sebelum merge.
 - Tidak ada tiket yang dimulai sebelum prasyaratnya tertutup. Contoh: #51 (#31) dibuka 29 Nov 15.17, setelah #9 ditutup 28 Nov 22.17.
 
 ### Yang belum dipaksa
