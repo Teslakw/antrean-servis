@@ -13,6 +13,7 @@ class ServiceDraft {
     required this.complaint,
     this.note,
     this.estimatedCost,
+    this.photoPath,
     this.dateIn,
   });
 
@@ -23,6 +24,9 @@ class ServiceDraft {
   final String complaint;
   final String? note;
   final int? estimatedCost;
+
+  /// Path file foto kondisi perangkat. Null berarti belum ada foto.
+  final String? photoPath;
   final DateTime? dateIn;
 }
 
@@ -44,6 +48,7 @@ class Service {
     this.note,
     this.estimatedCost,
     this.finalCost,
+    this.photoPath,
     this.dateDone,
     this.dateTaken,
   });
@@ -59,6 +64,9 @@ class Service {
   final String? note;
   final int? estimatedCost;
   final int? finalCost;
+
+  /// Path file foto kondisi perangkat. Null berarti belum ada foto.
+  final String? photoPath;
   final ServiceStatus status;
   final DateTime dateIn;
   final DateTime? dateDone;
@@ -86,6 +94,7 @@ class Service {
     String? note,
     int? estimatedCost,
     int? finalCost,
+    String? photoPath,
     ServiceStatus? status,
     DateTime? dateIn,
     DateTime? dateDone,
@@ -104,6 +113,7 @@ class Service {
       note: note ?? this.note,
       estimatedCost: estimatedCost ?? this.estimatedCost,
       finalCost: finalCost ?? this.finalCost,
+      photoPath: photoPath ?? this.photoPath,
       status: status ?? this.status,
       dateIn: dateIn ?? this.dateIn,
       dateDone: dateDone ?? this.dateDone,
@@ -127,6 +137,7 @@ class Service {
       'note': note,
       'estimated_cost': estimatedCost,
       'final_cost': finalCost,
+      'photo_path': photoPath,
       'status': status.name,
       'date_in': dateIn.millisecondsSinceEpoch,
       'date_done': dateDone?.millisecondsSinceEpoch,
@@ -152,6 +163,7 @@ class Service {
       note: map['note'] as String?,
       estimatedCost: map['estimated_cost'] as int?,
       finalCost: map['final_cost'] as int?,
+      photoPath: map['photo_path'] as String?,
       status: ServiceStatus.fromDb(map['status'] as String),
       dateIn: readDate('date_in'),
       dateDone: map['date_done'] == null

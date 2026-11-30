@@ -9,13 +9,14 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 final DateTime _now = DateTime(2026, 11, 28, 10);
 
-ServiceDraft draft({DateTime? dateIn}) {
+ServiceDraft draft({DateTime? dateIn, String? photoPath}) {
   return ServiceDraft(
     customerName: 'Budi Santoso',
     phone: '081234567890',
     deviceType: DeviceType.laptop,
     brand: 'Lenovo',
     complaint: 'Mati total',
+    photoPath: photoPath,
     dateIn: dateIn,
   );
 }
@@ -52,6 +53,14 @@ void main() {
       (await repository.findAll()).map((s) => s.id).toList(),
       [newest.id, sameDay2.id, sameDay1.id, oldest.id],
     );
+  });
+
+  test('insert menyimpan photoPath dan findAll membacanya kembali', () async {
+    const photoPath = '/data/user/0/id.app/files/foto/srv-001.jpg';
+    final service = await repository.insert(draft(photoPath: photoPath));
+
+    expect(service.photoPath, photoPath);
+    expect((await repository.findAll()).single.photoPath, photoPath);
   });
 
   test('insert memberi kode antrean dan riwayat pertama', () async {
