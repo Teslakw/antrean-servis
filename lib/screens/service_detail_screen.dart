@@ -419,7 +419,7 @@ class _DetailContent extends StatelessWidget {
           const SizedBox(height: 12),
           SizedBox(
             width: double.infinity,
-            child: FilledButton.icon(
+            child: OutlinedButton.icon(
               onPressed: onWhatsApp,
               icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
               label: const Text('Kabari pelanggan'),
