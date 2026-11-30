@@ -2,28 +2,36 @@
 
 Sumber kebenaran adalah GitHub Issues. Tabel ini ringkasan supaya agen dan anggota bisa melihat urutan tanpa membuka GitHub. Peta pekerjaan yang dipin ada di issue [#30](https://github.com/Teslakw/antrean-servis/issues/30).
 
+Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-progres-tim.md](reports/2026-11-30-progres-tim.md).
+
 | # | Judul | PIC | Tahap | Tergantung | Status | Milestone |
 |---|---|---|---|---|---|---|
 | 1 | Komponen bersama dan keadaan layar | Teslakw | 1 | - | selesai | MVP |
-| 2 | Form servis | Mahesa | 1 | - | siap | MVP |
+| 2 | Form servis | Mahesa | 1 | - | selesai (#46) | MVP |
 | 3 | Daftar antrean | Teslakw | 2 | 1 | selesai | MVP |
 | 4 | Beranda | Teslakw | 2 | 1 | selesai | MVP |
 | 5 | Detail servis | Teslakw | 3 | 1 | selesai | MVP |
-| 6 | Database sqflite | Mangde | 1 | - | selesai | MVP |
-| 7 | Provider dengan sqflite | Mangde | 2 | 6 | selesai | MVP |
-| 8 | Aturan status dan riwayat di sqflite | Mangde | 2 | 6 | selesai | MVP |
-| 9 | Integrasi repository nyata | Mangde | 4 | 5, 7, 8 | siap | MVP |
-| 10 | Kabari pelanggan lewat WhatsApp | Mahesa | 3 | 5 | antre setelah #2 | Bonus |
+| 6 | Database sqflite | Mangde | 1 | - | selesai (#36) | MVP |
+| 7 | Provider dengan sqflite | Mangde | 2 | 6 | selesai (#37) | MVP |
+| 8 | Aturan status dan riwayat di sqflite | Mangde | 2 | 6 | selesai (commit b4f03fe) | MVP |
+| 9 | Integrasi repository nyata | Mangde | 4 | 5, 7, 8 | selesai (#41) | MVP |
+| 10 | Kabari pelanggan lewat WhatsApp | Mahesa | 3 | 5 | siap | Bonus |
 | 11 | Nota PDF | Teslakw | 3 | 5, 7 | siap | Bonus |
-| 12 | Test tambahan dan uji manual | Mahesa | 4 | 7, 8 | siap | MVP |
-| 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12 | menunggu #9, #12 | MVP |
-| 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | menunggu #9, #12; setup Supabase selesai (#28) | Bonus |
-| 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 7, 8 | siap setelah #9 | Bonus |
-| 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | menunggu #9 | Bonus |
-| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | menunggu #2, #39 | Bonus |
+| 12 | Test tambahan dan uji manual | Mahesa | 4 | 7, 8 | selesai (#48) | MVP |
+| 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12, 47 | siap | MVP |
+| 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | siap; setup Supabase (#28) dan perapian skema (#31) selesai | Bonus |
+| 28 | Setup awal Supabase | Teslakw | 4 | - | selesai | Bonus |
+| 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 7, 8 | selesai (#51) | Bonus |
 | 32 | Rapikan ringkasan hari ini dan daftar terbaru di Beranda | Teslakw | 3 | - | selesai | MVP |
+| 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | siap | Bonus |
+| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | menunggu #39 | Bonus |
+| 42 | Notifikasi aktivitas berkelompok dan bunyi | Teslakw | 4 | - | selesai | Bonus |
+| 44 | Pisahkan Pengaturan dan Profil | Teslakw | 4 | 11 | menunggu #11 | Bonus |
+| 45 | Onboarding pertama, login/akun, dan Google Sign-In | Teslakw | 4 | 11, 13, 44 | ditunda; menunggu #11, #13, #44 | Bonus |
+| 47 | Teks terpotong dan layout tertutup dock pada font besar | Teslakw | - | - | selesai | - |
+| 49 | Rapikan tampilan notifikasi sesuai referensi | Teslakw | 4 | - | selesai | Bonus |
 
-Setup awal Supabase sudah selesai di #28. Tiket #31 mengaudit skema, lalu #14 mengerjakan sinkronisasi.
+Setup awal Supabase selesai di #28 dan skemanya sudah dirapikan di #31. Tiket #14 tinggal mengerjakan sinkronisasi.
 
 ## Aturan tiket
 
