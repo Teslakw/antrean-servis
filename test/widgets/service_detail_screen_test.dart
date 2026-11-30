@@ -91,6 +91,20 @@ void main() {
     expect(find.text('Ubah ke Diambil'), findsOneWidget);
   });
 
+  testWidgets('tombol nota hanya tampil saat servis selesai atau diambil',
+      (tester) async {
+    await pumpDetail(tester, serviceId: 3);
+    expect(find.text('Bagikan nota'), findsNothing);
+
+    await pumpDetail(tester, serviceId: 4);
+    expect(find.text('Bagikan nota'), findsOneWidget);
+    expect(find.text('Ubah ke Diambil'), findsOneWidget);
+
+    await pumpDetail(tester, serviceId: 5);
+    expect(find.text('Bagikan nota'), findsOneWidget);
+    expect(find.textContaining('Ubah ke'), findsNothing);
+  });
+
   testWidgets('Diambil memakai konfirmasi dan tidak menyisakan tombol',
       (tester) async {
     final provider = await pumpDetail(tester, serviceId: 4);
@@ -111,5 +125,6 @@ void main() {
 
     expect(provider.findById(4)!.status, ServiceStatus.diambil);
     expect(find.textContaining('Ubah ke'), findsNothing);
+    expect(find.text('Bagikan nota'), findsOneWidget);
   });
 }

@@ -10,6 +10,7 @@ import '../models/enums.dart';
 import '../models/service.dart';
 import '../models/status_history.dart';
 import '../providers/service_provider.dart';
+import '../services/receipt_service.dart';
 import '../widgets/overdue_badge.dart';
 import '../widgets/state_views.dart';
 import '../widgets/status_badge.dart';
@@ -29,6 +30,7 @@ class ServiceDetailScreen extends StatefulWidget {
 class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
   late Future<List<StatusHistory>> _historyFuture;
   bool _isAdvancing = false;
+  bool _isSharing = false;
 
   @override
   void initState() {
@@ -57,6 +59,20 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
       );
     } finally {
       if (mounted) setState(() => _isAdvancing = false);
+    }
+  }
+
+  Future<void> _shareReceipt(Service service) async {
+    setState(() => _isSharing = true);
+    try {
+      await ReceiptService.share(service);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Nota gagal dibuat. Coba lagi.')),
+      );
+    } finally {
+      if (mounted) setState(() => _isSharing = false);
     }
   }
 
@@ -108,6 +124,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
     }
 
     final next = service.status.next;
+    final canShare = service.status.isFinished;
     final isLandscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
     final heroHeight = isLandscape ? 170.0 : 304.0;
@@ -156,7 +173,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
           ),
         ],
       ),
-      bottomNavigationBar: next == null
+      bottomNavigationBar: !canShare && next == null
           ? null
           : Container(
               color: surface,
@@ -164,23 +181,49 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                 top: false,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                  child: SizedBox(
-                    height: 52,
-                    child: FilledButton(
-                      onPressed: _isAdvancing
-                          ? null
-                          : () => _advanceWithFlow(service),
-                      child: _isAdvancing
-                          ? const SizedBox(
-                              width: 20,
-                              height: 20,
-                              child: CircularProgressIndicator(
-                                strokeWidth: 2,
-                                color: Colors.white,
-                              ),
-                            )
-                          : Text('Ubah ke ${next.label}'),
-                    ),
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      if (canShare)
+                        SizedBox(
+                          height: 52,
+                          child: OutlinedButton(
+                            onPressed: _isSharing
+                                ? null
+                                : () => _shareReceipt(service),
+                            child: _isSharing
+                                ? const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                    ),
+                                  )
+                                : const Text('Bagikan nota'),
+                          ),
+                        ),
+                      if (canShare && next != null)
+                        const SizedBox(height: 10),
+                      if (next != null)
+                        SizedBox(
+                          height: 52,
+                          child: FilledButton(
+                            onPressed: _isAdvancing
+                                ? null
+                                : () => _advanceWithFlow(service),
+                            child: _isAdvancing
+                                ? const SizedBox(
+                                    width: 20,
+                                    height: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                : Text('Ubah ke ${next.label}'),
+                          ),
+                        ),
+                    ],
                   ),
                 ),
               ),
