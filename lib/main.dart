@@ -51,6 +51,9 @@ Future<void> main() async {
         : SyncService(local: ServiceDao(database), remote: remoteSource),
     onSynced: provider.load,
   );
+  if (syncProvider.phase == SyncPhase.ready) {
+    unawaited(syncProvider.syncNow());
+  }
 
   final settings = SettingsController(SettingsStore());
   try {
