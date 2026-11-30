@@ -8,7 +8,7 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 
 ![Detail servis Brave Service](screenshots/detail.png)
 
-- Detail memakai foto kondisi besar dan satu sheet putih tanpa kartu. Jangan mengembalikan kartu-kartu terpisah.
+- Detail memakai foto kondisi besar dan satu kartu putih mengambang dengan sudut membulat. Ringkasan estimasi/biaya final tampil di atas. Jangan memecah isi menjadi banyak kartu terpisah.
 
 ## Wajib diikuti
 

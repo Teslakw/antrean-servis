@@ -99,6 +99,15 @@ void main() {
     expect(find.text('Ubah ke Diambil'), findsOneWidget);
   });
 
+  testWidgets('ringkasan biaya tampil di kartu detail', (tester) async {
+    await pumpDetail(tester, serviceId: 4);
+
+    expect(find.text('ESTIMASI'), findsOneWidget);
+    expect(find.text('BIAYA FINAL'), findsOneWidget);
+    expect(find.text('Rp 200.000'), findsOneWidget);
+    expect(find.text('Rp 180.000'), findsOneWidget);
+  });
+
   testWidgets('tombol nota hanya tampil saat servis selesai atau diambil',
       (tester) async {
     await pumpDetail(tester, serviceId: 3);
