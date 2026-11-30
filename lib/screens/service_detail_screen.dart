@@ -11,6 +11,7 @@ import '../models/service.dart';
 import '../models/status_history.dart';
 import '../providers/service_provider.dart';
 import '../services/receipt_service.dart';
+import '../services/whatsapp_service.dart';
 import '../widgets/overdue_badge.dart';
 import '../widgets/state_views.dart';
 import '../widgets/status_badge.dart';
@@ -76,6 +77,21 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
     }
   }
 
+  Future<void> _notifyCustomer(Service service) async {
+    final opened = await WhatsAppService.open(service);
+    if (opened || !mounted) return;
+    final message = WhatsAppService.buildMessage(service);
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(message),
+        action: SnackBarAction(
+          label: 'Salin',
+          onPressed: () => Clipboard.setData(ClipboardData(text: message)),
+        ),
+      ),
+    );
+  }
+
   Future<void> _advanceWithFlow(Service service) async {
     final next = service.status.next;
     if (next == null) return;
@@ -124,7 +140,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
     }
 
     final next = service.status.next;
-    final canShare = service.status.isFinished;
+    final isFinished = service.status.isFinished;
     final isLandscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
     final heroHeight = isLandscape ? 170.0 : 304.0;
@@ -166,9 +182,10 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
               child: _DetailContent(
                 service: service,
                 historyFuture: _historyFuture,
-                canShare: canShare,
+                isFinished: isFinished,
                 isSharing: _isSharing,
                 onShare: () => _shareReceipt(service),
+                onWhatsApp: () => _notifyCustomer(service),
               ),
             ),
           ),
@@ -185,9 +202,8 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                   child: SizedBox(
                     height: 52,
                     child: FilledButton(
-                      onPressed: _isAdvancing
-                          ? null
-                          : () => _advanceWithFlow(service),
+                      onPressed:
+                          _isAdvancing ? null : () => _advanceWithFlow(service),
                       child: _isAdvancing
                           ? const SizedBox(
                               width: 20,
@@ -308,16 +324,18 @@ class _DetailContent extends StatelessWidget {
   const _DetailContent({
     required this.service,
     required this.historyFuture,
-    required this.canShare,
+    required this.isFinished,
     required this.isSharing,
     required this.onShare,
+    required this.onWhatsApp,
   });
 
   final Service service;
   final Future<List<StatusHistory>> historyFuture;
-  final bool canShare;
+  final bool isFinished;
   final bool isSharing;
   final VoidCallback onShare;
+  final VoidCallback onWhatsApp;
 
   @override
   Widget build(BuildContext context) {
@@ -397,8 +415,17 @@ class _DetailContent extends StatelessWidget {
         ),
         const SizedBox(height: 14),
         _PriceLine(service: service),
-        if (canShare) ...[
+        if (isFinished) ...[
           const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: FilledButton.icon(
+              onPressed: onWhatsApp,
+              icon: const Icon(Icons.chat_bubble_outline_rounded, size: 18),
+              label: const Text('Kabari pelanggan'),
+            ),
+          ),
+          const SizedBox(height: 8),
           SizedBox(
             width: double.infinity,
             child: OutlinedButton.icon(

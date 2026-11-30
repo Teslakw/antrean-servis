@@ -3,6 +3,7 @@ import 'package:antrean_servis/models/enums.dart';
 import 'package:antrean_servis/providers/service_provider.dart';
 import 'package:antrean_servis/screens/service_detail_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
@@ -44,8 +45,7 @@ void main() {
     return provider;
   }
 
-  testWidgets('menampilkan info servis, biaya, dan riwayat',
-      (tester) async {
+  testWidgets('menampilkan info servis, biaya, dan riwayat', (tester) async {
     await pumpDetail(tester, serviceId: 6);
 
     expect(find.text('SRV-006'), findsOneWidget);
@@ -138,6 +138,61 @@ void main() {
     await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('tombol kabari pelanggan hanya tampil saat selesai atau diambil',
+      (tester) async {
+    await pumpDetail(tester, serviceId: 3);
+    expect(find.text('Kabari pelanggan'), findsNothing);
+
+    await pumpDetail(tester, serviceId: 4);
+    expect(find.text('Kabari pelanggan'), findsOneWidget);
+    expect(find.text('Bagikan nota'), findsOneWidget);
+
+    await pumpDetail(tester, serviceId: 5);
+    expect(find.text('Kabari pelanggan'), findsOneWidget);
+  });
+
+  testWidgets('WhatsApp tidak tersedia menampilkan pesan dan tombol salin',
+      (tester) async {
+    String? copied;
+    const urlLauncherChannel = MethodChannel('plugins.flutter.io/url_launcher');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      urlLauncherChannel,
+      (call) async => false,
+    );
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      SystemChannels.platform,
+      (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map)['text'] as String?;
+        }
+        return null;
+      },
+    );
+    addTearDown(() {
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        urlLauncherChannel,
+        null,
+      );
+      tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+        SystemChannels.platform,
+        null,
+      );
+    });
+
+    await pumpDetail(tester, serviceId: 4);
+    await tester.tap(find.text('Kabari pelanggan'));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Halo Rina Wulandari'), findsOneWidget);
+    expect(find.text('Salin'), findsOneWidget);
+
+    await tester.tap(find.text('Salin'));
+    await tester.pump();
+
+    expect(copied, contains('SRV-004'));
+    expect(copied, contains('Rp 180.000'));
   });
 
   testWidgets('Diambil memakai konfirmasi dan tidak menyisakan tombol',
