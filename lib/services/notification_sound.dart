@@ -16,6 +16,16 @@ class NotificationSoundController {
 
   final Set<String> _seen = <String>{};
   bool _primed = false;
+  bool _soundEnabled = true;
+  bool _hapticsEnabled = true;
+
+  void configure({
+    required bool soundEnabled,
+    required bool hapticsEnabled,
+  }) {
+    _soundEnabled = soundEnabled;
+    _hapticsEnabled = hapticsEnabled;
+  }
 
   void sync(List<Service> services, {required bool isReady}) {
     if (!isReady) {
@@ -39,8 +49,12 @@ class NotificationSoundController {
       ..addAll(keys);
 
     if (hasNew) {
-      SystemSound.play(SystemSoundType.alert);
-      HapticFeedback.mediumImpact();
+      if (_soundEnabled) {
+        SystemSound.play(SystemSoundType.alert);
+      }
+      if (_hapticsEnabled) {
+        HapticFeedback.mediumImpact();
+      }
     }
   }
 }

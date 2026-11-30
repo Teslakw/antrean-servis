@@ -145,7 +145,9 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 **Notifikasi.** Feed aktivitas, bukan daftar kartu. Judul layar di tengah. Dikelompokkan Hari ini, Kemarin, lalu tanggal lengkap. Baris ringkas: ikon status kecil, judul aktivitas, nama pelanggan · perangkat, dan jam di kanan, dengan garis pemisah tipis. Tanpa foto profil atau thumbnail besar. Setiap baris membuka detail. Bunyi sistem dan haptic sekali saat ada event baru selama aplikasi aktif; bukan push notification latar belakang. Keadaan kosong menjelaskan belum ada notifikasi.
 
-**Profil.** Halaman penuh berisi logo, nama Brave Service, versi, penyimpanan lokal, dan sumber foto. Dibuka dari ikon profil di dock.
+**Pengaturan.** Halaman penuh dari gear Beranda: toggle suara/getar, reset data lokal dengan dua konfirmasi, versi, penyimpanan, dan kredit foto.
+
+**Profil.** Halaman penuh dari ikon profil di dock. Menampilkan keadaan tamu yang jelas sebelum akun tersedia; tidak ada tombol login palsu.
 
 **Cari.** Halaman penuh dengan field pencarian autofocus, hasil nama atau nomor antrean, dan keadaan kosong. Dibuka dari ikon Cari di dock.
 

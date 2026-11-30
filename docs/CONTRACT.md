@@ -150,7 +150,10 @@ Future<int> updateQueueCounter(DatabaseExecutor db);
 enum LoadState { idle, loading, ready, error }
 
 class ServiceProvider extends ChangeNotifier {
-  ServiceProvider(ServiceRepository repository);
+  ServiceProvider(
+    ServiceRepository repository, {
+    Future<void> Function()? resetData,
+  });
 
   LoadState get state;
   String? get errorMessage;
@@ -169,6 +172,7 @@ class ServiceProvider extends ChangeNotifier {
   Future<Service> create(ServiceDraft draft);
   Future<void> advanceStatus(int id, {int? finalCost});
   Future<List<StatusHistory>> historyFor(int serviceId);
+  Future<void> resetLocalData();   // memanggil callback reset dari main
 
   void setQuery(String value);
   void setFilter(ServiceStatus? value);
