@@ -30,6 +30,7 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 45 | Onboarding pertama, login/akun, dan Google Sign-In | Teslakw | 4 | 13, 44 | ditunda; menunggu #13, #44 | Bonus |
 | 47 | Teks terpotong dan layout tertutup dock pada font besar | Teslakw | - | - | selesai | - |
 | 49 | Rapikan tampilan notifikasi sesuai referensi | Teslakw | 4 | - | selesai | Bonus |
+| 54 | Rapikan aksi detail dan desain nota PDF | Teslakw | 4 | 5, 11 | selesai (#55) | - |
 
 Setup awal Supabase selesai di #28 dan skemanya sudah dirapikan di #31. Tiket #14 tinggal mengerjakan sinkronisasi.
 
