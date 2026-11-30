@@ -33,8 +33,10 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 54 | Rapikan aksi detail dan desain nota PDF | Teslakw | 4 | 5, 11 | selesai (#55) | - |
 | 56 | Samakan detail servis dengan pola kartu referensi | Teslakw | 4 | 5, 54 | selesai (#57) | - |
 | 58 | Detail mengalir dan nota thermal 80 mm | Teslakw | 4 | 5, 11 | selesai (#59) | - |
+| 64 | Perketat review gate | Teslakw | - | - | selesai (#66) | - |
+| 65 | Penjaga label tiket | Teslakw | - | - | selesai (#67) | - |
 
-Setup awal Supabase selesai di #28 dan skemanya sudah dirapikan di #31. Tiket #14 tinggal mengerjakan sinkronisasi.
+Setup awal Supabase selesai di #28, skema dirapikan di #31, dan sinkronisasi selesai di #14. PR #52 dipecah menjadi #64 dan #65.
 
 ## Aturan tiket
 
