@@ -9,7 +9,7 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
-Hasil 30 November 2026: `flutter test` 119 lulus. `flutter analyze` bersih di Flutter 3.47.5.
+Hasil 30 November 2026: `flutter test` 126 lulus. Di Flutter 3.50.1 lokal, `flutter analyze` hanya menyisakan info `deprecated_member_use`; CI memakai Flutter 3.47.5.
 
 ## Test otomatis yang sudah ada
 
@@ -24,8 +24,9 @@ Hasil 30 November 2026: `flutter test` 119 lulus. `flutter analyze` bersih di Fl
 | `test/data/sqflite_service_repository_test.dart` | Transisi status, rollback, urutan riwayat, `photoPath`, galat database |
 | `test/full_flow_test.dart` | Alur penuh, pencarian, filter, ringkasan, persistensi |
 | `test/widgets/service_form_screen_test.dart` | Validasi, simpan, tombol tidak dobel, locale date picker, lebar 360 dan font 1,3 |
-| `test/widgets/service_detail_screen_test.dart` | Info servis, transisi status, dialog biaya, tombol nota |
+| `test/widgets/service_detail_screen_test.dart` | Info servis, transisi status, dialog biaya, tombol nota dan WhatsApp |
 | `test/services/receipt_service_test.dart` | PDF nota dibuat dari data servis |
+| `test/services/whatsapp_service_test.dart` | Isi pesan, normalisasi nomor, tautan `wa.me`, dan encoding |
 | `test/widgets/settings_screen_test.dart` | Toggle pengaturan, reset dua konfirmasi, routing gear vs Profil |
 | `test/widgets/queue_list_screen_test.dart` | Pencarian, filter, keadaan kosong |
 | `test/widgets/notifications_screen_test.dart` | Grup dan aktivitas notifikasi |
@@ -49,13 +50,13 @@ Hasil 30 November 2026: `flutter test` 119 lulus. `flutter analyze` bersih di Fl
 | T-10 | Hapus data terakhir lalu simpan lagi | Nomor melanjutkan, tidak dipakai ulang | #6 | Lulus otomatis |
 | T-11 | Ringkasan dari data uji yang dihitung tangan | Tiga angka cocok | #4 | Lulus otomatis |
 | T-12 | Pencarian `srv-01` dan `BUDI` | Menemukan data yang tepat | #3 | Lulus otomatis |
-| T-13 | URL WhatsApp dari nama dan kode berisi spasi | Pesan ter-encode, nomor berawalan `62` | #10 | Belum diuji, menunggu #10 |
+| T-13 | URL WhatsApp dari nama dan kode berisi spasi | Pesan ter-encode, nomor berawalan `62` | #10 | Lulus otomatis |
 | T-14 | Form kosong tekan simpan | Semua pesan validasi muncul, tidak ada data tersimpan | #2 | Lulus manual |
 | T-15 | Daftar kosong | Keadaan kosong dengan tombol aksi | #1, #3 | Lulus manual |
 | T-16 | Pencarian tanpa hasil | "Tidak ada servis yang cocok." dan tombol hapus filter | #3 | Lulus manual, catatan copy |
 | T-17 | Ubah status sampai `Diambil` | Timeline 5 baris, tombol status hilang | #5 | Lulus manual |
 | T-18 | Tekan "Selesai" lalu batal di dialog biaya | Status tetap `Dikerjakan` | #5 | Lulus manual |
-| T-19 | WhatsApp tidak terpasang | SnackBar dengan tombol salin pesan | #10 | Belum diuji, menunggu #10 |
+| T-19 | WhatsApp tidak terpasang | SnackBar dengan tombol salin pesan | #10 | Lulus otomatis (fallback); uji HP fisik menunggu #13 |
 | T-20 | Rotasi layar dan skala font 1,3 | Tidak ada teks terpotong atau overflow | #1 sampai #5 | Bug #47 |
 | T-21 | Mode pesawat | Semua alur wajib tetap berjalan | #13 | Lulus manual |
 | T-22 | Bagikan nota PDF | Tombol hanya muncul di `Selesai`/`Diambil`; slip thermal 80 mm memuat semua field dan nama file `nota-<kode>.pdf` | #11 | Lulus otomatis + manual emulator |
@@ -99,6 +100,7 @@ Perangkat: Infinix X6879, Android 16 (API 36), layar 1208x2644, APK rilis.
 ## Hasil uji manual 30 November 2026
 
 - T-22 nota PDF: slip thermal 80 mm berhasil dibuat dari data servis contoh; teks yang terbaca memuat `[NAMA BENGKEL]`, SRV-007, pelanggan, nomor HP, perangkat, keluhan, tanggal masuk/selesai, status, estimasi, dan biaya final. Share sheet Android menampilkan `nota-SRV-007.pdf`, dan Print preview membuka PDF dengan isi terbaca. Tombol hanya tampil di `Selesai`/`Diambil`; setelah `Diambil`, tombol ubah status hilang dan hanya tombol nota tersisa. Lulus di emulator Android 15 (API 35).
+- T-13 dan T-19 WhatsApp: isi pesan, normalisasi nomor, encoding tautan, dan fallback SnackBar dengan tombol salin lulus otomatis lewat `test/services/whatsapp_service_test.dart` dan test widget detail. Uji buka WhatsApp di HP fisik menunggu #13.
 
 ## Bug terbuka
 

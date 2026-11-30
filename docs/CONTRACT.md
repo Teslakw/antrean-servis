@@ -193,6 +193,24 @@ Perilaku wajib:
 - `advanceStatus` mengganti satu baris di daftar, tidak memuat ulang.
 - `load` menangani galat: `state` menjadi `error` dan `errorMessage` berisi kalimat untuk pengguna.
 
+## Layanan
+
+### `WhatsAppService`
+
+```dart
+static String buildMessage(Service service);
+static Uri buildUri(Service service);
+static Future<bool> open(Service service);
+```
+
+- `buildMessage` memakai template di `docs/PRD.md` bagian 11.1 dan
+  `formatRupiah` untuk biaya final.
+- `buildUri` menormalisasi nomor lewat `normalizePhoneForWhatsApp`, lalu
+  menyusun `Uri.https('wa.me', '/$nomor', {'text': pesan})`. Jangan menyusun
+  URL dengan penggabungan string.
+- `open` membuka WhatsApp lewat `url_launcher` dan mengembalikan `false` bila
+  gagal, supaya layar menampilkan SnackBar berisi pesan dan tombol salin.
+
 ## Layar
 
 | Layar | Konstruktor | Dibuka dari |
