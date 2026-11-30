@@ -17,14 +17,14 @@ class HomeScreen extends StatefulWidget {
     required this.onSeeAll,
     required this.onNewService,
     required this.onOpenNotifications,
-    required this.onOpenProfile,
+    required this.onOpenSettings,
     super.key,
   });
 
   final VoidCallback onSeeAll;
   final VoidCallback onNewService;
   final VoidCallback onOpenNotifications;
-  final VoidCallback onOpenProfile;
+  final VoidCallback onOpenSettings;
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -73,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
               now: now,
               hasOverdue: hasOverdue,
               onOpenNotifications: widget.onOpenNotifications,
-              onOpenProfile: widget.onOpenProfile,
+              onOpenSettings: widget.onOpenSettings,
             ),
             const SizedBox(height: 18),
             _Hero(
@@ -161,13 +161,13 @@ class _Header extends StatelessWidget {
     required this.now,
     required this.hasOverdue,
     required this.onOpenNotifications,
-    required this.onOpenProfile,
+    required this.onOpenSettings,
   });
 
   final DateTime now;
   final bool hasOverdue;
   final VoidCallback onOpenNotifications;
-  final VoidCallback onOpenProfile;
+  final VoidCallback onOpenSettings;
 
   @override
   Widget build(BuildContext context) {
@@ -178,8 +178,8 @@ class _Header extends StatelessWidget {
           children: [
             _CircleIcon(
               icon: Icons.settings_outlined,
-              tooltip: 'Profil dan pengaturan',
-              onTap: onOpenProfile,
+              tooltip: 'Pengaturan',
+              onTap: onOpenSettings,
             ),
             Expanded(
               child: FittedBox(

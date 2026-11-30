@@ -284,7 +284,7 @@ void main() {
               onSeeAll: () {},
               onNewService: () {},
               onOpenNotifications: () {},
-              onOpenProfile: () {},
+              onOpenSettings: () {},
             ),
           ),
         ),

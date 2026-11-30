@@ -2,9 +2,12 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:intl/date_symbol_data_local.dart';
+import 'package:path/path.dart' as p;
 import 'package:provider/provider.dart';
+import 'package:sqflite/sqflite.dart';
 
 import 'app.dart';
+import 'core/settings_store.dart';
 import 'core/supabase_bootstrap.dart';
 import 'data/app_database.dart';
 import 'data/sqflite_service_repository.dart';
@@ -16,7 +19,16 @@ Future<void> main() async {
   await initializeDateFormatting('id_ID');
   await SupabaseBootstrap.initialize();
 
-  final provider = ServiceProvider(SqfliteServiceRepository(AppDatabase()));
+  final database = AppDatabase();
+  final provider = ServiceProvider(
+    SqfliteServiceRepository(database),
+    resetData: () async {
+      await database.close();
+      await deleteDatabase(
+        p.join(await getDatabasesPath(), 'antrean_servis.db'),
+      );
+    },
+  );
   provider.addListener(() {
     NotificationSoundController.instance.sync(
       provider.allServices,
@@ -25,9 +37,29 @@ Future<void> main() async {
   });
   unawaited(provider.load());
 
+  final settings = SettingsController(SettingsStore());
+  try {
+    await settings.load();
+  } catch (_) {
+    // Preferensi gagal dimuat: pakai nilai default, aplikasi tetap jalan.
+  }
+  NotificationSoundController.instance.configure(
+    soundEnabled: settings.soundEnabled,
+    hapticsEnabled: settings.hapticsEnabled,
+  );
+  settings.addListener(() {
+    NotificationSoundController.instance.configure(
+      soundEnabled: settings.soundEnabled,
+      hapticsEnabled: settings.hapticsEnabled,
+    );
+  });
+
   runApp(
-    ChangeNotifierProvider.value(
-      value: provider,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: provider),
+        ChangeNotifierProvider.value(value: settings),
+      ],
       child: const AntreanServisApp(),
     ),
   );
