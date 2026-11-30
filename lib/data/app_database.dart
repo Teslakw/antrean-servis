@@ -15,6 +15,9 @@ const List<String> _schema = [
     complaint       TEXT    NOT NULL,
     note            TEXT,
     photo_path      TEXT,
+    remote_id       TEXT,
+    synced_at       INTEGER,
+    is_dirty        INTEGER NOT NULL DEFAULT 1,
     estimated_cost  INTEGER CHECK (estimated_cost IS NULL OR estimated_cost >= 0),
     final_cost      INTEGER CHECK (final_cost IS NULL OR final_cost >= 0),
     status          TEXT    NOT NULL CHECK (status IN ('diterima','dicek','dikerjakan','selesai','diambil')),
@@ -27,6 +30,7 @@ const List<String> _schema = [
   ''',
   'CREATE INDEX idx_services_status ON services(status)',
   'CREATE INDEX idx_services_date_in ON services(date_in)',
+  'CREATE UNIQUE INDEX idx_services_remote_id ON services(remote_id) WHERE remote_id IS NOT NULL',
   '''
   CREATE TABLE status_history (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -58,7 +62,7 @@ class AppDatabase {
     if (_db != null) return _db!;
     final db = await openDatabase(
       path ?? join(await getDatabasesPath(), 'antrean_servis.db'),
-      version: 2,
+      version: 3,
       onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: (db, _) async {
         for (final sql in _schema) {
@@ -72,6 +76,17 @@ class AppDatabase {
       onUpgrade: (db, oldVersion, _) async {
         if (oldVersion < 2) {
           await db.execute('ALTER TABLE services ADD COLUMN photo_path TEXT');
+        }
+        if (oldVersion < 3) {
+          await db.execute('ALTER TABLE services ADD COLUMN remote_id TEXT');
+          await db.execute('ALTER TABLE services ADD COLUMN synced_at INTEGER');
+          await db.execute(
+            'ALTER TABLE services ADD COLUMN is_dirty INTEGER NOT NULL DEFAULT 1',
+          );
+          await db.execute(
+            'CREATE UNIQUE INDEX idx_services_remote_id '
+            'ON services(remote_id) WHERE remote_id IS NOT NULL',
+          );
         }
       },
     );

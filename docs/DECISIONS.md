@@ -74,6 +74,30 @@ Catatan keputusan yang sudah diambil, alasannya, dan akibatnya. Format ringkas, 
 
 **Akibat:** perlu layar login dan repository remote di tahap berikutnya. Anon key aman dipakai hanya jika RLS aktif. Data pelanggan tetap bisa dibaca offline dari sqflite.
 
+## ADR-010: Login email minimal di #14
+
+**Konteks:** RLS Supabase hanya mengizinkan `authenticated`, sedangkan onboarding dan Google Sign-In ditunda di #45.
+
+**Keputusan:** #14 memakai login email dan password minimal di `SyncScreen`. Akun dibuat lewat dashboard Supabase. Google Sign-In, onboarding, dan pengelolaan akun tetap di #45.
+
+**Akibat:** tanpa konfigurasi Supabase, layar menampilkan petunjuk dan aplikasi tetap local-only. Tidak ada pendaftaran dari aplikasi dan tidak ada akun palsu.
+
+## ADR-011: Kode antrean berwenang server
+
+**Konteks:** `queue_code` dibuat lokal dari `app_meta`, sehingga dua perangkat offline bisa membuat kode yang sama.
+
+**Keputusan:** kode lokal hanya sementara. Saat push pertama, server memberi `queue_seq` dan `queue_code` final lewat sequence dan trigger, lalu baris lokal diperbarui. Baris lain yang masih dirty dan kodenya bentrok dinomori ulang; baris yang sudah sinkron tidak pernah diubah kodenya.
+
+**Akibat:** format tetap `SRV-NNN`. Kode yang sudah diberikan ke pelanggan bisa berubah sekali saat sinkron pertama, jadi nota sebaiknya dibuat setelah sinkronisasi awal.
+
+## ADR-012: Konflik sinkronisasi memakai `updated_at` terbaru
+
+**Konteks:** dua perangkat bisa mengubah servis yang sama saat offline.
+
+**Keputusan:** sinkron menarik semua baris remote lebih dulu. Baris remote yang `updated_at`-nya lebih baru menimpa lokal, termasuk baris yang masih dirty. Baris lokal yang lebih baru dipertahankan lalu didorong. `updated_at` di server selalu waktu server.
+
+**Akibat:** jam perangkat yang jauh melenceng bisa membuat keputusan konflik salah. Penyesuaian jam server bisa ditambahkan bila masalah ini muncul.
+
 ## ADR-010: Login email minimal untuk sinkronisasi
 
 **Konteks:** RLS Supabase hanya mengizinkan `authenticated`; sinkronisasi tidak bisa diuji tanpa sesi login. Google dan onboarding belum diputuskan.

@@ -127,6 +127,37 @@ void main() {
     }
   });
 
+  test('insert memberi remoteId unik dan menandai baris dirty', () async {
+    final first = await dao.insert(draft());
+    final second = await dao.insert(draft());
+
+    expect(first.remoteId, isNotNull);
+    expect(second.remoteId, isNotNull);
+    expect(first.remoteId, isNot(second.remoteId));
+    expect(first.syncedAt, isNull);
+    expect(first.isDirty, isTrue);
+  });
+
+  test('updateStatus menandai baris dirty lagi tanpa menghapus syncedAt',
+      () async {
+    final service = await dao.insert(draft());
+    final db = await database.database;
+    await db.update(
+      'services',
+      {
+        'is_dirty': 0,
+        'synced_at': _now.millisecondsSinceEpoch,
+      },
+      where: 'id = ?',
+      whereArgs: [service.id],
+    );
+
+    final updated = await dao.updateStatus(service.id, ServiceStatus.dicek);
+
+    expect(updated.isDirty, isTrue);
+    expect(updated.syncedAt, _now);
+  });
+
   test('findAll mengurutkan dateIn terbaru lalu id terbesar', () async {
     final oldest = await dao.insert(draft(dateIn: DateTime(2026, 11, 20)));
     final sameDay1 = await dao.insert(draft(dateIn: DateTime(2026, 11, 25)));

@@ -1,6 +1,6 @@
 # Setup Awal Supabase
 
-Dokumen ini hanya untuk **setup awal**. Belum ada sinkronisasi, belum ada layar login, dan belum ada repository Supabase. Aplikasi tetap memakai data lokal supaya syarat "tersimpan lokal" pada tugas terpenuhi.
+Dokumen ini untuk setup dan sinkronisasi. Sinkronisasi #14 sudah ada di kode: login email, tarik/dorong Supabase, dan layar status. Migrasi remote serta uji dua perangkat masih dijalankan manual oleh pemilik atau Mangde.
 
 ## Proyek yang dipakai
 
@@ -17,7 +17,7 @@ Dokumen ini hanya untuk **setup awal**. Belum ada sinkronisasi, belum ada layar 
 
 Config lokal sudah dibuat di `config/supabase.json` dan tidak masuk git.
 
-Status 27 November 2026: dua user aplikasi sudah diundang dan dikonfirmasi. Login UI belum dibuat. Akses dashboard anggota belum bisa dibaca lewat MCP; cek Organization, Team.
+Status 27 November 2026: dua user aplikasi sudah diundang dan dikonfirmasi. Login lewat layar Sinkronisasi (#14); entry dari Pengaturan ditambahkan pemilik layar.
 
 ## Pembagian data
 
@@ -26,7 +26,7 @@ Status 27 November 2026: dua user aplikasi sudah diundang dan dikonfirmasi. Logi
 | Lokal | Wajib | sqflite, tiket #6 dan #7 |
 | Supabase | Setup awal | Skema, RLS, auth, config. Belum dipanggil aplikasi |
 | Perapian skema | Dikerjakan | Tiket #31, audit sebelum sinkronisasi |
-| Sinkronisasi | Belum | Tiket #14, setelah MVP lulus uji |
+| Sinkronisasi | Dikerjakan | Tiket #14: auth email, `SyncService`, `client_id`, `photo_path` |
 
 Jangan mengganti sqflite dengan Supabase saja. Data pelanggan harus tetap bisa dibaca tanpa internet.
 
@@ -215,17 +215,63 @@ Data hanya bisa dibaca setelah pengguna login. RLS mencabut akses `anon`.
 
 Undangan Organization dan user Authentication adalah dua hal berbeda. Link Organization menuju dashboard Supabase; link user aplikasi memakai Site URL proyek. Jangan menganggap user aplikasi sudah punya akses SQL Editor.
 
+## Sinkronisasi (#14)
+
+Kode yang terlibat: `lib/services/sync_service.dart`, `lib/data/remote/`,
+`lib/services/auth_service.dart`, `lib/providers/sync_provider.dart`,
+`lib/screens/sync_screen.dart`. Layar dibuka dari Pengaturan; entry-nya
+ditambahkan pemilik layar setelah PR #14.
+
+Langkah mengaktifkan:
+
+1. Backup proyek, lalu jalankan `supabase/migrations/20261130120000_sinkronisasi.sql`.
+   Migrasi menambah `services.client_id uuid unique` dan `services.photo_path text`,
+   lalu mengisi `client_id` baris lama dengan UUID.
+2. Pastikan `config/supabase.json` terisi dan jalankan aplikasi dengan
+   `--dart-define-from-file=config/supabase.json`.
+3. Buka layar Sinkronisasi, login dengan user aplikasi dari dashboard.
+4. Tekan "Sinkron sekarang".
+
+Aturan sinkronisasi:
+
+- **Local-first.** Aplikasi tetap membaca sqflite. Supabase hanya dipanggil saat
+  login atau tombol sinkron.
+- **Kunci baris `client_id`.** Berasal dari `services.remote_id` lokal, dibuat
+  sebagai UUID v4 saat insert. Push mengulang baris yang sama tanpa menggandakan.
+- **Kode antrean dari server.** Saat insert, aplikasi mengirim kode lokal sebagai
+  pengisi `NOT NULL`; trigger `set_queue_code` menimpanya dengan kode final dari
+  sequence server. Update tidak mengirim `queue_seq`/`queue_code`. Baris lokal
+  yang masih dirty boleh dinomori ulang bila kode server bentrok; baris yang
+  sudah sinkron tidak pernah dinomori ulang.
+- **Konflik `updated_at` terbaru menang.** Sinkron menarik semua baris remote
+  lebih dulu. Baris remote yang lebih baru menimpa baris lokal, termasuk yang
+  masih dirty. Baris lokal yang lebih baru dipertahankan, lalu didorong.
+  `updated_at` di server selalu waktu server (trigger `touch_updated_at`).
+- **Riwayat status.** `status_history` belum disinkronkan penuh. Saat tarikan
+  mengubah status, satu baris riwayat bertanda "Sinkron" ditulis supaya detail
+  tidak kosong. Riwayat lengkap dari perangkat lain menyusul di tiket terpisah.
+- **Keamanan.** Hanya role `authenticated`. Tidak ada `service_role` di aplikasi,
+  dan kredensial tidak ditulis di repo.
+
+Uji dua perangkat (manual):
+
+1. Login di HP A dan HP B dengan user berbeda.
+2. Buat servis di HP A, tekan sinkron, lalu sinkron di HP B. Servis muncul dengan
+   kode final yang sama di kedua perangkat.
+3. Ubah status di HP B, sinkron, lalu sinkron di HP A. Status dan riwayat
+   "Sinkron" ikut terlihat.
+4. Matikan internet di HP A, buat servis, nyalakan internet, sinkron. Kode lokal
+   sementara berganti kode server.
+5. Ubah servis yang sama di dua perangkat saat offline, lalu sinkron bergantian.
+   Perubahan dengan `updated_at` terbaru menang.
+
 ## Yang belum dikerjakan
 
-- Layar login.
-- `SupabaseServiceRepository`.
-- Sinkronisasi dua arah.
-- Kolom `remote_id`, `synced_at`, `is_dirty`.
 - Realtime.
 - Fungsi ringkasan di server.
-- Uji dua perangkat.
-
-Semua itu masuk tiket #14 dan hanya dikerjakan setelah MVP lulus uji.
+- Sinkronisasi penuh `status_history`.
+- Uji dua perangkat pada perangkat fisik.
+- Entry layar Sinkronisasi dari Pengaturan (dikerjakan pemilik layar).
 
 ## Keamanan
 

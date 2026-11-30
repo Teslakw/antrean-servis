@@ -25,6 +25,9 @@ Sumber kebenaran untuk skema, enum, dan aturan turunan. Kode yang berbeda dari d
 | `complaint` | TEXT | Wajib, maksimal 500 karakter |
 | `note` | TEXT | Boleh kosong |
 | `photo_path` | TEXT | Boleh kosong, path file foto kondisi perangkat |
+| `remote_id` | TEXT | UUID v4 buatan perangkat, unik; null untuk baris lama yang belum pernah didorong |
+| `synced_at` | INTEGER | Epoch milidetik sinkron terakhir; null bila belum pernah |
+| `is_dirty` | INTEGER | 1 bila ada perubahan lokal yang belum didorong, 0 bila sudah |
 | `estimated_cost` | INTEGER | Boleh kosong, tidak boleh negatif |
 | `final_cost` | INTEGER | Wajib saat `selesai`, tidak boleh negatif |
 | `status` | TEXT | Salah satu nilai `ServiceStatus` |
@@ -46,6 +49,9 @@ CREATE TABLE services (
   complaint       TEXT    NOT NULL,
   note            TEXT,
   photo_path      TEXT,
+  remote_id       TEXT,
+  synced_at       INTEGER,
+  is_dirty        INTEGER NOT NULL DEFAULT 1,
   estimated_cost  INTEGER CHECK (estimated_cost IS NULL OR estimated_cost >= 0),
   final_cost      INTEGER CHECK (final_cost IS NULL OR final_cost >= 0),
   status          TEXT    NOT NULL CHECK (status IN ('diterima','dicek','dikerjakan','selesai','diambil')),
@@ -58,6 +64,8 @@ CREATE TABLE services (
 
 CREATE INDEX idx_services_status ON services(status);
 CREATE INDEX idx_services_date_in ON services(date_in);
+CREATE UNIQUE INDEX idx_services_remote_id
+  ON services(remote_id) WHERE remote_id IS NOT NULL;
 ```
 
 ## Tabel `status_history`
@@ -134,10 +142,14 @@ Aplikasi tetap memakai sqflite; Supabase belum dipanggil sampai #14.
 | `queue_seq` | Diisi aplikasi dari `app_meta.last_queue_seq` di dalam transaksi | `default nextval('service_queue_seq')` |
 | `queue_code` | Diisi aplikasi lewat `formatQueueCode` | Diisi trigger `set_queue_code`, format sama |
 | `status`, `device_type` | TEXT dengan CHECK | enum `service_status`, `device_type` |
+| `remote_id` | TEXT UUID v4 di `services.remote_id` | `client_id uuid unique` |
+| `photo_path` | `services.photo_path` TEXT | `services.photo_path` text |
 | Semua tanggal | INTEGER epoch milidetik | `timestamptz` |
 | `updated_at` | Diisi DAO | Trigger `touch_updated_at`, menimpa nilai klien |
 | Penghitung antrean | Tabel `app_meta` | Tidak ada, digantikan sequence |
 | Riwayat status | Insert oleh DAO dalam transaksi | Insert oleh aplikasi, tanpa trigger |
+| `updated_at` saat sinkron | Waktu perangkat | Selalu waktu server (trigger) |
+| Kode antrean saat sinkron | Sementara dari `app_meta` | Final dari sequence server |
 
 Konversi tanggal saat sinkronisasi: `to_timestamp(epoch_ms / 1000.0)` untuk
 menulis, dan `(extract(epoch from kolom) * 1000)::bigint` untuk membaca.
@@ -173,6 +185,20 @@ karena migrasi.
 |---|---|---|
 | 1 | Skema awal: `services`, `status_history`, `app_meta`, dan indeksnya | #6 |
 | 2 | `services.photo_path TEXT` lewat `ALTER TABLE`; `onCreate` versi baru juga memuat kolom itu | #39 |
+| 3 | `services.remote_id TEXT`, `synced_at INTEGER`, `is_dirty INTEGER NOT NULL DEFAULT 1`, dan indeks unik parsial `idx_services_remote_id` | #14 |
 
 Path foto disimpan apa adanya, bukan isi file gambar. Penyalinan file ke folder
 aplikasi dan pemilih foto dikerjakan di #40.
+
+## Kolom sinkronisasi (#14)
+
+- `remote_id` dibuat di perangkat sebagai UUID v4 saat insert. Push memakai id
+  ini sebagai kunci idempoten, jadi pengiriman ulang tidak menggandakan baris.
+  Baris lama hasil migrasi bernilai null sampai didorong pertama kali.
+- `is_dirty` bernilai 1 untuk baris baru dan setiap kali `updateStatus` menulis
+  perubahan lokal. Sync yang berhasil mengubahnya menjadi 0.
+- `synced_at` diisi waktu sinkron terakhir dan tidak dihapus saat ada perubahan
+  lokal; gabungan `is_dirty` dan `synced_at` membedakan "belum pernah sinkron"
+  dari "sudah pernah, ada perubahan baru".
+- `updated_at` tetap waktu lokal. Aturan konflik "`updated_at` terbaru menang"
+  dibahas saat `SyncService` dikerjakan.

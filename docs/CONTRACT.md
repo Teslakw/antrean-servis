@@ -36,6 +36,9 @@ Input dari form. Tidak punya `id` dan `queueCode` karena keduanya dibuat saat pe
 | `estimatedCost` | `int?` | |
 | `finalCost` | `int?` | Wajib saat `selesai` |
 | `photoPath` | `String?` | Path foto kondisi, null bila belum ada |
+| `remoteId` | `String?` | UUID v4 untuk pencocokan dengan Supabase |
+| `syncedAt` | `DateTime?` | Sinkron terakhir, null bila belum pernah |
+| `isDirty` | `bool` | Ada perubahan lokal yang belum didorong |
 | `status` | `ServiceStatus` | |
 | `dateIn` | `DateTime` | |
 | `dateDone` | `DateTime?` | |
@@ -110,11 +113,13 @@ Future<void> close();
 ```
 
 - `path` null berarti file `antrean_servis.db` di lokasi bawaan platform.
-- Versi database 2. `onConfigure` menyalakan `PRAGMA foreign_keys = ON`.
-- `onCreate` membuat `services` (termasuk `photo_path`), `status_history`,
-  `app_meta`, semua indeks di `docs/DATA-MODEL.md`, dan baris
+- Versi database 3. `onConfigure` menyalakan `PRAGMA foreign_keys = ON`.
+- `onCreate` membuat `services` (termasuk `photo_path` dan kolom sinkron),
+  `status_history`, `app_meta`, semua indeks di `docs/DATA-MODEL.md`, dan baris
   `last_queue_seq = 0`.
-- `onUpgrade` dari versi 1 menambah `services.photo_path` tanpa menghapus data.
+- `onUpgrade` dari versi 1 menambah `services.photo_path`; dari versi 1 atau 2
+  menambah `remote_id`, `synced_at`, `is_dirty`, dan indeks unik parsialnya.
+  Tidak ada data yang dihapus.
 - `close` menutup koneksi dan mengosongkan cache, jadi `database` berikutnya
   membuka file lagi.
 
@@ -135,12 +140,14 @@ Future<int> updateQueueCounter(DatabaseExecutor db);
 - `findHistory` mengurutkan `changed_at ASC, id ASC`.
 - `insert` berjalan dalam satu transaksi: `updateQueueCounter`, insert servis,
   lalu insert riwayat pertama. Gagal di tengah berarti nomor tidak terpakai.
-  `photoPath` dari draft disimpan ke `photo_path` apa adanya.
+  `photoPath` dari draft disimpan ke `photo_path` apa adanya. `remoteId` dibuat
+  dengan `newRemoteId()` (UUID v4), `is_dirty` bernilai 1, `synced_at` null.
 - `updateQueueCounter` membaca `last_queue_seq`, menaikkannya satu, dan
   mengembalikan nilai baru. Dipanggil dengan `Transaction` dari pemanggil.
 - `updateStatus` menulis `status`, `final_cost`, `date_done`, `date_taken`,
-  `updated_at`, dan satu baris riwayat dalam satu transaksi. Argumen yang null
-  mempertahankan nilai kolom sebelumnya. Melempar `StateError` bila id tidak ada.
+  `updated_at`, `is_dirty = 1`, dan satu baris riwayat dalam satu transaksi.
+  Argumen yang null mempertahankan nilai kolom sebelumnya. Melempar `StateError`
+  bila id tidak ada.
 - `updateStatus` membaca ulang status di dalam transaksi dan menolak dengan
   `StateError` bila `current.status.next != toStatus`. Ini pengaman integritas:
   dua aksi yang membaca status lama tidak bisa menulis riwayat ganda. Aturan
@@ -219,8 +226,65 @@ static Future<bool> open(Service service);
 | `QueueListScreen` | `const QueueListScreen()` | Tab Antrean |
 | `ServiceFormScreen` | `const ServiceFormScreen()` | Tombol "Servis baru" |
 | `ServiceDetailScreen` | `ServiceDetailScreen(serviceId: int)` | Kartu di Beranda atau Antrean |
+| `SyncScreen` | `const SyncScreen()` | Entry dari Pengaturan (menyusul) |
 
 Detail selalu membawa `serviceId`, bukan objek `Service`, supaya data dibaca ulang setelah status berubah.
+
+## Sinkronisasi
+
+```dart
+abstract class AuthService {
+  bool get isConfigured;
+  bool get isSignedIn;
+  String? get email;
+  Stream<void> get changes;
+  Future<void> signIn({required String email, required String password});
+  Future<void> signOut();
+}
+
+abstract class SyncRunner {
+  Future<SyncResult> sync();
+  Future<int> pendingCount();
+}
+
+class SyncService implements SyncRunner {
+  SyncService({
+    required ServiceDao local,
+    required RemoteServiceSource remote,
+    DateTime Function()? clock,
+  });
+}
+
+class SyncResult {
+  final int pushed;
+  final int pulled;
+  final int conflicts;
+}
+
+abstract class RemoteServiceSource {
+  Future<List<RemoteServiceRecord>> fetchAll();
+  Future<RemoteServiceRecord> push(Service service);
+}
+```
+
+- `SyncService.sync` menarik semua baris remote lebih dulu, lalu mendorong baris
+  `is_dirty = 1`. Konflik memakai `updated_at` terbaru menang.
+- `ServiceDao.applyRemote` mengembalikan `ApplyRemoteOutcome` (`inserted`,
+  `updated`, `remoteWon`, `localKept`, `skipped`). Kode antrean server mengalahkan
+  kode sementara baris dirty; baris itu dinomori ulang.
+- `ServiceDao.markSynced` menyimpan `queue_seq`/`queue_code` final dan
+  mengubah `is_dirty` menjadi 0.
+- `SupabaseAuthService` dan `SupabaseRemoteServiceSource` adalah implementasi
+  produksi. `SupabaseRemoteServiceSource.push` memilih insert atau update
+  berdasarkan `client_id` dan tidak pernah menulis `queue_seq`/`queue_code`
+  saat update.
+- `SyncProvider` menyatukan auth dan sinkronisasi untuk `SyncScreen`: fase
+  `unconfigured`, `signedOut`, `ready`, `syncing`, `error`, jumlah baris
+  menunggu, hasil terakhir, dan pesan galat berbahasa Indonesia. Callback
+  `onSynced` dipakai `main.dart` untuk memuat ulang `ServiceProvider` setelah
+  sinkron berhasil.
+- `SupabaseBootstrap` tetap menjadi satu-satunya pembaca `SUPABASE_URL` dan key
+  dari `--dart-define`; tidak ada kredensial di kode.
 
 ## Format tampilan
 

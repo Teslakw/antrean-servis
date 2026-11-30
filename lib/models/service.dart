@@ -49,6 +49,9 @@ class Service {
     this.estimatedCost,
     this.finalCost,
     this.photoPath,
+    this.remoteId,
+    this.syncedAt,
+    this.isDirty = true,
     this.dateDone,
     this.dateTaken,
   });
@@ -67,6 +70,15 @@ class Service {
 
   /// Path file foto kondisi perangkat. Null berarti belum ada foto.
   final String? photoPath;
+
+  /// UUID buatan perangkat untuk mencocokkan baris dengan Supabase.
+  final String? remoteId;
+
+  /// Waktu sinkron terakhir, epoch milidetik. Null berarti belum pernah.
+  final DateTime? syncedAt;
+
+  /// Benar bila ada perubahan lokal yang belum didorong ke Supabase.
+  final bool isDirty;
   final ServiceStatus status;
   final DateTime dateIn;
   final DateTime? dateDone;
@@ -95,6 +107,9 @@ class Service {
     int? estimatedCost,
     int? finalCost,
     String? photoPath,
+    String? remoteId,
+    DateTime? syncedAt,
+    bool? isDirty,
     ServiceStatus? status,
     DateTime? dateIn,
     DateTime? dateDone,
@@ -114,6 +129,9 @@ class Service {
       estimatedCost: estimatedCost ?? this.estimatedCost,
       finalCost: finalCost ?? this.finalCost,
       photoPath: photoPath ?? this.photoPath,
+      remoteId: remoteId ?? this.remoteId,
+      syncedAt: syncedAt ?? this.syncedAt,
+      isDirty: isDirty ?? this.isDirty,
       status: status ?? this.status,
       dateIn: dateIn ?? this.dateIn,
       dateDone: dateDone ?? this.dateDone,
@@ -138,6 +156,9 @@ class Service {
       'estimated_cost': estimatedCost,
       'final_cost': finalCost,
       'photo_path': photoPath,
+      'remote_id': remoteId,
+      'synced_at': syncedAt?.millisecondsSinceEpoch,
+      'is_dirty': isDirty ? 1 : 0,
       'status': status.name,
       'date_in': dateIn.millisecondsSinceEpoch,
       'date_done': dateDone?.millisecondsSinceEpoch,
@@ -164,6 +185,11 @@ class Service {
       estimatedCost: map['estimated_cost'] as int?,
       finalCost: map['final_cost'] as int?,
       photoPath: map['photo_path'] as String?,
+      remoteId: map['remote_id'] as String?,
+      syncedAt: map['synced_at'] == null
+          ? null
+          : DateTime.fromMillisecondsSinceEpoch(map['synced_at'] as int),
+      isDirty: (map['is_dirty'] as int? ?? 1) == 1,
       status: ServiceStatus.fromDb(map['status'] as String),
       dateIn: readDate('date_in'),
       dateDone: map['date_done'] == null

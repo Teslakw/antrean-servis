@@ -90,13 +90,14 @@ Skema lengkap ada di `docs/DATA-MODEL.md`.
 
 Jumlah data realistis untuk satu konter adalah ratusan sampai beberapa ribu baris. Filter di memori masih cukup sampai sekitar 2.000 baris. Kalau daftar mulai lambat, pindahkan filter dan pencarian ke query database, lalu perbarui `docs/CONTRACT.md`.
 
-## Supabase (setup awal)
+## Supabase dan sinkronisasi
 
-- `lib/core/supabase_bootstrap.dart` membaca `SUPABASE_URL` dan `SUPABASE_ANON_KEY` dari `--dart-define`. Kalau kosong, aplikasi tetap memakai data lokal.
-- `main.dart` menginisialisasi Supabase hanya bila dua nilai itu tersedia.
+- `lib/core/supabase_bootstrap.dart` membaca `SUPABASE_URL` dan key dari `--dart-define`. Kalau kosong, aplikasi tetap memakai data lokal.
+- `main.dart` menginisialisasi Supabase hanya bila nilai itu tersedia, lalu mendaftarkan `SyncProvider`.
 - Skema remote ada di `supabase/migrations/`. RLS hanya mengizinkan role `authenticated`.
-- Belum ada `SupabaseServiceRepository`, layar login, atau sinkronisasi.
-- Rencana sinkronisasi: local-first, tambah `remote_id`, `synced_at`, `is_dirty`, lalu dorong dan tarik data. Detail ada di `docs/SUPABASE.md`.
+- `SyncService` (`lib/services/sync_service.dart`) menarik baris remote lebih dulu, lalu mendorong baris `is_dirty`. Konflik memakai `updated_at` terbaru menang.
+- `client_id` di Supabase berasal dari `remote_id` UUID lokal. Kode antrean final berasal dari sequence server.
+- Login email ada di `lib/screens/sync_screen.dart` lewat `SupabaseAuthService`. Entry dari Pengaturan ditambahkan pemilik layar.
 
 ## Batasan
 
