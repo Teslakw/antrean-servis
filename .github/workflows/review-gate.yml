@@ -16,6 +16,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Lepas label lulus
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          STRIP_LULUS: '1'
+        run: node .github/scripts/review-gate.mjs
+
       - uses: subosito/flutter-action@v2
         with:
           flutter-version: '3.47.5'
