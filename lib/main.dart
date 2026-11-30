@@ -10,9 +10,14 @@ import 'app.dart';
 import 'core/settings_store.dart';
 import 'core/supabase_bootstrap.dart';
 import 'data/app_database.dart';
+import 'data/remote/supabase_remote_service_source.dart';
+import 'data/service_dao.dart';
 import 'data/sqflite_service_repository.dart';
 import 'providers/service_provider.dart';
+import 'providers/sync_provider.dart';
+import 'services/auth_service.dart';
 import 'services/notification_sound.dart';
+import 'services/sync_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -37,6 +42,16 @@ Future<void> main() async {
   });
   unawaited(provider.load());
 
+  final authService = SupabaseAuthService();
+  final remoteSource = createSupabaseRemoteSource();
+  final syncProvider = SyncProvider(
+    auth: authService,
+    runner: remoteSource == null
+        ? null
+        : SyncService(local: ServiceDao(database), remote: remoteSource),
+    onSynced: provider.load,
+  );
+
   final settings = SettingsController(SettingsStore());
   try {
     await settings.load();
@@ -59,6 +74,7 @@ Future<void> main() async {
       providers: [
         ChangeNotifierProvider.value(value: provider),
         ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: syncProvider),
       ],
       child: const AntreanServisApp(),
     ),

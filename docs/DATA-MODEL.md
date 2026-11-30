@@ -142,10 +142,14 @@ Aplikasi tetap memakai sqflite; Supabase belum dipanggil sampai #14.
 | `queue_seq` | Diisi aplikasi dari `app_meta.last_queue_seq` di dalam transaksi | `default nextval('service_queue_seq')` |
 | `queue_code` | Diisi aplikasi lewat `formatQueueCode` | Diisi trigger `set_queue_code`, format sama |
 | `status`, `device_type` | TEXT dengan CHECK | enum `service_status`, `device_type` |
+| `remote_id` | TEXT UUID v4 di `services.remote_id` | `client_id uuid unique` |
+| `photo_path` | `services.photo_path` TEXT | `services.photo_path` text |
 | Semua tanggal | INTEGER epoch milidetik | `timestamptz` |
 | `updated_at` | Diisi DAO | Trigger `touch_updated_at`, menimpa nilai klien |
 | Penghitung antrean | Tabel `app_meta` | Tidak ada, digantikan sequence |
 | Riwayat status | Insert oleh DAO dalam transaksi | Insert oleh aplikasi, tanpa trigger |
+| `updated_at` saat sinkron | Waktu perangkat | Selalu waktu server (trigger) |
+| Kode antrean saat sinkron | Sementara dari `app_meta` | Final dari sequence server |
 
 Konversi tanggal saat sinkronisasi: `to_timestamp(epoch_ms / 1000.0)` untuk
 menulis, dan `(extract(epoch from kolom) * 1000)::bigint` untuk membaca.

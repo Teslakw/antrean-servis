@@ -22,6 +22,9 @@ Hasil 30 November 2026: `flutter test` 146 lulus. `flutter analyze` bersih di Fl
 | `test/data/service_dao_test.dart` | Nomor antrean, riwayat, foreign key, `photoPath`, `remoteId`, `isDirty`, data bertahan setelah database dibuka ulang |
 | `test/data/app_database_test.dart` | Versi database 3, kolom foto dan sinkron, migrasi v1/v2 ke v3 tanpa kehilangan data |
 | `test/data/remote_id_test.dart` | Format UUID v4 dan tidak berulang |
+| `test/services/sync_service_test.dart` | Dorong, tarik, konflik `updated_at`, kode server, penomoran ulang baris bentrok |
+| `test/providers/sync_provider_test.dart` | Fase login, logout, pending, sinkron, pesan galat |
+| `test/widgets/sync_screen_test.dart` | Form login, validasi, status sinkron, tombol sinkron |
 | `test/data/sqflite_service_repository_test.dart` | Transisi status, rollback, urutan riwayat, `photoPath`, galat database |
 | `test/full_flow_test.dart` | Alur penuh, pencarian, filter, ringkasan, persistensi |
 | `test/widgets/service_form_screen_test.dart` | Validasi, simpan, tombol tidak dobel, locale date picker, lebar 360 dan font 1,3 |
@@ -65,6 +68,13 @@ Hasil 30 November 2026: `flutter test` 146 lulus. `flutter analyze` bersih di Fl
 | T-24 | Buka database versi 1 berisi data lama | Naik ke versi terbaru, baris lama utuh, `photo_path` null | #39 | Lulus otomatis |
 | T-25 | Simpan servis baru | `remoteId` UUID unik, `is_dirty` 1, `synced_at` null | #14 | Lulus otomatis |
 | T-26 | Buka database versi 1 atau 2 | Naik ke versi 3, kolom sinkron ada, data lama utuh | #14 | Lulus otomatis |
+| T-27 | Sinkron pertama setelah buat servis offline | Kode lokal berganti kode server, `is_dirty` 0 | #14 | Lulus otomatis |
+| T-28 | Dua perangkat membuat kode antrean sama | Baris sementara dinomori ulang, kode server menang | #14 | Lulus otomatis |
+| T-29 | Remote lebih baru dari lokal dirty | Remote menang dan konflik tercatat | #14 | Lulus otomatis |
+| T-30 | Lokal lebih baru dari remote | Lokal dipertahankan lalu didorong | #14 | Lulus otomatis |
+| T-31 | Login email salah | "Email atau password salah." | #14 | Lulus otomatis |
+| T-32 | Login benar lalu tekan sinkron | Status, jumlah pending, dan hasil tampil | #14 | Lulus otomatis |
+| T-33 | Sinkron dua perangkat fisik | Servis dan status muncul di kedua perangkat | #14 | Belum diuji, menunggu perangkat dan kredensial |
 
 ## Uji manual di perangkat
 

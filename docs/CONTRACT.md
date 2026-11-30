@@ -226,8 +226,65 @@ static Future<bool> open(Service service);
 | `QueueListScreen` | `const QueueListScreen()` | Tab Antrean |
 | `ServiceFormScreen` | `const ServiceFormScreen()` | Tombol "Servis baru" |
 | `ServiceDetailScreen` | `ServiceDetailScreen(serviceId: int)` | Kartu di Beranda atau Antrean |
+| `SyncScreen` | `const SyncScreen()` | Entry dari Pengaturan (menyusul) |
 
 Detail selalu membawa `serviceId`, bukan objek `Service`, supaya data dibaca ulang setelah status berubah.
+
+## Sinkronisasi
+
+```dart
+abstract class AuthService {
+  bool get isConfigured;
+  bool get isSignedIn;
+  String? get email;
+  Stream<void> get changes;
+  Future<void> signIn({required String email, required String password});
+  Future<void> signOut();
+}
+
+abstract class SyncRunner {
+  Future<SyncResult> sync();
+  Future<int> pendingCount();
+}
+
+class SyncService implements SyncRunner {
+  SyncService({
+    required ServiceDao local,
+    required RemoteServiceSource remote,
+    DateTime Function()? clock,
+  });
+}
+
+class SyncResult {
+  final int pushed;
+  final int pulled;
+  final int conflicts;
+}
+
+abstract class RemoteServiceSource {
+  Future<List<RemoteServiceRecord>> fetchAll();
+  Future<RemoteServiceRecord> push(Service service);
+}
+```
+
+- `SyncService.sync` menarik semua baris remote lebih dulu, lalu mendorong baris
+  `is_dirty = 1`. Konflik memakai `updated_at` terbaru menang.
+- `ServiceDao.applyRemote` mengembalikan `ApplyRemoteOutcome` (`inserted`,
+  `updated`, `remoteWon`, `localKept`, `skipped`). Kode antrean server mengalahkan
+  kode sementara baris dirty; baris itu dinomori ulang.
+- `ServiceDao.markSynced` menyimpan `queue_seq`/`queue_code` final dan
+  mengubah `is_dirty` menjadi 0.
+- `SupabaseAuthService` dan `SupabaseRemoteServiceSource` adalah implementasi
+  produksi. `SupabaseRemoteServiceSource.push` memilih insert atau update
+  berdasarkan `client_id` dan tidak pernah menulis `queue_seq`/`queue_code`
+  saat update.
+- `SyncProvider` menyatukan auth dan sinkronisasi untuk `SyncScreen`: fase
+  `unconfigured`, `signedOut`, `ready`, `syncing`, `error`, jumlah baris
+  menunggu, hasil terakhir, dan pesan galat berbahasa Indonesia. Callback
+  `onSynced` dipakai `main.dart` untuk memuat ulang `ServiceProvider` setelah
+  sinkron berhasil.
+- `SupabaseBootstrap` tetap menjadi satu-satunya pembaca `SUPABASE_URL` dan key
+  dari `--dart-define`; tidak ada kredensial di kode.
 
 ## Format tampilan
 
