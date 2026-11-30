@@ -56,7 +56,7 @@ Hasil 30 November 2026: `flutter test` 106 lulus. `flutter analyze` tidak menemu
 | T-19 | WhatsApp tidak terpasang | SnackBar dengan tombol salin pesan | #10 | Belum diuji, menunggu #10 |
 | T-20 | Rotasi layar dan skala font 1,3 | Tidak ada teks terpotong atau overflow | #1 sampai #5 | Bug #47 |
 | T-21 | Mode pesawat | Semua alur wajib tetap berjalan | #13 | Lulus manual |
-| T-22 | Bagikan nota PDF | Tombol hanya muncul di `Selesai`/`Diambil`; PDF memuat semua field dan nama file `nota-<kode>.pdf` | #11 | Lulus otomatis + manual PDF; share sheet menunggu uji HP |
+| T-22 | Bagikan nota PDF | Tombol hanya muncul di `Selesai`/`Diambil`; PDF memuat semua field dan nama file `nota-<kode>.pdf` | #11 | Lulus otomatis + manual emulator |
 
 ## Uji manual di perangkat
 
@@ -94,7 +94,7 @@ Perangkat: Infinix X6879, Android 16 (API 36), layar 1208x2644, APK rilis.
 
 ## Hasil uji manual 30 November 2026
 
-- T-22 nota PDF: PDF A4 berhasil dibuat dari data servis contoh; teks yang terbaca memuat `[NAMA BENGKEL]`, SRV-007, pelanggan, nomor HP, perangkat, keluhan, tanggal masuk/selesai, status, estimasi, dan biaya final. Tombol hanya tampil di `Selesai`/`Diambil`. Lulus untuk isi PDF di render desktop; share sheet Android belum diuji karena tidak ada perangkat aktif, masuk uji #13.
+- T-22 nota PDF: PDF A4 berhasil dibuat dari data servis contoh; teks yang terbaca memuat `[NAMA BENGKEL]`, SRV-007, pelanggan, nomor HP, perangkat, keluhan, tanggal masuk/selesai, status, estimasi, dan biaya final. Share sheet Android menampilkan `nota-SRV-007.pdf`, dan Print preview membuka PDF dengan isi terbaca. Tombol hanya tampil di `Selesai`/`Diambil`; setelah `Diambil`, tombol ubah status hilang dan hanya tombol nota tersisa. Lulus di emulator Android 15 (API 35).
 
 ## Bug terbuka
 
