@@ -8,7 +8,7 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 
 ![Detail servis Brave Service](screenshots/detail.png)
 
-- Detail memakai foto kondisi besar dan satu kartu putih mengambang dengan sudut membulat. Ringkasan estimasi/biaya final tampil di atas. Jangan memecah isi menjadi banyak kartu terpisah.
+- Detail memakai foto kondisi sebagai kartu membulat, lalu isi mengalir di halaman putih tanpa kartu per bagian. Judul pelanggan, chip perangkat/tanggal, serta harga tampil di atas; keluhan dan riwayat mengikuti.
 
 ## Wajib diikuti
 

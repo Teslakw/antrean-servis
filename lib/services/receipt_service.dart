@@ -7,47 +7,64 @@ import 'package:printing/printing.dart';
 import '../core/formatters.dart';
 import '../models/service.dart';
 
-/// Nota servis satu halaman. Identitas bengkel masih placeholder.
+/// Nota servis dalam format slip thermal 80 mm, bukan halaman A4.
 class ReceiptService {
   ReceiptService._();
 
   static const _ink = PdfColor.fromInt(0xFF111318);
-  static const _muted = PdfColor.fromInt(0xFF666C75);
-  static const _line = PdfColor.fromInt(0xFFE6E7EB);
-  static const _soft = PdfColor.fromInt(0xFFF4F5F7);
+  static const _muted = PdfColor.fromInt(0xFF5F646C);
+  static const _line = PdfColor.fromInt(0xFFB9BCC2);
 
   static Future<Uint8List> buildPdf(Service service) async {
-    final document = pw.Document();
+    final document = pw.Document(
+      theme: pw.ThemeData.withFont(
+        base: pw.Font.courier(),
+        bold: pw.Font.courierBold(),
+      ),
+    );
 
-    pw.Widget rule() {
-      return pw.Container(height: 0.7, color: _line);
-    }
-
-    pw.Widget sectionLabel(String value) {
-      return pw.Text(
-        value.toUpperCase(),
-        style: const pw.TextStyle(
-          color: _muted,
-          fontSize: 7.5,
-          fontWeight: pw.FontWeight.bold,
-          letterSpacing: 1.2,
+    pw.Widget dashedRule() {
+      return pw.Padding(
+        padding: const pw.EdgeInsets.symmetric(vertical: 8),
+        child: pw.Row(
+          children: List.generate(
+            28,
+            (index) => pw.Expanded(
+              child: pw.Container(
+                height: 0.6,
+                margin: pw.EdgeInsets.only(right: index == 27 ? 0 : 2),
+                color: _line,
+              ),
+            ),
+          ),
         ),
       );
     }
 
-    pw.Widget dateCell(String label, String value) {
-      return pw.Expanded(
-        child: pw.Column(
+    pw.Widget row(String label, String value, {bool emphasized = false}) {
+      return pw.Padding(
+        padding: const pw.EdgeInsets.only(bottom: 4),
+        child: pw.Row(
           crossAxisAlignment: pw.CrossAxisAlignment.start,
           children: [
-            sectionLabel(label),
-            pw.SizedBox(height: 4),
-            pw.Text(
-              value,
-              style: const pw.TextStyle(
-                color: _ink,
-                fontSize: 9.5,
-                fontWeight: pw.FontWeight.bold,
+            pw.SizedBox(
+              width: 62,
+              child: pw.Text(
+                label,
+                style: const pw.TextStyle(color: _muted, fontSize: 7.5),
+              ),
+            ),
+            pw.Expanded(
+              child: pw.Text(
+                value,
+                textAlign: pw.TextAlign.right,
+                style: pw.TextStyle(
+                  color: _ink,
+                  fontSize: emphasized ? 9 : 8.5,
+                  fontWeight: emphasized
+                      ? pw.FontWeight.bold
+                      : pw.FontWeight.normal,
+                ),
               ),
             ),
           ],
@@ -55,306 +72,174 @@ class ReceiptService {
       );
     }
 
-    pw.Widget verticalRule() {
-      return pw.Container(
-        width: 0.7,
-        height: 26,
-        margin: const pw.EdgeInsets.symmetric(horizontal: 12),
-        color: _line,
+    pw.Widget sectionLabel(String value) {
+      return pw.Padding(
+        padding: const pw.EdgeInsets.only(bottom: 3),
+        child: pw.Text(
+          value.toUpperCase(),
+          style: const pw.TextStyle(
+            color: _muted,
+            fontSize: 7,
+            fontWeight: pw.FontWeight.bold,
+            letterSpacing: 0.8,
+          ),
+        ),
       );
     }
 
     document.addPage(
-      pw.MultiPage(
-        pageFormat: PdfPageFormat.a4,
-        margin: const pw.EdgeInsets.fromLTRB(38, 38, 38, 28),
-        footer: (context) => pw.Container(
-          padding: const pw.EdgeInsets.only(top: 9),
-          decoration: const pw.BoxDecoration(
-            border: pw.Border(
-              top: pw.BorderSide(color: _line, width: 0.7),
+      pw.Page(
+        pageFormat: PdfPageFormat.roll80,
+        margin: const pw.EdgeInsets.symmetric(horizontal: 10, vertical: 10),
+        build: (context) => pw.Column(
+          crossAxisAlignment: pw.CrossAxisAlignment.stretch,
+          children: [
+            pw.Text(
+              '[NAMA BENGKEL]',
+              textAlign: pw.TextAlign.center,
+              style: const pw.TextStyle(
+                color: _ink,
+                fontSize: 14,
+                fontWeight: pw.FontWeight.bold,
+              ),
             ),
-          ),
-          child: pw.Row(
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Text(
-                'Dokumen dibuat oleh Brave Service.',
-                style: const pw.TextStyle(color: _muted, fontSize: 7.5),
+            pw.SizedBox(height: 2),
+            pw.Text(
+              'NOTA SERVIS',
+              textAlign: pw.TextAlign.center,
+              style: const pw.TextStyle(
+                color: _ink,
+                fontSize: 9,
+                fontWeight: pw.FontWeight.bold,
+                letterSpacing: 1.2,
               ),
-              pw.Text(
-                'Halaman ${context.pageNumber} dari ${context.pagesCount}',
-                style: const pw.TextStyle(color: _muted, fontSize: 7.5),
+            ),
+            pw.SizedBox(height: 2),
+            pw.Text(
+              'Brave Service',
+              textAlign: pw.TextAlign.center,
+              style: const pw.TextStyle(color: _muted, fontSize: 7),
+            ),
+            dashedRule(),
+            row('No.', service.queueCode, emphasized: true),
+            row('Masuk', formatTanggal(service.dateIn)),
+            row('Status', service.status.label),
+            dashedRule(),
+            row('Pelanggan', service.customerName),
+            row('HP', service.phone),
+            row(
+              'Perangkat',
+              '${service.deviceType.label} - ${service.brand}',
+            ),
+            dashedRule(),
+            sectionLabel('Keluhan'),
+            pw.Text(
+              service.complaint,
+              style: const pw.TextStyle(
+                color: _ink,
+                fontSize: 8.5,
+                height: 1.35,
               ),
-            ],
-          ),
-        ),
-        build: (context) => [
-          pw.Row(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
-            children: [
-              pw.Expanded(
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    sectionLabel('Nota servis'),
-                    pw.SizedBox(height: 7),
-                    pw.Text(
-                      '[NAMA BENGKEL]',
-                      style: const pw.TextStyle(
-                        color: _ink,
-                        fontSize: 21,
-                        fontWeight: pw.FontWeight.bold,
-                        letterSpacing: -0.4,
-                      ),
-                    ),
-                    pw.SizedBox(height: 3),
-                    pw.Text(
-                      'Bukti servis perangkat',
-                      style: const pw.TextStyle(
-                        color: _muted,
-                        fontSize: 9.5,
-                      ),
-                    ),
-                  ],
+            ),
+            if (service.note != null && service.note!.trim().isNotEmpty) ...[
+              pw.SizedBox(height: 6),
+              sectionLabel('Catatan'),
+              pw.Text(
+                service.note!,
+                style: const pw.TextStyle(
+                  color: _muted,
+                  fontSize: 8,
+                  height: 1.3,
                 ),
               ),
-              pw.SizedBox(width: 24),
-              pw.Column(
-                crossAxisAlignment: pw.CrossAxisAlignment.end,
+            ],
+            dashedRule(),
+            row('Diterima', formatTanggal(service.dateIn)),
+            row(
+              'Selesai',
+              service.dateDone == null
+                  ? '-'
+                  : formatTanggal(service.dateDone!),
+            ),
+            row(
+              'Diambil',
+              service.dateTaken == null
+                  ? '-'
+                  : formatTanggal(service.dateTaken!),
+            ),
+            dashedRule(),
+            row(
+              'Estimasi',
+              service.estimatedCost == null
+                  ? 'Belum diestimasi'
+                  : formatRupiah(service.estimatedCost!),
+            ),
+            row(
+              'Biaya final',
+              service.finalCost == null
+                  ? 'Belum ada'
+                  : formatRupiah(service.finalCost!),
+              emphasized: true,
+            ),
+            pw.SizedBox(height: 4),
+            pw.Container(
+              padding: const pw.EdgeInsets.symmetric(vertical: 6),
+              decoration: const pw.BoxDecoration(
+                border: pw.Border(
+                  top: pw.BorderSide(color: _line, width: 0.6),
+                  bottom: pw.BorderSide(color: _line, width: 0.6),
+                ),
+              ),
+              child: pw.Row(
                 children: [
-                  pw.Text(
-                    service.queueCode,
-                    style: const pw.TextStyle(
-                      color: _ink,
-                      fontSize: 24,
-                      fontWeight: pw.FontWeight.bold,
-                      letterSpacing: -0.7,
-                    ),
-                  ),
-                  pw.SizedBox(height: 7),
-                  pw.Container(
-                    padding: const pw.EdgeInsets.symmetric(
-                      horizontal: 9,
-                      vertical: 4,
-                    ),
-                    decoration: pw.BoxDecoration(
-                      color: _soft,
-                      border: pw.Border.all(color: _line, width: 0.6),
-                      borderRadius: pw.BorderRadius.circular(10),
-                    ),
+                  pw.Expanded(
                     child: pw.Text(
-                      service.status.label.toUpperCase(),
+                      'TOTAL',
                       style: const pw.TextStyle(
                         color: _ink,
-                        fontSize: 7.5,
+                        fontSize: 9,
                         fontWeight: pw.FontWeight.bold,
-                        letterSpacing: 0.9,
                       ),
+                    ),
+                  ),
+                  pw.Text(
+                    service.finalCost == null
+                        ? 'Belum ada'
+                        : formatRupiah(service.finalCost!),
+                    style: const pw.TextStyle(
+                      color: _ink,
+                      fontSize: 11,
+                      fontWeight: pw.FontWeight.bold,
                     ),
                   ),
                 ],
               ),
-            ],
-          ),
-          pw.SizedBox(height: 18),
-          rule(),
-          pw.SizedBox(height: 16),
-          pw.Row(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              pw.Expanded(
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    sectionLabel('Pelanggan'),
-                    pw.SizedBox(height: 5),
-                    pw.Text(
-                      service.customerName,
-                      style: const pw.TextStyle(
-                        color: _ink,
-                        fontSize: 12,
-                        fontWeight: pw.FontWeight.bold,
-                      ),
-                    ),
-                    pw.SizedBox(height: 3),
-                    pw.Text(
-                      service.phone,
-                      style: const pw.TextStyle(
-                        color: _muted,
-                        fontSize: 9.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              pw.SizedBox(width: 28),
-              pw.Expanded(
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    sectionLabel('Perangkat'),
-                    pw.SizedBox(height: 5),
-                    pw.Text(
-                      '${service.deviceType.label} - ${service.brand}',
-                      style: const pw.TextStyle(
-                        color: _ink,
-                        fontSize: 12,
-                        fontWeight: pw.FontWeight.bold,
-                      ),
-                    ),
-                    pw.SizedBox(height: 3),
-                    pw.Text(
-                      'Masuk ${formatTanggal(service.dateIn)}',
-                      style: const pw.TextStyle(
-                        color: _muted,
-                        fontSize: 9.5,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          pw.SizedBox(height: 16),
-          pw.Container(
-            padding: const pw.EdgeInsets.symmetric(horizontal: 14, vertical: 11),
-            decoration: pw.BoxDecoration(
-              color: _soft,
-              borderRadius: pw.BorderRadius.circular(9),
             ),
-            child: pw.Row(
-              crossAxisAlignment: pw.CrossAxisAlignment.start,
-              children: [
-                dateCell('Diterima', formatTanggal(service.dateIn)),
-                verticalRule(),
-                dateCell(
-                  'Selesai',
-                  service.dateDone == null
-                      ? '-'
-                      : formatTanggal(service.dateDone!),
-                ),
-                verticalRule(),
-                dateCell(
-                  'Diambil',
-                  service.dateTaken == null
-                      ? '-'
-                      : formatTanggal(service.dateTaken!),
-                ),
-              ],
-            ),
-          ),
-          pw.SizedBox(height: 18),
-          sectionLabel('Keluhan'),
-          pw.SizedBox(height: 6),
-          pw.Container(
-            width: double.infinity,
-            padding: const pw.EdgeInsets.all(12),
-            decoration: pw.BoxDecoration(
-              color: _soft,
-              borderRadius: pw.BorderRadius.circular(9),
-            ),
-            child: pw.Text(
-              service.complaint,
+            dashedRule(),
+            pw.Text(
+              'Terima kasih',
+              textAlign: pw.TextAlign.center,
               style: const pw.TextStyle(
                 color: _ink,
-                fontSize: 10.5,
-                height: 1.5,
+                fontSize: 9,
+                fontWeight: pw.FontWeight.bold,
               ),
             ),
-          ),
-          if (service.note != null && service.note!.trim().isNotEmpty) ...[
-            pw.SizedBox(height: 14),
-            sectionLabel('Catatan'),
-            pw.SizedBox(height: 5),
+            pw.SizedBox(height: 2),
             pw.Text(
-              service.note!,
-              style: const pw.TextStyle(
-                color: _muted,
-                fontSize: 9.5,
-                height: 1.45,
-              ),
+              'Simpan nota ini sebagai bukti servis.',
+              textAlign: pw.TextAlign.center,
+              style: const pw.TextStyle(color: _muted, fontSize: 7),
+            ),
+            pw.SizedBox(height: 6),
+            pw.Text(
+              'Dokumen dibuat oleh Brave Service. Identitas bengkel '
+              'belum diisi.',
+              textAlign: pw.TextAlign.center,
+              style: const pw.TextStyle(color: _muted, fontSize: 6.5, height: 1.3),
             ),
           ],
-          pw.SizedBox(height: 18),
-          sectionLabel('Biaya'),
-          pw.SizedBox(height: 7),
-          pw.Row(
-            crossAxisAlignment: pw.CrossAxisAlignment.start,
-            children: [
-              pw.Expanded(
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    sectionLabel('Estimasi'),
-                    pw.SizedBox(height: 4),
-                    pw.Text(
-                      service.estimatedCost == null
-                          ? 'Belum diestimasi'
-                          : formatRupiah(service.estimatedCost!),
-                      style: const pw.TextStyle(
-                        color: _ink,
-                        fontSize: 12,
-                        fontWeight: pw.FontWeight.bold,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              pw.SizedBox(width: 24),
-              pw.Container(
-                width: 190,
-                padding: const pw.EdgeInsets.symmetric(
-                  horizontal: 15,
-                  vertical: 13,
-                ),
-                decoration: pw.BoxDecoration(
-                  color: service.finalCost == null ? _soft : _ink,
-                  borderRadius: pw.BorderRadius.circular(10),
-                ),
-                child: pw.Column(
-                  crossAxisAlignment: pw.CrossAxisAlignment.start,
-                  children: [
-                    pw.Text(
-                      'BIAYA FINAL',
-                      style: pw.TextStyle(
-                        color: service.finalCost == null ? _muted : _soft,
-                        fontSize: 7.5,
-                        fontWeight: pw.FontWeight.bold,
-                        letterSpacing: 1.1,
-                      ),
-                    ),
-                    pw.SizedBox(height: 5),
-                    pw.Text(
-                      service.finalCost == null
-                          ? 'Belum ada'
-                          : formatRupiah(service.finalCost!),
-                      style: pw.TextStyle(
-                        color: service.finalCost == null ? _ink : PdfColors.white,
-                        fontSize: 20,
-                        fontWeight: pw.FontWeight.bold,
-                        letterSpacing: -0.4,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          pw.SizedBox(height: 18),
-          rule(),
-          pw.SizedBox(height: 8),
-          pw.Text(
-            'Identitas bengkel belum diisi. Nama, alamat, dan kontak bengkel '
-            'akan ditambahkan setelah ditentukan.',
-            style: const pw.TextStyle(
-              color: _muted,
-              fontSize: 8,
-              height: 1.4,
-            ),
-          ),
-        ],
+        ),
       ),
     );
 

@@ -50,10 +50,10 @@ void main() {
 
     expect(find.text('SRV-006'), findsOneWidget);
     expect(find.text('Dewi Lestari'), findsOneWidget);
-    expect(find.text('Acer · Laptop'), findsOneWidget);
+    expect(find.text('Acer'), findsOneWidget);
+    expect(find.text('Laptop'), findsOneWidget);
     expect(find.text('Keyboard tidak berfungsi'), findsOneWidget);
     expect(find.text('Belum diestimasi'), findsOneWidget);
-    expect(find.text('Belum ada'), findsOneWidget);
     expect(find.text('Ubah ke Dicek'), findsOneWidget);
     expect(find.text('Diterima'), findsWidgets);
   });
@@ -99,11 +99,11 @@ void main() {
     expect(find.text('Ubah ke Diambil'), findsOneWidget);
   });
 
-  testWidgets('ringkasan biaya tampil di kartu detail', (tester) async {
+  testWidgets('ringkasan biaya tampil di detail', (tester) async {
     await pumpDetail(tester, serviceId: 4);
 
-    expect(find.text('ESTIMASI'), findsOneWidget);
     expect(find.text('BIAYA FINAL'), findsOneWidget);
+    expect(find.text('Rp 200.000'), findsOneWidget);
     expect(find.text('Rp 200.000'), findsOneWidget);
     expect(find.text('Rp 180.000'), findsOneWidget);
   });
