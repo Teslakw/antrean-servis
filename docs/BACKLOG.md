@@ -32,6 +32,7 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 49 | Rapikan tampilan notifikasi sesuai referensi | Teslakw | 4 | - | selesai | Bonus |
 | 54 | Rapikan aksi detail dan desain nota PDF | Teslakw | 4 | 5, 11 | selesai (#55) | - |
 | 56 | Samakan detail servis dengan pola kartu referensi | Teslakw | 4 | 5, 54 | selesai (#57) | - |
+| 58 | Detail mengalir dan nota thermal 80 mm | Teslakw | 4 | 5, 11 | selesai (#59) | - |
 
 Setup awal Supabase selesai di #28 dan skemanya sudah dirapikan di #31. Tiket #14 tinggal mengerjakan sinkronisasi.
 
