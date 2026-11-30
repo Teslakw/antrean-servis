@@ -167,13 +167,16 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                 child: _DetailContent(
                   service: service,
                   historyFuture: _historyFuture,
+                  canShare: canShare,
+                  isSharing: _isSharing,
+                  onShare: () => _shareReceipt(service),
                 ),
               ),
             ),
           ),
         ],
       ),
-      bottomNavigationBar: !canShare && next == null
+      bottomNavigationBar: next == null
           ? null
           : Container(
               color: surface,
@@ -181,49 +184,23 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
                 top: false,
                 child: Padding(
                   padding: const EdgeInsets.fromLTRB(20, 8, 20, 12),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      if (canShare)
-                        SizedBox(
-                          height: 52,
-                          child: OutlinedButton(
-                            onPressed: _isSharing
-                                ? null
-                                : () => _shareReceipt(service),
-                            child: _isSharing
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                    ),
-                                  )
-                                : const Text('Bagikan nota'),
-                          ),
-                        ),
-                      if (canShare && next != null)
-                        const SizedBox(height: 10),
-                      if (next != null)
-                        SizedBox(
-                          height: 52,
-                          child: FilledButton(
-                            onPressed: _isAdvancing
-                                ? null
-                                : () => _advanceWithFlow(service),
-                            child: _isAdvancing
-                                ? const SizedBox(
-                                    width: 20,
-                                    height: 20,
-                                    child: CircularProgressIndicator(
-                                      strokeWidth: 2,
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                : Text('Ubah ke ${next.label}'),
-                          ),
-                        ),
-                    ],
+                  child: SizedBox(
+                    height: 52,
+                    child: FilledButton(
+                      onPressed: _isAdvancing
+                          ? null
+                          : () => _advanceWithFlow(service),
+                      child: _isAdvancing
+                          ? const SizedBox(
+                              width: 20,
+                              height: 20,
+                              child: CircularProgressIndicator(
+                                strokeWidth: 2,
+                                color: Colors.white,
+                              ),
+                            )
+                          : Text('Ubah ke ${next.label}'),
+                    ),
                   ),
                 ),
               ),
@@ -333,10 +310,16 @@ class _DetailContent extends StatelessWidget {
   const _DetailContent({
     required this.service,
     required this.historyFuture,
+    required this.canShare,
+    required this.isSharing,
+    required this.onShare,
   });
 
   final Service service;
   final Future<List<StatusHistory>> historyFuture;
+  final bool canShare;
+  final bool isSharing;
+  final VoidCallback onShare;
 
   @override
   Widget build(BuildContext context) {
@@ -475,6 +458,23 @@ class _DetailContent extends StatelessWidget {
         const _SheetDivider(),
         const _SectionLabel('Biaya'),
         _CostInfo(service: service),
+        if (canShare) ...[
+          const SizedBox(height: 14),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: isSharing ? null : onShare,
+              icon: isSharing
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.receipt_long_outlined, size: 18),
+              label: Text(isSharing ? 'Menyiapkan nota...' : 'Bagikan nota'),
+            ),
+          ),
+        ],
         const _SheetDivider(),
         const _SectionLabel('Riwayat status'),
         _HistoryTimeline(historyFuture: historyFuture),
@@ -599,23 +599,31 @@ class _CostRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          label,
-          style: const TextStyle(
-            color: muted,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w500,
+        Expanded(
+          flex: 4,
+          child: Text(
+            label,
+            style: const TextStyle(
+              color: muted,
+              fontSize: 12.5,
+              fontWeight: FontWeight.w500,
+            ),
           ),
         ),
-        const Spacer(),
-        Text(
-          value,
-          style: TextStyle(
-            color: emphasized ? ink : muted,
-            fontSize: emphasized ? 16 : 13,
-            fontWeight: emphasized ? FontWeight.w800 : FontWeight.w600,
-            fontFeatures: const [FontFeature.tabularFigures()],
+        const SizedBox(width: 12),
+        Expanded(
+          flex: 6,
+          child: Text(
+            value,
+            textAlign: TextAlign.end,
+            style: TextStyle(
+              color: emphasized ? ink : muted,
+              fontSize: emphasized ? 16 : 13,
+              fontWeight: emphasized ? FontWeight.w800 : FontWeight.w600,
+              fontFeatures: const [FontFeature.tabularFigures()],
+            ),
           ),
         ),
       ],
