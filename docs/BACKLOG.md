@@ -26,8 +26,8 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | siap | Bonus |
 | 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | menunggu #39 | Bonus |
 | 42 | Notifikasi aktivitas berkelompok dan bunyi | Teslakw | 4 | - | selesai | Bonus |
-| 44 | Pisahkan Pengaturan dan Profil | Teslakw | 4 | 11 | siap | Bonus |
-| 45 | Onboarding pertama, login/akun, dan Google Sign-In | Teslakw | 4 | 13, 44 | ditunda; menunggu #13, #44 | Bonus |
+| 44 | Pisahkan Pengaturan dan Profil | Teslakw | 4 | 11 | selesai (#60) | Bonus |
+| 45 | Onboarding pertama, login/akun, dan Google Sign-In | Teslakw | 4 | 13 | ditunda; menunggu #13 | Bonus |
 | 47 | Teks terpotong dan layout tertutup dock pada font besar | Teslakw | - | - | selesai | - |
 | 49 | Rapikan tampilan notifikasi sesuai referensi | Teslakw | 4 | - | selesai | Bonus |
 | 54 | Rapikan aksi detail dan desain nota PDF | Teslakw | 4 | 5, 11 | selesai (#55) | - |
