@@ -1,0 +1,46 @@
+name: Penjaga label
+
+on:
+  issues:
+    types: [labeled, unlabeled]
+  pull_request:
+    types: [labeled, unlabeled]
+  pull_request_target:
+    types: [labeled, unlabeled]
+
+# contents: read hanya untuk membaca skrip dari branch default.
+# issues dan pull-requests: write untuk mengembalikan label dan menulis komentar.
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+# pull_request dan pull_request_target sama-sama menyala untuk PR dalam repo ini.
+# Yang dipakai: pull_request untuk PR satu repo, pull_request_target untuk fork,
+# supaya perubahan tidak dikembalikan dua kali.
+concurrency:
+  group: penjaga-label-${{ github.event.issue.number || github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  jaga:
+    if: >-
+      github.event_name == 'issues' ||
+      (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository) ||
+      (github.event_name == 'pull_request_target' && github.event.pull_request.head.repo.full_name != github.repository)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Kembalikan label
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          EVENT_ACTION: ${{ github.event.action }}
+          ACTOR: ${{ github.event.sender.login }}
+          LABEL_NAME: ${{ github.event.label.name }}
+          ISSUE_NUMBER: ${{ github.event_name == 'issues' && github.event.issue.number || github.event.pull_request.number }}
+        run: node .github/scripts/label-guard.mjs
