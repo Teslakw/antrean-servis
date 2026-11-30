@@ -9,7 +9,7 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
-Hasil 30 November 2026: `flutter test` 111 lulus. `flutter analyze` tidak menemukan error atau warning; Flutter 3.50.1 memunculkan 30 info deprecation `material.dart`, sedangkan CI memakai Flutter 3.47.5.
+Hasil 30 November 2026: `flutter test` 119 lulus. `flutter analyze` bersih di Flutter 3.47.5.
 
 ## Test otomatis yang sudah ada
 
@@ -19,8 +19,9 @@ Hasil 30 November 2026: `flutter test` 111 lulus. `flutter analyze` tidak menemu
 | `test/formatters_test.dart` | Rupiah, tanggal singkat, tanggal lengkap, tanggal dan jam |
 | `test/service_test.dart` | Nomor antrean, penanda lewat waktu, urutan status, `toMap` dan `fromMap` |
 | `test/provider_test.dart` | Pemuatan data, pencarian, filter, ringkasan, nomor berikutnya, keadaan galat, `findById` |
-| `test/data/service_dao_test.dart` | Nomor antrean, riwayat, foreign key, data bertahan setelah database dibuka ulang |
-| `test/data/sqflite_service_repository_test.dart` | Transisi status, rollback, urutan riwayat, galat database |
+| `test/data/service_dao_test.dart` | Nomor antrean, riwayat, foreign key, `photoPath`, data bertahan setelah database dibuka ulang |
+| `test/data/app_database_test.dart` | Versi database 2, kolom `photo_path`, migrasi versi 1 ke 2 tanpa kehilangan data |
+| `test/data/sqflite_service_repository_test.dart` | Transisi status, rollback, urutan riwayat, `photoPath`, galat database |
 | `test/full_flow_test.dart` | Alur penuh, pencarian, filter, ringkasan, persistensi |
 | `test/widgets/service_form_screen_test.dart` | Validasi, simpan, tombol tidak dobel, locale date picker, lebar 360 dan font 1,3 |
 | `test/widgets/service_detail_screen_test.dart` | Info servis, transisi status, dialog biaya, tombol nota |
@@ -58,6 +59,8 @@ Hasil 30 November 2026: `flutter test` 111 lulus. `flutter analyze` tidak menemu
 | T-20 | Rotasi layar dan skala font 1,3 | Tidak ada teks terpotong atau overflow | #1 sampai #5 | Bug #47 |
 | T-21 | Mode pesawat | Semua alur wajib tetap berjalan | #13 | Lulus manual |
 | T-22 | Bagikan nota PDF | Tombol hanya muncul di `Selesai`/`Diambil`; slip thermal 80 mm memuat semua field dan nama file `nota-<kode>.pdf` | #11 | Lulus otomatis + manual emulator |
+| T-23 | Simpan servis dengan path foto dan tanpa foto | Path tersimpan apa adanya, yang kosong tetap null | #39 | Lulus otomatis |
+| T-24 | Buka database versi 1 berisi data lama | Naik ke versi 2, baris lama utuh, `photo_path` null | #39 | Lulus otomatis |
 
 ## Uji manual di perangkat
 

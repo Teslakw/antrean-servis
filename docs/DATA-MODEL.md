@@ -24,6 +24,7 @@ Sumber kebenaran untuk skema, enum, dan aturan turunan. Kode yang berbeda dari d
 | `brand` | TEXT | Wajib, maksimal 50 karakter |
 | `complaint` | TEXT | Wajib, maksimal 500 karakter |
 | `note` | TEXT | Boleh kosong |
+| `photo_path` | TEXT | Boleh kosong, path file foto kondisi perangkat |
 | `estimated_cost` | INTEGER | Boleh kosong, tidak boleh negatif |
 | `final_cost` | INTEGER | Wajib saat `selesai`, tidak boleh negatif |
 | `status` | TEXT | Salah satu nilai `ServiceStatus` |
@@ -44,6 +45,7 @@ CREATE TABLE services (
   brand           TEXT    NOT NULL,
   complaint       TEXT    NOT NULL,
   note            TEXT,
+  photo_path      TEXT,
   estimated_cost  INTEGER CHECK (estimated_cost IS NULL OR estimated_cost >= 0),
   final_cost      INTEGER CHECK (final_cost IS NULL OR final_cost >= 0),
   status          TEXT    NOT NULL CHECK (status IN ('diterima','dicek','dikerjakan','selesai','diambil')),
@@ -163,4 +165,14 @@ menulis, dan `(extract(epoch from kolom) * 1000)::bigint` untuk membaca.
 
 ## Migrasi
 
-Versi database saat ini 1. Setiap perubahan skema menaikkan versi, menambah blok `onUpgrade`, dan memperbarui dokumen ini. Data pelanggan tidak boleh hilang karena migrasi.
+Versi database saat ini 2. Setiap perubahan skema menaikkan versi, menambah
+blok `onUpgrade`, dan memperbarui dokumen ini. Data pelanggan tidak boleh hilang
+karena migrasi.
+
+| Versi | Perubahan | Tiket |
+|---|---|---|
+| 1 | Skema awal: `services`, `status_history`, `app_meta`, dan indeksnya | #6 |
+| 2 | `services.photo_path TEXT` lewat `ALTER TABLE`; `onCreate` versi baru juga memuat kolom itu | #39 |
+
+Path foto disimpan apa adanya, bukan isi file gambar. Penyalinan file ke folder
+aplikasi dan pemilih foto dikerjakan di #40.

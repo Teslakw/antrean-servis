@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 Service buildService({
   ServiceStatus status = ServiceStatus.dikerjakan,
   DateTime? dateIn,
+  String? photoPath,
 }) {
   final start = dateIn ?? DateTime(2026, 11, 24);
   return Service(
@@ -17,6 +18,7 @@ Service buildService({
     deviceType: DeviceType.laptop,
     brand: 'Lenovo',
     complaint: 'Mati total',
+    photoPath: photoPath,
     status: status,
     dateIn: start,
     createdAt: start,
@@ -79,6 +81,21 @@ void main() {
       expect(restored.deviceType, service.deviceType);
       expect(restored.status, service.status);
       expect(restored.dateIn, service.dateIn);
+    });
+
+    test('photoPath ikut tersimpan dan terbaca kembali', () {
+      final service =
+          buildService(photoPath: '/data/user/0/app/foto/srv-001.jpg');
+      final restored = Service.fromMap(service.toMap());
+
+      expect(restored.photoPath, '/data/user/0/app/foto/srv-001.jpg');
+    });
+
+    test('photoPath null tetap null setelah bolak-balik', () {
+      final service = buildService();
+      final restored = Service.fromMap(service.toMap());
+
+      expect(restored.photoPath, isNull);
     });
   });
 }
