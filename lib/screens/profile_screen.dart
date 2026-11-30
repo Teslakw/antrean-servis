@@ -10,22 +10,28 @@ class ProfileScreen extends StatelessWidget {
     return Scaffold(
       appBar: AppBar(title: const Text('Profil')),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
         children: [
           Center(
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(22),
-              child: Image.asset(
-                'assets/images/logo-brave.png',
-                width: 88,
-                height: 88,
+            child: Container(
+              width: 96,
+              height: 96,
+              decoration: BoxDecoration(
+                color: surface,
+                shape: BoxShape.circle,
+                border: Border.all(color: outline),
+              ),
+              child: const Icon(
+                Icons.person_outline_rounded,
+                size: 44,
+                color: muted,
               ),
             ),
           ),
           const SizedBox(height: 16),
           const Center(
             child: Text(
-              'Brave Service',
+              'Tamu',
               style: TextStyle(
                 color: ink,
                 fontSize: 24,
@@ -34,46 +40,35 @@ class ProfileScreen extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: 6),
           const Center(
             child: Text(
-              'Aplikasi antrean servis laptop dan HP',
+              'Belum ada akun yang masuk',
               style: TextStyle(color: muted, fontSize: 13),
             ),
           ),
           const SizedBox(height: 24),
           Container(
+            padding: const EdgeInsets.all(16),
             decoration: const BoxDecoration(
               color: surface,
               borderRadius: BorderRadius.all(Radius.circular(22)),
               boxShadow: cardShadows,
             ),
-            child: const Column(
+            child: const Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                ListTile(
-                  leading: Icon(Icons.info_outline_rounded, color: muted),
-                  title: Text('Versi', style: TextStyle(fontSize: 14)),
-                  trailing: Text(
-                    '0.1.0',
-                    style: TextStyle(color: muted, fontSize: 12),
-                  ),
-                ),
-                Divider(height: 1, indent: 16, endIndent: 16),
-                ListTile(
-                  leading: Icon(Icons.storage_outlined, color: muted),
-                  title: Text('Penyimpanan', style: TextStyle(fontSize: 14)),
-                  trailing: Text(
-                    'Lokal',
-                    style: TextStyle(color: muted, fontSize: 12),
-                  ),
-                ),
-                Divider(height: 1, indent: 16, endIndent: 16),
-                ListTile(
-                  leading: Icon(Icons.photo_outlined, color: muted),
-                  title: Text('Foto', style: TextStyle(fontSize: 14)),
-                  trailing: Text(
-                    'Unsplash',
-                    style: TextStyle(color: muted, fontSize: 12),
+                Icon(Icons.lock_outline_rounded, size: 20, color: muted),
+                SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    'Data servis tersimpan lokal di perangkat ini. '
+                    'Login dan akun akan ditambahkan setelah alurnya disetujui.',
+                    style: TextStyle(
+                      color: muted,
+                      fontSize: 13,
+                      height: 1.45,
+                    ),
                   ),
                 ),
               ],
@@ -81,7 +76,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           const Text(
-            'Data pelanggan disimpan di perangkat ini dan tidak dikirim ke server.',
+            'Pengaturan aplikasi ada di ikon gear pada Beranda.',
             style: TextStyle(color: muted, fontSize: 12, height: 1.5),
           ),
         ],

@@ -16,20 +16,23 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 8 | Aturan status dan riwayat di sqflite | Mangde | 2 | 6 | selesai (commit b4f03fe) | MVP |
 | 9 | Integrasi repository nyata | Mangde | 4 | 5, 7, 8 | selesai (#41) | MVP |
 | 10 | Kabari pelanggan lewat WhatsApp | Mahesa | 3 | 5 | siap | Bonus |
-| 11 | Nota PDF | Teslakw | 3 | 5, 7 | siap | Bonus |
+| 11 | Nota PDF | Teslakw | 3 | 5, 7 | selesai (#53) | Bonus |
 | 12 | Test tambahan dan uji manual | Mahesa | 4 | 7, 8 | selesai (#48) | MVP |
 | 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12, 47 | siap | MVP |
 | 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | siap; setup Supabase (#28) dan perapian skema (#31) selesai | Bonus |
 | 28 | Setup awal Supabase | Teslakw | 4 | - | selesai | Bonus |
 | 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 7, 8 | selesai (#51) | Bonus |
 | 32 | Rapikan ringkasan hari ini dan daftar terbaru di Beranda | Teslakw | 3 | - | selesai | MVP |
-| 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | siap | Bonus |
-| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | menunggu #39 | Bonus |
+| 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | selesai (#61) | Bonus |
+| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | siap | Bonus |
 | 42 | Notifikasi aktivitas berkelompok dan bunyi | Teslakw | 4 | - | selesai | Bonus |
-| 44 | Pisahkan Pengaturan dan Profil | Teslakw | 4 | 11 | menunggu #11 | Bonus |
-| 45 | Onboarding pertama, login/akun, dan Google Sign-In | Teslakw | 4 | 11, 13, 44 | ditunda; menunggu #11, #13, #44 | Bonus |
+| 44 | Pisahkan Pengaturan dan Profil | Teslakw | 4 | 11 | selesai (#60) | Bonus |
+| 45 | Onboarding pertama, login/akun, dan Google Sign-In | Teslakw | 4 | 13 | ditunda; menunggu #13 | Bonus |
 | 47 | Teks terpotong dan layout tertutup dock pada font besar | Teslakw | - | - | selesai | - |
 | 49 | Rapikan tampilan notifikasi sesuai referensi | Teslakw | 4 | - | selesai | Bonus |
+| 54 | Rapikan aksi detail dan desain nota PDF | Teslakw | 4 | 5, 11 | selesai (#55) | - |
+| 56 | Samakan detail servis dengan pola kartu referensi | Teslakw | 4 | 5, 54 | selesai (#57) | - |
+| 58 | Detail mengalir dan nota thermal 80 mm | Teslakw | 4 | 5, 11 | selesai (#59) | - |
 
 Setup awal Supabase selesai di #28 dan skemanya sudah dirapikan di #31. Tiket #14 tinggal mengerjakan sinkronisasi.
 

@@ -10,6 +10,7 @@ import '../models/enums.dart';
 import '../models/service.dart';
 import '../models/status_history.dart';
 import '../providers/service_provider.dart';
+import '../services/receipt_service.dart';
 import '../widgets/overdue_badge.dart';
 import '../widgets/state_views.dart';
 import '../widgets/status_badge.dart';
@@ -29,6 +30,7 @@ class ServiceDetailScreen extends StatefulWidget {
 class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
   late Future<List<StatusHistory>> _historyFuture;
   bool _isAdvancing = false;
+  bool _isSharing = false;
 
   @override
   void initState() {
@@ -57,6 +59,20 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
       );
     } finally {
       if (mounted) setState(() => _isAdvancing = false);
+    }
+  }
+
+  Future<void> _shareReceipt(Service service) async {
+    setState(() => _isSharing = true);
+    try {
+      await ReceiptService.share(service);
+    } catch (_) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Nota gagal dibuat. Coba lagi.')),
+      );
+    } finally {
+      if (mounted) setState(() => _isSharing = false);
     }
   }
 
@@ -108,11 +124,13 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
     }
 
     final next = service.status.next;
+    final canShare = service.status.isFinished;
     final isLandscape =
         MediaQuery.orientationOf(context) == Orientation.landscape;
     final heroHeight = isLandscape ? 170.0 : 304.0;
+    final contentBottom = next == null ? 40.0 : 120.0;
     return Scaffold(
-      backgroundColor: canvas,
+      backgroundColor: surface,
       body: CustomScrollView(
         slivers: [
           SliverAppBar(
@@ -133,24 +151,24 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
               ),
             ),
             flexibleSpace: FlexibleSpaceBar(
-              background: _ConditionHero(service: service),
+              background: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(28),
+                  child: _ConditionHero(service: service),
+                ),
+              ),
             ),
           ),
           SliverToBoxAdapter(
-            child: Transform.translate(
-              offset: const Offset(0, -28),
-              child: Container(
-                padding: const EdgeInsets.fromLTRB(20, 22, 20, 40),
-                decoration: const BoxDecoration(
-                  color: surface,
-                  borderRadius: BorderRadius.vertical(
-                    top: Radius.circular(28),
-                  ),
-                ),
-                child: _DetailContent(
-                  service: service,
-                  historyFuture: _historyFuture,
-                ),
+            child: Padding(
+              padding: EdgeInsets.fromLTRB(20, 16, 20, contentBottom),
+              child: _DetailContent(
+                service: service,
+                historyFuture: _historyFuture,
+                canShare: canShare,
+                isSharing: _isSharing,
+                onShare: () => _shareReceipt(service),
               ),
             ),
           ),
@@ -290,66 +308,70 @@ class _DetailContent extends StatelessWidget {
   const _DetailContent({
     required this.service,
     required this.historyFuture,
+    required this.canShare,
+    required this.isSharing,
+    required this.onShare,
   });
 
   final Service service;
   final Future<List<StatusHistory>> historyFuture;
+  final bool canShare;
+  final bool isSharing;
+  final VoidCallback onShare;
 
   @override
   Widget build(BuildContext context) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          '${service.brand} · ${service.deviceType.label}',
-          style: const TextStyle(
-            color: muted,
-            fontSize: 12,
-            fontWeight: FontWeight.w600,
-          ),
-        ),
-        const SizedBox(height: 4),
-        const Text(
-          'Kode antrean',
-          style: TextStyle(
-            color: muted,
-            fontSize: 10,
-            fontWeight: FontWeight.w600,
-            letterSpacing: 0.8,
-          ),
-        ),
-        const SizedBox(height: 2),
-        Text(
-          service.queueCode,
-          style: const TextStyle(
-            color: ink,
-            fontSize: 32,
-            fontWeight: FontWeight.w800,
-            letterSpacing: -0.8,
-            height: 1,
-            fontFeatures: [FontFeature.tabularFigures()],
-          ),
-        ),
-        const SizedBox(height: 10),
         Row(
           children: [
-            Expanded(
-              child: Text(
-                service.customerName,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: const TextStyle(
-                  color: ink,
-                  fontSize: 16,
-                  fontWeight: FontWeight.w700,
-                ),
+            Text(
+              service.queueCode,
+              style: const TextStyle(
+                color: muted,
+                fontSize: 12,
+                fontWeight: FontWeight.w700,
+                letterSpacing: 1.1,
               ),
             ),
-            const SizedBox(width: 8),
+            const Spacer(),
             StatusBadge(status: service.status),
           ],
         ),
-        const SizedBox(height: 7),
+        const SizedBox(height: 10),
+        Text(
+          service.customerName,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+            color: ink,
+            fontSize: 24,
+            height: 1.1,
+            fontWeight: FontWeight.w800,
+            letterSpacing: -0.5,
+          ),
+        ),
+        const SizedBox(height: 10),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            _FactChip(
+              icon: Icons.devices_other_outlined,
+              label: service.deviceType.label,
+            ),
+            _FactChip(
+              icon: Icons.sell_outlined,
+              label: service.brand,
+            ),
+            _FactChip(
+              icon: Icons.calendar_today_rounded,
+              label: 'Masuk ${formatTanggal(service.dateIn)}',
+            ),
+          ],
+        ),
+        const SizedBox(height: 9),
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           spacing: 8,
@@ -370,29 +392,29 @@ class _DetailContent extends StatelessWidget {
                 ),
               ],
             ),
-            Row(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                const Icon(
-                  Icons.calendar_today_rounded,
-                  size: 13,
-                  color: muted,
-                ),
-                const SizedBox(width: 5),
-                Text(
-                  'Masuk ${formatTanggal(service.dateIn)}',
-                  style: const TextStyle(
-                    color: muted,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w500,
-                  ),
-                ),
-              ],
-            ),
             OverdueBadge(service: service),
           ],
         ),
-        const _SheetDivider(),
+        const SizedBox(height: 14),
+        _PriceLine(service: service),
+        if (canShare) ...[
+          const SizedBox(height: 12),
+          SizedBox(
+            width: double.infinity,
+            child: OutlinedButton.icon(
+              onPressed: isSharing ? null : onShare,
+              icon: isSharing
+                  ? const SizedBox(
+                      width: 18,
+                      height: 18,
+                      child: CircularProgressIndicator(strokeWidth: 2),
+                    )
+                  : const Icon(Icons.receipt_long_outlined, size: 18),
+              label: Text(isSharing ? 'Menyiapkan nota...' : 'Bagikan nota'),
+            ),
+          ),
+        ],
+        const SizedBox(height: 22),
         const _SectionLabel('Keluhan'),
         Text(
           service.complaint,
@@ -416,38 +438,10 @@ class _DetailContent extends StatelessWidget {
             ),
           ),
         ],
-        const _SheetDivider(),
-        const _SectionLabel('Perangkat'),
-        _InfoRow(
-          label: 'Jenis',
-          value: service.deviceType.label,
-        ),
-        const SizedBox(height: 7),
-        _InfoRow(label: 'Merek', value: service.brand),
-        const SizedBox(height: 7),
-        _InfoRow(
-          label: 'Tanggal masuk',
-          value: formatTanggal(service.dateIn),
-        ),
-        const _SheetDivider(),
-        const _SectionLabel('Biaya'),
-        _CostInfo(service: service),
-        const _SheetDivider(),
+        const SizedBox(height: 22),
         const _SectionLabel('Riwayat status'),
         _HistoryTimeline(historyFuture: historyFuture),
       ],
-    );
-  }
-}
-
-class _SheetDivider extends StatelessWidget {
-  const _SheetDivider();
-
-  @override
-  Widget build(BuildContext context) {
-    return const Padding(
-      padding: EdgeInsets.symmetric(vertical: 18),
-      child: Divider(height: 1, color: outline),
     );
   }
 }
@@ -474,106 +468,92 @@ class _SectionLabel extends StatelessWidget {
   }
 }
 
-class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.label, required this.value});
+class _FactChip extends StatelessWidget {
+  const _FactChip({required this.icon, required this.label});
 
+  final IconData icon;
   final String label;
-  final String value;
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        SizedBox(
-          width: 104,
-          child: Text(
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+      decoration: BoxDecoration(
+        color: surface,
+        border: Border.all(color: outline),
+        borderRadius: BorderRadius.circular(999),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 14, color: muted),
+          const SizedBox(width: 5),
+          Text(
             label,
             style: const TextStyle(
-              color: muted,
-              fontSize: 12,
-              fontWeight: FontWeight.w500,
-            ),
-          ),
-        ),
-        Expanded(
-          child: Text(
-            value,
-            style: const TextStyle(
               color: ink,
-              fontSize: 12.5,
-              height: 1.35,
+              fontSize: 11,
               fontWeight: FontWeight.w600,
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
-class _CostInfo extends StatelessWidget {
-  const _CostInfo({required this.service});
+class _PriceLine extends StatelessWidget {
+  const _PriceLine({required this.service});
 
   final Service service;
 
   @override
   Widget build(BuildContext context) {
+    final hasFinal = service.finalCost != null;
+    final estimate = service.estimatedCost;
+    final primary = service.finalCost ?? service.estimatedCost;
+
     return Column(
-      children: [
-        _CostRow(
-          label: 'Estimasi',
-          value: service.estimatedCost == null
-              ? 'Belum diestimasi'
-              : formatRupiah(service.estimatedCost!),
-        ),
-        const SizedBox(height: 9),
-        const Divider(height: 1, color: outline),
-        const SizedBox(height: 9),
-        _CostRow(
-          label: 'Biaya final',
-          value: service.finalCost == null
-              ? 'Belum ada'
-              : formatRupiah(service.finalCost!),
-          emphasized: service.finalCost != null,
-        ),
-      ],
-    );
-  }
-}
-
-class _CostRow extends StatelessWidget {
-  const _CostRow({
-    required this.label,
-    required this.value,
-    this.emphasized = false,
-  });
-
-  final String label;
-  final String value;
-  final bool emphasized;
-
-  @override
-  Widget build(BuildContext context) {
-    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          label,
+          hasFinal ? 'BIAYA FINAL' : 'ESTIMASI',
           style: const TextStyle(
             color: muted,
-            fontSize: 12.5,
-            fontWeight: FontWeight.w500,
+            fontSize: 10,
+            fontWeight: FontWeight.w700,
+            letterSpacing: 1.1,
           ),
         ),
-        const Spacer(),
-        Text(
-          value,
-          style: TextStyle(
-            color: emphasized ? ink : muted,
-            fontSize: emphasized ? 16 : 13,
-            fontWeight: emphasized ? FontWeight.w800 : FontWeight.w600,
-            fontFeatures: const [FontFeature.tabularFigures()],
-          ),
+        const SizedBox(height: 4),
+        Wrap(
+          crossAxisAlignment: WrapCrossAlignment.end,
+          spacing: 9,
+          runSpacing: 2,
+          children: [
+            if (hasFinal && estimate != null)
+              Text(
+                formatRupiah(estimate),
+                style: const TextStyle(
+                  color: muted,
+                  fontSize: 13,
+                  fontWeight: FontWeight.w600,
+                  decoration: TextDecoration.lineThrough,
+                  fontFeatures: [FontFeature.tabularFigures()],
+                ),
+              ),
+            Text(
+              primary == null ? 'Belum diestimasi' : formatRupiah(primary),
+              style: TextStyle(
+                color: primary == null ? muted : ink,
+                fontSize: primary == null ? 20 : 28,
+                height: 1.05,
+                fontWeight: FontWeight.w800,
+                letterSpacing: -0.6,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+          ],
         ),
       ],
     );

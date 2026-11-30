@@ -9,7 +9,7 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
-Hasil 29 November 2026: `flutter test` 104 lulus. `flutter analyze` tidak menemukan error atau warning; Flutter 3.50.1 memunculkan 30 info deprecation `material.dart`, sedangkan CI memakai Flutter 3.47.5.
+Hasil 30 November 2026: `flutter test` 119 lulus. `flutter analyze` bersih di Flutter 3.47.5.
 
 ## Test otomatis yang sudah ada
 
@@ -19,11 +19,14 @@ Hasil 29 November 2026: `flutter test` 104 lulus. `flutter analyze` tidak menemu
 | `test/formatters_test.dart` | Rupiah, tanggal singkat, tanggal lengkap, tanggal dan jam |
 | `test/service_test.dart` | Nomor antrean, penanda lewat waktu, urutan status, `toMap` dan `fromMap` |
 | `test/provider_test.dart` | Pemuatan data, pencarian, filter, ringkasan, nomor berikutnya, keadaan galat, `findById` |
-| `test/data/service_dao_test.dart` | Nomor antrean, riwayat, foreign key, data bertahan setelah database dibuka ulang |
-| `test/data/sqflite_service_repository_test.dart` | Transisi status, rollback, urutan riwayat, galat database |
+| `test/data/service_dao_test.dart` | Nomor antrean, riwayat, foreign key, `photoPath`, data bertahan setelah database dibuka ulang |
+| `test/data/app_database_test.dart` | Versi database 2, kolom `photo_path`, migrasi versi 1 ke 2 tanpa kehilangan data |
+| `test/data/sqflite_service_repository_test.dart` | Transisi status, rollback, urutan riwayat, `photoPath`, galat database |
 | `test/full_flow_test.dart` | Alur penuh, pencarian, filter, ringkasan, persistensi |
 | `test/widgets/service_form_screen_test.dart` | Validasi, simpan, tombol tidak dobel, locale date picker, lebar 360 dan font 1,3 |
-| `test/widgets/service_detail_screen_test.dart` | Info servis, transisi status, dialog biaya |
+| `test/widgets/service_detail_screen_test.dart` | Info servis, transisi status, dialog biaya, tombol nota |
+| `test/services/receipt_service_test.dart` | PDF nota dibuat dari data servis |
+| `test/widgets/settings_screen_test.dart` | Toggle pengaturan, reset dua konfirmasi, routing gear vs Profil |
 | `test/widgets/queue_list_screen_test.dart` | Pencarian, filter, keadaan kosong |
 | `test/widgets/notifications_screen_test.dart` | Grup dan aktivitas notifikasi |
 | `test/widgets/shared_widgets_test.dart` | Ringkasan dan dock tanpa overflow |
@@ -55,6 +58,9 @@ Hasil 29 November 2026: `flutter test` 104 lulus. `flutter analyze` tidak menemu
 | T-19 | WhatsApp tidak terpasang | SnackBar dengan tombol salin pesan | #10 | Belum diuji, menunggu #10 |
 | T-20 | Rotasi layar dan skala font 1,3 | Tidak ada teks terpotong atau overflow | #1 sampai #5 | Bug #47 |
 | T-21 | Mode pesawat | Semua alur wajib tetap berjalan | #13 | Lulus manual |
+| T-22 | Bagikan nota PDF | Tombol hanya muncul di `Selesai`/`Diambil`; slip thermal 80 mm memuat semua field dan nama file `nota-<kode>.pdf` | #11 | Lulus otomatis + manual emulator |
+| T-23 | Simpan servis dengan path foto dan tanpa foto | Path tersimpan apa adanya, yang kosong tetap null | #39 | Lulus otomatis |
+| T-24 | Buka database versi 1 berisi data lama | Naik ke versi 2, baris lama utuh, `photo_path` null | #39 | Lulus otomatis |
 
 ## Uji manual di perangkat
 
@@ -62,7 +68,7 @@ Emulator tidak cukup untuk WhatsApp dan date picker. Jalankan di minimal satu HP
 
 1. Pasang APK rilis, bukan debug.
 2. Catat versi Android dan ukuran layar.
-3. Jalankan T-14 sampai T-21 berurutan.
+3. Jalankan T-14 sampai T-22 berurutan.
 4. Untuk setiap kegagalan, catat langkah, hasil yang diharapkan, hasil nyata, dan tangkapan layar.
 5. Simpan catatan di komentar issue tiket uji dan deskripsi pull request.
 
@@ -90,6 +96,10 @@ Perangkat: Infinix X6879, Android 16 (API 36), layar 1208x2644, APK rilis.
 - T-20 rotasi dan skala font 1,3: gagal. "Pendapatan" terpotong di Beranda; kartu Beranda dan Antrean tertutup dock di lanskap; detail lanskap menyisakan sekitar 220 px untuk konten. Bukti di #47.
 - T-21 mode pesawat: SRV-002 berhasil dibuat, status maju ke Dicek, pencarian "Offline" menemukan data; alur lokal berjalan. Lulus. Diuji lebih awal karena #13 belum dikerjakan.
 
+## Hasil uji manual 30 November 2026
+
+- T-22 nota PDF: slip thermal 80 mm berhasil dibuat dari data servis contoh; teks yang terbaca memuat `[NAMA BENGKEL]`, SRV-007, pelanggan, nomor HP, perangkat, keluhan, tanggal masuk/selesai, status, estimasi, dan biaya final. Share sheet Android menampilkan `nota-SRV-007.pdf`, dan Print preview membuka PDF dengan isi terbaca. Tombol hanya tampil di `Selesai`/`Diambil`; setelah `Diambil`, tombol ubah status hilang dan hanya tombol nota tersisa. Lulus di emulator Android 15 (API 35).
+
 ## Bug terbuka
 
-- #47 T-20: teks terpotong dan layout tertutup dock pada font 1,3/lanskap.
+- Tidak ada bug terbuka yang menghalangi alur wajib. #47 (T-20) sudah diperbaiki lewat commit `ac209d5`; uji ulang di perangkat fisik masuk #13.

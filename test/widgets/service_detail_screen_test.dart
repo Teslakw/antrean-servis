@@ -15,8 +15,10 @@ void main() {
   Future<ServiceProvider> pumpDetail(
     WidgetTester tester, {
     required int serviceId,
+    Size size = const Size(420, 1000),
+    double textScale = 1,
   }) async {
-    tester.view.physicalSize = const Size(420, 1000);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -28,6 +30,12 @@ void main() {
       ChangeNotifierProvider.value(
         value: provider,
         child: MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(textScale),
+            ),
+            child: child!,
+          ),
           home: ServiceDetailScreen(serviceId: serviceId),
         ),
       ),
@@ -42,10 +50,10 @@ void main() {
 
     expect(find.text('SRV-006'), findsOneWidget);
     expect(find.text('Dewi Lestari'), findsOneWidget);
-    expect(find.text('Acer · Laptop'), findsOneWidget);
+    expect(find.text('Acer'), findsOneWidget);
+    expect(find.text('Laptop'), findsOneWidget);
     expect(find.text('Keyboard tidak berfungsi'), findsOneWidget);
     expect(find.text('Belum diestimasi'), findsOneWidget);
-    expect(find.text('Belum ada'), findsOneWidget);
     expect(find.text('Ubah ke Dicek'), findsOneWidget);
     expect(find.text('Diterima'), findsWidgets);
   });
@@ -91,6 +99,47 @@ void main() {
     expect(find.text('Ubah ke Diambil'), findsOneWidget);
   });
 
+  testWidgets('ringkasan biaya tampil di detail', (tester) async {
+    await pumpDetail(tester, serviceId: 4);
+
+    expect(find.text('BIAYA FINAL'), findsOneWidget);
+    expect(find.text('Rp 200.000'), findsOneWidget);
+    expect(find.text('Rp 200.000'), findsOneWidget);
+    expect(find.text('Rp 180.000'), findsOneWidget);
+  });
+
+  testWidgets('tombol nota hanya tampil saat servis selesai atau diambil',
+      (tester) async {
+    await pumpDetail(tester, serviceId: 3);
+    expect(find.text('Bagikan nota'), findsNothing);
+
+    await pumpDetail(tester, serviceId: 4);
+    expect(find.text('Bagikan nota'), findsOneWidget);
+    expect(find.text('Ubah ke Diambil'), findsOneWidget);
+
+    await pumpDetail(tester, serviceId: 5);
+    expect(find.text('Bagikan nota'), findsOneWidget);
+    expect(find.textContaining('Ubah ke'), findsNothing);
+  });
+
+  testWidgets('detail tidak overflow di lebar 360 dan skala font 1,3',
+      (tester) async {
+    await pumpDetail(
+      tester,
+      serviceId: 4,
+      size: const Size(360, 800),
+      textScale: 1.3,
+    );
+
+    expect(find.text('Bagikan nota'), findsOneWidget);
+    expect(find.text('Ubah ke Diambil'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Diambil memakai konfirmasi dan tidak menyisakan tombol',
       (tester) async {
     final provider = await pumpDetail(tester, serviceId: 4);
@@ -111,5 +160,6 @@ void main() {
 
     expect(provider.findById(4)!.status, ServiceStatus.diambil);
     expect(find.textContaining('Ubah ke'), findsNothing);
+    expect(find.text('Bagikan nota'), findsOneWidget);
   });
 }

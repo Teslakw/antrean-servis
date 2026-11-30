@@ -10,7 +10,7 @@ import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 final DateTime _now = DateTime(2026, 11, 28, 10);
 
-ServiceDraft draft({DateTime? dateIn, int? estimatedCost}) {
+ServiceDraft draft({DateTime? dateIn, int? estimatedCost, String? photoPath}) {
   return ServiceDraft(
     customerName: 'Budi Santoso',
     phone: '081234567890',
@@ -18,6 +18,7 @@ ServiceDraft draft({DateTime? dateIn, int? estimatedCost}) {
     brand: 'Lenovo',
     complaint: 'Mati total',
     estimatedCost: estimatedCost,
+    photoPath: photoPath,
     dateIn: dateIn,
   );
 }
@@ -84,6 +85,42 @@ void main() {
       expect(rows.single.status, ServiceStatus.diterima);
       expect(
           (await ServiceDao(second).findHistory(rows.single.id)), hasLength(1));
+      await second.close();
+    } finally {
+      await dir.delete(recursive: true);
+    }
+  });
+
+  test('insert menyimpan photoPath dan findAll mengembalikannya', () async {
+    const path = '/data/user/0/id.app/files/foto/srv-001.jpg';
+    final service = await dao.insert(draft(photoPath: path));
+
+    expect(service.photoPath, path);
+    final rows = await dao.findAll();
+    expect(rows.single.photoPath, path);
+  });
+
+  test('insert tanpa foto menghasilkan photoPath null', () async {
+    final service = await dao.insert(draft());
+
+    expect(service.photoPath, isNull);
+    expect((await dao.findById(service.id)).photoPath, isNull);
+  });
+
+  test('photoPath bertahan setelah database ditutup dan dibuka kembali',
+      () async {
+    final dir = await Directory.systemTemp.createTemp('antrean_foto_');
+    final path = join(dir.path, 'test.db');
+    const photoPath = '/storage/emulated/0/Android/data/foto/srv-001.jpg';
+    final first = AppDatabase(path: path);
+    try {
+      await ServiceDao(first, clock: () => _now)
+          .insert(draft(photoPath: photoPath));
+      await first.close();
+
+      final second = AppDatabase(path: path);
+      final rows = await ServiceDao(second).findAll();
+      expect(rows.single.photoPath, photoPath);
       await second.close();
     } finally {
       await dir.delete(recursive: true);

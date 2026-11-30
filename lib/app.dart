@@ -10,6 +10,7 @@ import 'screens/profile_screen.dart';
 import 'screens/queue_list_screen.dart';
 import 'screens/search_screen.dart';
 import 'screens/service_form_screen.dart';
+import 'screens/settings_screen.dart';
 import 'screens/splash_screen.dart';
 
 class AntreanServisApp extends StatelessWidget {
@@ -80,6 +81,12 @@ class _RootShellState extends State<RootShell> {
     );
   }
 
+  void _openSettings() {
+    Navigator.of(context).push<void>(
+      MaterialPageRoute(builder: (_) => const SettingsScreen()),
+    );
+  }
+
   void _openSearch() {
     Navigator.of(context).push<void>(
       MaterialPageRoute(builder: (_) => const SearchScreen()),
@@ -93,7 +100,7 @@ class _RootShellState extends State<RootShell> {
         onSeeAll: () => setState(() => _index = 1),
         onNewService: _openForm,
         onOpenNotifications: _openNotifications,
-        onOpenProfile: _openProfile,
+        onOpenSettings: _openSettings,
       ),
       const QueueListScreen(),
     ];

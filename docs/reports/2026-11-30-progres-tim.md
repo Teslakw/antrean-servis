@@ -1,12 +1,17 @@
 # Laporan Progres Tim, 30 November 2026
 
-Laporan ini merangkum pekerjaan sampai 30 November 2026 pukul 12.30 WITA. Semua waktu memakai WITA (UTC+8). Sumber data: GitHub Issues, pull request, dan riwayat commit `main`.
+Laporan ini merangkum pekerjaan sampai 30 November 2026 pukul 14.00 WITA. Semua waktu memakai WITA (UTC+8). Sumber data: GitHub Issues, pull request, dan riwayat commit `main`.
 
 ## Ringkasan
 
 - Semua tiket wajib MVP sudah selesai kecuali #13 (APK, README, laporan, video).
-- Tidak ada tiket yang perlu ditutup hari ini. Semua tiket yang pekerjaannya sudah masuk `main` ternyata sudah tertutup otomatis lewat `Closes #<nomor>` atau ditutup pemilik.
-- Hari ini #10 dan #14 dibuka (`blocked` dilepas, `siap` dipasang). #44 diubah dari `siap` ke `blocked` karena prasyaratnya (#11) masih terbuka.
+- Hari ini #11 Nota PDF selesai lewat PR #53 dan tiketnya tertutup otomatis.
+- Revisi UI #54 selesai lewat PR #55: bilah aksi detail kembali satu tombol, tombol nota pindah ke sheet biaya, dan desain PDF nota dirapikan.
+- Tindak lanjut #56 selesai lewat PR #57: detail memakai kartu mengambang dan ringkasan biaya di atas, mengikuti pola referensi pemilik dengan palet monokrom.
+- Revisi #58 selesai lewat PR #59: detail mengalir tanpa kartu per bagian dan nota diubah menjadi slip thermal 80 mm, bukan A4.
+- #44 selesai lewat PR #60: gear membuka Pengaturan, Profil menjadi keadaan tamu, dan reset data lokal memakai dua konfirmasi.
+- #39 selesai lewat PR #61: `photoPath` tersimpan di database lokal lewat migrasi versi 2. #40 sekarang dibuka (`siap`).
+- Hari ini #10 dan #14 dibuka (`blocked` dilepas, `siap` dipasang). #44 sempat diubah dari `siap` ke `blocked` karena #11 masih terbuka; setelah #11 selesai, #44 dibuka kembali (`siap`).
 - Pemeriksaan sistem gerbang menemukan bahwa aturan "tidak boleh mulai sebelum `siap`" dan "wajib `lulus` sebelum merge" belum dipaksa oleh GitHub. Detail ada di bagian Pemeriksaan sistem gerbang.
 
 ## Progres per anggota
@@ -29,8 +34,13 @@ Laporan ini merangkum pekerjaan sampai 30 November 2026 pukul 12.30 WITA. Semua 
 | #42 Notifikasi berkelompok | [#43](https://github.com/Teslakw/antrean-servis/pull/43) | 28 Nov 22.29 |
 | #47 Layout font besar | commit [ac209d5](https://github.com/Teslakw/antrean-servis/commit/ac209d5) langsung ke `main` | 29 Nov 11.15 |
 | #49 Notifikasi sesuai referensi | [#50](https://github.com/Teslakw/antrean-servis/pull/50) | 29 Nov 11.23 |
+| #11 Nota PDF | [#53](https://github.com/Teslakw/antrean-servis/pull/53) | 30 Nov 13.55 |
+| #54 Rapikan aksi detail dan desain nota | [#55](https://github.com/Teslakw/antrean-servis/pull/55) | 30 Nov |
+| #56 Detail memakai kartu ringkasan | [#57](https://github.com/Teslakw/antrean-servis/pull/57) | 30 Nov |
+| #58 Detail mengalir dan nota thermal | [#59](https://github.com/Teslakw/antrean-servis/pull/59) | 30 Nov |
+| #44 Pisahkan Pengaturan dan Profil | [#60](https://github.com/Teslakw/antrean-servis/pull/60) | 30 Nov |
 
-Tiket terbuka: #11 Nota PDF (`siap`), #44 Pengaturan dan Profil (`blocked`, menunggu #11), #45 Onboarding dan login (`blocked`, ditunda).
+Tiket terbuka: #45 Onboarding dan login (`blocked`, menunggu #13).
 
 ### Mangde (PonMaplee)
 
@@ -42,7 +52,7 @@ Tiket terbuka: #11 Nota PDF (`siap`), #44 Pengaturan dan Profil (`blocked`, menu
 | #9 Integrasi repository nyata | [#41](https://github.com/Teslakw/antrean-servis/pull/41) | 28 Nov 22.17 |
 | #31 Rapikan skema Supabase (bonus) | [#51](https://github.com/Teslakw/antrean-servis/pull/51) | 29 Nov 17.19 |
 
-Semua tiket wajib Mangde selesai. Tiket terbuka: #39 path foto kondisi (`siap`) dan #14 Sinkronisasi API (`siap`). Saran urutan: #39 dulu karena membuka #40 milik Mahesa.
+Semua tiket wajib Mangde selesai. Tiket terbuka: #14 Sinkronisasi API (`siap`). #39 sudah selesai lewat PR #61 dan membuka #40 milik Mahesa.
 
 ### Mahesa (kadekmahesa28)
 
@@ -51,13 +61,13 @@ Semua tiket wajib Mangde selesai. Tiket terbuka: #39 path foto kondisi (`siap`) 
 | #2 Form servis | [#46](https://github.com/Teslakw/antrean-servis/pull/46) | 28 Nov 23.13 |
 | #12 Test tambahan dan uji manual | [#48](https://github.com/Teslakw/antrean-servis/pull/48) | 29 Nov 00.36 |
 
-Tiket terbuka: #13 APK, README, laporan, video (`siap`, tiket wajib terakhir), #10 WhatsApp (`siap`), #40 foto kondisi (`blocked`, menunggu #39). Saran urutan: #13 dulu karena wajib untuk pengumpulan.
+Tiket terbuka: #13 APK, README, laporan, video (`siap`, tiket wajib terakhir), #10 WhatsApp (`siap`), #40 foto kondisi (`siap`, dibuka setelah #39). Saran urutan: #13 dulu karena wajib untuk pengumpulan.
 
 Belum ada commit atau PR baru dari Mangde maupun Mahesa sejak 29 Nov 17.19.
 
 ## Tiket ditutup hari ini
 
-Tidak ada. Semua tiket yang selesai sudah tertutup sebelumnya: #1, #2, #3, #4, #5, #6, #7, #8, #9, #12, #18, #20, #22, #24, #26, #28, #31, #32, #42, #47, #49. Tiket #8 diperiksa khusus karena PR #38 ditutup tanpa merge; commit b4f03fe "kunci transisi status di dalam transaksi" ada di riwayat `main`, jadi status tertutupnya benar.
+Hari ini #11, #39, #44, #54, #56, dan #58 ditutup lewat PR #53, #55, #57, #59, #60, dan #61. Tiket lain yang sudah selesai tertutup sebelumnya: #1, #2, #3, #4, #5, #6, #7, #8, #9, #12, #18, #20, #22, #24, #26, #28, #31, #32, #42, #47, #49. Tiket #8 diperiksa khusus karena PR #38 ditutup tanpa merge; commit b4f03fe "kunci transisi status di dalam transaksi" ada di riwayat `main`, jadi status tertutupnya benar.
 
 ## Tiket yang sekarang `siap`
 
@@ -65,9 +75,8 @@ Tidak ada. Semua tiket yang selesai sudah tertutup sebelumnya: #1, #2, #3, #4, #
 |---|---|---|---|
 | #13 APK, README, laporan, video | Mahesa | `feat/13-apk-readme-laporan-video` | Sudah `siap` sebelumnya |
 | #10 Kabari pelanggan lewat WhatsApp | Mahesa | `feat/10-kabari-pelanggan-lewat-whatsapp` | `blocked` dilepas, `siap` dipasang |
-| #39 Path foto kondisi di database lokal | Mangde | `feat/39-path-foto-kondisi` | Sudah `siap` sebelumnya |
 | #14 Sinkronisasi API | Mangde | `feat/14-sinkronisasi-api` | `blocked` dilepas, `siap` dipasang |
-| #11 Nota PDF | Teslakw | `feat/11-nota-pdf` | Sudah `siap` sebelumnya |
+| #40 Foto kondisi perangkat | Mahesa | `feat/40-foto-kondisi-perangkat` | `blocked` dilepas setelah #39 selesai |
 
 Satu orang tetap satu tiket aktif. Tiket berikutnya diambil setelah PR sebelumnya `lulus` dan di-merge.
 
@@ -75,9 +84,7 @@ Satu orang tetap satu tiket aktif. Tiket berikutnya diambil setelah PR sebelumny
 
 | Tiket | PIC | Alasan |
 |---|---|---|
-| #40 Foto kondisi perangkat | Mahesa | Menunggu #39 (Mangde). #2 sudah selesai |
-| #44 Pisahkan Pengaturan dan Profil | Teslakw | Menunggu #11. Sebelumnya berlabel `siap` padahal #11 masih terbuka, jadi diubah ke `blocked` |
-| #45 Onboarding, login, Google Sign-In | Teslakw | Menunggu #11, #13, #44, dan keputusan pemilik |
+| #45 Onboarding, login, Google Sign-In | Teslakw | Menunggu #13 dan keputusan pemilik |
 
 ## Pemeriksaan sistem gerbang
 
@@ -85,7 +92,7 @@ Satu orang tetap satu tiket aktif. Tiket berikutnya diambil setelah PR sebelumny
 
 - `scripts/check-ticket.ps1` benar secara logika: membaca baris `Tergantung:`, memeriksa semua prasyarat sudah `CLOSED`, menolak tiket berlabel `blocked`, dan menolak tiket tanpa `siap`.
 - Workflow `Review gate` berjalan di setiap PR non-draft. Gate memeriksa `Closes #<nomor>`, tiket masih terbuka, satu label PIC, prasyarat tertutup, file sensitif, area file per PIC, ringkasan, cara menguji, `flutter analyze`, dan `flutter test`, lalu memasang `lulus` atau `revisi`.
-- Semua PR anggota yang di-merge (#36, #37, #41, #46, #48, #51) mendapat komentar gate LULUS dan label `lulus` sebelum merge.
+- Semua PR yang di-merge (#36, #37, #41, #46, #48, #51, #53, #55, #57, #59, #60, #61) mendapat komentar gate LULUS dan label `lulus` sebelum merge.
 - Tidak ada tiket yang dimulai sebelum prasyaratnya tertutup. Contoh: #51 (#31) dibuka 29 Nov 15.17, setelah #9 ditutup 28 Nov 22.17.
 
 ### Yang belum dipaksa
@@ -118,7 +125,7 @@ Laporan ini tidak mengubah workflow atau kode. Semua rekomendasi di atas menungg
 ## Langkah berikutnya
 
 1. Mahesa: kerjakan #13 (tiket wajib terakhir), lalu #10.
-2. Mangde: kerjakan #39, lalu #14. Setelah #39 di-merge, pemilik melepas `blocked` di #40.
-3. Teslakw: kerjakan #11. Setelah #11 di-merge, lepas `blocked` di #44.
+2. Mangde: kerjakan #14. #39 sudah selesai dan #40 sudah dibuka untuk Mahesa.
+3. Teslakw: tidak ada tiket siap berikutnya; #45 menunggu #13 dan keputusan pemilik.
 4. Pemilik memutuskan rekomendasi gerbang, terutama ruleset `main` dan pemeriksaan label `siap` di gate.
 5. Perbarui `docs/BACKLOG.md` dan issue #30 setiap kali ada tiket selesai.

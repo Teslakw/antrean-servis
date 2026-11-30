@@ -145,7 +145,9 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 **Notifikasi.** Feed aktivitas, bukan daftar kartu. Judul layar di tengah. Dikelompokkan Hari ini, Kemarin, lalu tanggal lengkap. Baris ringkas: ikon status kecil, judul aktivitas, nama pelanggan · perangkat, dan jam di kanan, dengan garis pemisah tipis. Tanpa foto profil atau thumbnail besar. Setiap baris membuka detail. Bunyi sistem dan haptic sekali saat ada event baru selama aplikasi aktif; bukan push notification latar belakang. Keadaan kosong menjelaskan belum ada notifikasi.
 
-**Profil.** Halaman penuh berisi logo, nama Brave Service, versi, penyimpanan lokal, dan sumber foto. Dibuka dari ikon profil di dock.
+**Pengaturan.** Halaman penuh dari gear Beranda: toggle suara/getar, reset data lokal dengan dua konfirmasi, versi, penyimpanan, dan kredit foto.
+
+**Profil.** Halaman penuh dari ikon profil di dock. Menampilkan keadaan tamu yang jelas sebelum akun tersedia; tidak ada tombol login palsu.
 
 **Cari.** Halaman penuh dengan field pencarian autofocus, hasil nama atau nomor antrean, dan keadaan kosong. Dibuka dari ikon Cari di dock.
 
@@ -153,7 +155,7 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 **Form.** Field putih dengan label, pemilih jenis perangkat berupa dua tombol segmen, date picker, tombol simpan pil merah penuh di bawah.
 
-**Detail.** Hero foto kondisi setinggi 304 px dengan tombol kembali melayang dan pil "Foto kondisi". Di bawahnya satu sheet putih tanpa kartu: kode besar, status, pelanggan, keluhan, perangkat, biaya, dan timeline riwayat. Bilah aksi bawah berisi satu tombol status. Tombol WhatsApp dan nota memakai gaya sekunder.
+**Detail.** Foto kondisi dalam kartu membulat dengan tombol kembali melayang dan pil "Foto kondisi". Isi mengalir di halaman putih tanpa kartu per bagian: kode, status, nama pelanggan, chip perangkat/tanggal, harga final dengan estimasi dicoret bila ada, keluhan, dan timeline riwayat. Bilah aksi bawah berisi satu tombol status; tombol nota memakai gaya sekunder di dekat harga.
 
 ## Keadaan
 

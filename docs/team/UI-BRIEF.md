@@ -8,7 +8,7 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 
 ![Detail servis Brave Service](screenshots/detail.png)
 
-- Detail memakai foto kondisi besar dan satu sheet putih tanpa kartu. Jangan mengembalikan kartu-kartu terpisah.
+- Detail memakai foto kondisi sebagai kartu membulat, lalu isi mengalir di halaman putih tanpa kartu per bagian. Judul pelanggan, chip perangkat/tanggal, serta harga tampil di atas; keluhan dan riwayat mengikuti.
 
 ## Wajib diikuti
 
@@ -19,7 +19,9 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 - Navigasi bawah: satu bar kaca terang dengan lekuk tengah, empat ikon outline (Beranda, Antrean, Cari, Profil), dan plus hitam di tengah dengan shine monokrom.
 - Splash: logo launcher di tengah, latar canvas, animasi scale dan ring halus sekitar 2,4 detik, lalu teks muncul. Logo sudah terlihat sejak frame pertama; jangan fade dari transparan supaya tidak berkedip. Ketuk di mana saja untuk lewati.
 - Beranda memakai hero foto workshop, kartu antrean SRV-xxx dengan label "Ringkasan hari ini", chip kategori dengan ikon perangkat, banner foto perhatian, dan carousel maksimal lima kartu servis.
-- Notifikasi, Profil, dan Cari adalah halaman penuh, bukan bottom sheet.
+- Notifikasi, Pengaturan, Profil, dan Cari adalah halaman penuh, bukan bottom sheet.
+- Gear Beranda membuka Pengaturan: toggle suara/getar, reset data lokal dengan dua konfirmasi, versi, penyimpanan, dan kredit foto.
+- Profil dari navigasi bawah menampilkan keadaan tamu yang jujur sebelum akun tersedia; tidak ada tombol login palsu.
 - Notifikasi adalah feed aktivitas berkelompok Hari ini/Kemarin/tanggal lengkap, memakai ikon status kecil dan garis pemisah tipis, bukan foto profil atau thumbnail besar. Bunyi hanya saat event baru muncul selama aplikasi aktif.
 - Cari memakai field autofocus dan ikon cari garis tipis.
 - Foto hanya dari `assets/images/`. Pakai warna asli dengan saturasi sedikit diturunkan, bukan grayscale. Jangan menambah foto pelanggan asli.

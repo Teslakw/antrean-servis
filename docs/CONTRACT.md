@@ -17,6 +17,7 @@ Input dari form. Tidak punya `id` dan `queueCode` karena keduanya dibuat saat pe
 | `complaint` | `String` | ya | 1 sampai 500 karakter |
 | `note` | `String?` | tidak | Catatan internal |
 | `estimatedCost` | `int?` | tidak | Rupiah, tidak negatif |
+| `photoPath` | `String?` | tidak | Path file foto kondisi perangkat |
 | `dateIn` | `DateTime?` | tidak | Null berarti hari ini |
 
 ### `Service`
@@ -34,6 +35,7 @@ Input dari form. Tidak punya `id` dan `queueCode` karena keduanya dibuat saat pe
 | `note` | `String?` | |
 | `estimatedCost` | `int?` | |
 | `finalCost` | `int?` | Wajib saat `selesai` |
+| `photoPath` | `String?` | Path foto kondisi, null bila belum ada |
 | `status` | `ServiceStatus` | |
 | `dateIn` | `DateTime` | |
 | `dateDone` | `DateTime?` | |
@@ -108,9 +110,11 @@ Future<void> close();
 ```
 
 - `path` null berarti file `antrean_servis.db` di lokasi bawaan platform.
-- Versi database 1. `onConfigure` menyalakan `PRAGMA foreign_keys = ON`.
-- `onCreate` membuat `services`, `status_history`, `app_meta`, semua indeks di
-  `docs/DATA-MODEL.md`, dan baris `last_queue_seq = 0`.
+- Versi database 2. `onConfigure` menyalakan `PRAGMA foreign_keys = ON`.
+- `onCreate` membuat `services` (termasuk `photo_path`), `status_history`,
+  `app_meta`, semua indeks di `docs/DATA-MODEL.md`, dan baris
+  `last_queue_seq = 0`.
+- `onUpgrade` dari versi 1 menambah `services.photo_path` tanpa menghapus data.
 - `close` menutup koneksi dan mengosongkan cache, jadi `database` berikutnya
   membuka file lagi.
 
@@ -131,6 +135,7 @@ Future<int> updateQueueCounter(DatabaseExecutor db);
 - `findHistory` mengurutkan `changed_at ASC, id ASC`.
 - `insert` berjalan dalam satu transaksi: `updateQueueCounter`, insert servis,
   lalu insert riwayat pertama. Gagal di tengah berarti nomor tidak terpakai.
+  `photoPath` dari draft disimpan ke `photo_path` apa adanya.
 - `updateQueueCounter` membaca `last_queue_seq`, menaikkannya satu, dan
   mengembalikan nilai baru. Dipanggil dengan `Transaction` dari pemanggil.
 - `updateStatus` menulis `status`, `final_cost`, `date_done`, `date_taken`,
@@ -150,7 +155,10 @@ Future<int> updateQueueCounter(DatabaseExecutor db);
 enum LoadState { idle, loading, ready, error }
 
 class ServiceProvider extends ChangeNotifier {
-  ServiceProvider(ServiceRepository repository);
+  ServiceProvider(
+    ServiceRepository repository, {
+    Future<void> Function()? resetData,
+  });
 
   LoadState get state;
   String? get errorMessage;
@@ -169,6 +177,7 @@ class ServiceProvider extends ChangeNotifier {
   Future<Service> create(ServiceDraft draft);
   Future<void> advanceStatus(int id, {int? finalCost});
   Future<List<StatusHistory>> historyFor(int serviceId);
+  Future<void> resetLocalData();   // memanggil callback reset dari main
 
   void setQuery(String value);
   void setFilter(ServiceStatus? value);

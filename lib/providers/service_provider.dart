@@ -15,9 +15,13 @@ enum LoadState { idle, loading, ready, error }
 /// sekitar 2.000 baris ini cukup cepat; kalau melewatinya, pindahkan filter
 /// ke query database dan perbarui docs/CONTRACT.md.
 class ServiceProvider extends ChangeNotifier {
-  ServiceProvider(this._repository);
+  ServiceProvider(
+    this._repository, {
+    Future<void> Function()? resetData,
+  }) : _resetData = resetData;
 
   final ServiceRepository _repository;
+  final Future<void> Function()? _resetData;
 
   LoadState _state = LoadState.idle;
   String? _errorMessage;
@@ -129,6 +133,18 @@ class ServiceProvider extends ChangeNotifier {
 
   Future<List<StatusHistory>> historyFor(int serviceId) =>
       _repository.historyFor(serviceId);
+
+  /// Menghapus penyimpanan lokal lewat callback yang disiapkan `main.dart`.
+  /// Provider tidak membuka database sendiri.
+  Future<void> resetLocalData() async {
+    await _resetData?.call();
+    _all = const [];
+    _query = '';
+    _filter = null;
+    _errorMessage = null;
+    _state = LoadState.ready;
+    notifyListeners();
+  }
 
   void setQuery(String value) {
     if (_query == value) return;

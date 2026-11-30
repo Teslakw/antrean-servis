@@ -52,6 +52,7 @@ class ServiceDao {
         complaint: draft.complaint.trim(),
         note: draft.note?.trim(),
         estimatedCost: draft.estimatedCost,
+        photoPath: draft.photoPath,
         status: ServiceStatus.diterima,
         dateIn: draft.dateIn ?? now,
         createdAt: now,
