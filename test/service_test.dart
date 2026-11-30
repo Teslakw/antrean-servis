@@ -97,5 +97,31 @@ void main() {
 
       expect(restored.photoPath, isNull);
     });
+
+    test('field sinkron ikut tersimpan dan terbaca kembali', () {
+      final syncedAt = DateTime(2026, 11, 30, 11, 5);
+      final service = buildService().copyWith(
+        remoteId: '0f8fad5b-d9cb-469f-a165-70867728950e',
+        syncedAt: syncedAt,
+        isDirty: false,
+      );
+      final restored = Service.fromMap(service.toMap());
+
+      expect(restored.remoteId, '0f8fad5b-d9cb-469f-a165-70867728950e');
+      expect(restored.syncedAt, syncedAt);
+      expect(restored.isDirty, isFalse);
+    });
+
+    test('baris lama tanpa kolom sinkron dianggap dirty', () {
+      final map = buildService().toMap()
+        ..remove('remote_id')
+        ..remove('synced_at')
+        ..remove('is_dirty');
+      final restored = Service.fromMap(map);
+
+      expect(restored.remoteId, isNull);
+      expect(restored.syncedAt, isNull);
+      expect(restored.isDirty, isTrue);
+    });
   });
 }

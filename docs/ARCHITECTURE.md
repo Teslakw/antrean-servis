@@ -96,7 +96,7 @@ Jumlah data realistis untuk satu konter adalah ratusan sampai beberapa ribu bari
 - `main.dart` menginisialisasi Supabase hanya bila dua nilai itu tersedia.
 - Skema remote ada di `supabase/migrations/`. RLS hanya mengizinkan role `authenticated`.
 - Belum ada `SupabaseServiceRepository`, layar login, atau sinkronisasi.
-- Rencana sinkronisasi: local-first, tambah `remote_id`, `synced_at`, `is_dirty`, lalu dorong dan tarik data. Detail ada di `docs/SUPABASE.md`.
+- Rencana sinkronisasi: local-first. Kolom `remote_id`, `synced_at`, dan `is_dirty` sudah ada di database versi 3 (#14); `SyncService`, repository remote, dan layar login belum.
 
 ## Batasan
 

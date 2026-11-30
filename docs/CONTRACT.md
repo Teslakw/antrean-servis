@@ -36,6 +36,9 @@ Input dari form. Tidak punya `id` dan `queueCode` karena keduanya dibuat saat pe
 | `estimatedCost` | `int?` | |
 | `finalCost` | `int?` | Wajib saat `selesai` |
 | `photoPath` | `String?` | Path foto kondisi, null bila belum ada |
+| `remoteId` | `String?` | UUID v4 untuk pencocokan dengan Supabase |
+| `syncedAt` | `DateTime?` | Sinkron terakhir, null bila belum pernah |
+| `isDirty` | `bool` | Ada perubahan lokal yang belum didorong |
 | `status` | `ServiceStatus` | |
 | `dateIn` | `DateTime` | |
 | `dateDone` | `DateTime?` | |
@@ -110,11 +113,13 @@ Future<void> close();
 ```
 
 - `path` null berarti file `antrean_servis.db` di lokasi bawaan platform.
-- Versi database 2. `onConfigure` menyalakan `PRAGMA foreign_keys = ON`.
-- `onCreate` membuat `services` (termasuk `photo_path`), `status_history`,
-  `app_meta`, semua indeks di `docs/DATA-MODEL.md`, dan baris
+- Versi database 3. `onConfigure` menyalakan `PRAGMA foreign_keys = ON`.
+- `onCreate` membuat `services` (termasuk `photo_path` dan kolom sinkron),
+  `status_history`, `app_meta`, semua indeks di `docs/DATA-MODEL.md`, dan baris
   `last_queue_seq = 0`.
-- `onUpgrade` dari versi 1 menambah `services.photo_path` tanpa menghapus data.
+- `onUpgrade` dari versi 1 menambah `services.photo_path`; dari versi 1 atau 2
+  menambah `remote_id`, `synced_at`, `is_dirty`, dan indeks unik parsialnya.
+  Tidak ada data yang dihapus.
 - `close` menutup koneksi dan mengosongkan cache, jadi `database` berikutnya
   membuka file lagi.
 
@@ -135,12 +140,14 @@ Future<int> updateQueueCounter(DatabaseExecutor db);
 - `findHistory` mengurutkan `changed_at ASC, id ASC`.
 - `insert` berjalan dalam satu transaksi: `updateQueueCounter`, insert servis,
   lalu insert riwayat pertama. Gagal di tengah berarti nomor tidak terpakai.
-  `photoPath` dari draft disimpan ke `photo_path` apa adanya.
+  `photoPath` dari draft disimpan ke `photo_path` apa adanya. `remoteId` dibuat
+  dengan `newRemoteId()` (UUID v4), `is_dirty` bernilai 1, `synced_at` null.
 - `updateQueueCounter` membaca `last_queue_seq`, menaikkannya satu, dan
   mengembalikan nilai baru. Dipanggil dengan `Transaction` dari pemanggil.
 - `updateStatus` menulis `status`, `final_cost`, `date_done`, `date_taken`,
-  `updated_at`, dan satu baris riwayat dalam satu transaksi. Argumen yang null
-  mempertahankan nilai kolom sebelumnya. Melempar `StateError` bila id tidak ada.
+  `updated_at`, `is_dirty = 1`, dan satu baris riwayat dalam satu transaksi.
+  Argumen yang null mempertahankan nilai kolom sebelumnya. Melempar `StateError`
+  bila id tidak ada.
 - `updateStatus` membaca ulang status di dalam transaksi dan menolak dengan
   `StateError` bila `current.status.next != toStatus`. Ini pengaman integritas:
   dua aksi yang membaca status lama tidak bisa menulis riwayat ganda. Aturan

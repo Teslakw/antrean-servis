@@ -9,8 +9,9 @@ import 'package:path/path.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 final DateTime _now = DateTime(2026, 11, 28, 10);
+const String _legacyPhotoPath = '/data/user/0/id.app/files/foto/srv-001.jpg';
 
-/// Skema versi 1 apa adanya, sebelum kolom `photo_path` ditambahkan di #39.
+/// Skema versi 1 apa adanya, sebelum kolom `photo_path` dan kolom sinkron.
 const List<String> _schemaV1 = [
   '''
   CREATE TABLE services (
@@ -54,17 +55,23 @@ const List<String> _schemaV1 = [
   ''',
 ];
 
-/// Membuat file database persis seperti yang ditulis aplikasi versi 1,
+/// Membuat file database seperti yang ditulis aplikasi versi [version],
 /// lengkap dengan satu servis dan penghitung antreannya.
-Future<void> createV1Database(String path) async {
+Future<void> createLegacyDatabase(
+  String path, {
+  required int version,
+}) async {
   final db = await databaseFactory.openDatabase(
     path,
     options: OpenDatabaseOptions(
-      version: 1,
+      version: version,
       onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: (db, _) async {
         for (final sql in _schemaV1) {
           await db.execute(sql);
+        }
+        if (version >= 2) {
+          await db.execute('ALTER TABLE services ADD COLUMN photo_path TEXT');
         }
         await db.insert('app_meta', {
           'key': 'last_queue_seq',
@@ -78,6 +85,7 @@ Future<void> createV1Database(String path) async {
           'device_type': 'hp',
           'brand': 'Samsung',
           'complaint': 'Layar retak',
+          if (version >= 2) 'photo_path': _legacyPhotoPath,
           'status': 'diterima',
           'date_in': _now.millisecondsSinceEpoch,
           'created_at': _now.millisecondsSinceEpoch,
@@ -100,33 +108,39 @@ void main() {
     databaseFactory = databaseFactoryFfi;
   });
 
-  test('database baru langsung versi 2 dan punya kolom photo_path', () async {
+  test('database baru langsung versi 3 dengan kolom foto dan sinkron',
+      () async {
     final database = AppDatabase(path: inMemoryDatabasePath);
     try {
       final db = await database.database;
-      expect(await db.getVersion(), 2);
-      final columns = await db.rawQuery('PRAGMA table_info(services)');
-      expect(columns.map((column) => column['name']), contains('photo_path'));
+      expect(await db.getVersion(), 3);
+      final columns = (await db.rawQuery('PRAGMA table_info(services)'))
+          .map((column) => column['name']);
+      expect(
+        columns,
+        containsAll(['photo_path', 'remote_id', 'synced_at', 'is_dirty']),
+      );
     } finally {
       await database.close();
     }
   });
 
-  test('database versi 1 naik ke versi 2 tanpa kehilangan data', () async {
+  test('database versi 1 naik ke versi 3 tanpa kehilangan data', () async {
     final dir = await Directory.systemTemp.createTemp('antrean_migrasi_');
     final path = join(dir.path, 'v1.db');
     try {
-      await createV1Database(path);
+      await createLegacyDatabase(path, version: 1);
 
       final database = AppDatabase(path: path);
       try {
         final db = await database.database;
-        expect(await db.getVersion(), 2);
+        expect(await db.getVersion(), 3);
 
-        final columns = await db.rawQuery('PRAGMA table_info(services)');
+        final columns = (await db.rawQuery('PRAGMA table_info(services)'))
+            .map((column) => column['name']);
         expect(
-          columns.map((column) => column['name']),
-          contains('photo_path'),
+          columns,
+          containsAll(['photo_path', 'remote_id', 'synced_at', 'is_dirty']),
         );
 
         final dao = ServiceDao(database);
@@ -137,6 +151,9 @@ void main() {
         expect(rows.single.status, ServiceStatus.diterima);
         expect(rows.single.dateIn, _now);
         expect(rows.single.photoPath, isNull);
+        expect(rows.single.remoteId, isNull);
+        expect(rows.single.syncedAt, isNull);
+        expect(rows.single.isDirty, isTrue);
 
         const photoPath = '/data/user/0/id.app/files/foto/srv-002.jpg';
         final inserted = await dao.insert(const ServiceDraft(
@@ -149,6 +166,31 @@ void main() {
         ));
         expect(inserted.queueCode, 'SRV-002');
         expect(inserted.photoPath, photoPath);
+        expect(inserted.remoteId, isNotNull);
+      } finally {
+        await database.close();
+      }
+    } finally {
+      await dir.delete(recursive: true);
+    }
+  });
+
+  test('database versi 2 naik ke versi 3 tanpa menghapus photo_path', () async {
+    final dir = await Directory.systemTemp.createTemp('antrean_migrasi_');
+    final path = join(dir.path, 'v2.db');
+    try {
+      await createLegacyDatabase(path, version: 2);
+
+      final database = AppDatabase(path: path);
+      try {
+        final db = await database.database;
+        expect(await db.getVersion(), 3);
+
+        final rows = await ServiceDao(database).findAll();
+        expect(rows.single.photoPath, _legacyPhotoPath);
+        expect(rows.single.remoteId, isNull);
+        expect(rows.single.syncedAt, isNull);
+        expect(rows.single.isDirty, isTrue);
       } finally {
         await database.close();
       }

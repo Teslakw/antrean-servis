@@ -5,6 +5,7 @@ import '../models/enums.dart';
 import '../models/service.dart';
 import '../models/status_history.dart';
 import 'app_database.dart';
+import 'remote_id.dart';
 
 /// Akses baris untuk `services`, `status_history`, dan `app_meta`.
 ///
@@ -53,6 +54,7 @@ class ServiceDao {
         note: draft.note?.trim(),
         estimatedCost: draft.estimatedCost,
         photoPath: draft.photoPath,
+        remoteId: newRemoteId(),
         status: ServiceStatus.diterima,
         dateIn: draft.dateIn ?? now,
         createdAt: now,
@@ -120,6 +122,7 @@ class ServiceDao {
           'date_done': (dateDone ?? current.dateDone)?.millisecondsSinceEpoch,
           'date_taken':
               (dateTaken ?? current.dateTaken)?.millisecondsSinceEpoch,
+          'is_dirty': 1,
           'updated_at': now.millisecondsSinceEpoch,
         },
         where: 'id = ?',
