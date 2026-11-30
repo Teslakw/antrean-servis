@@ -9,7 +9,7 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
-Hasil 30 November 2026: `flutter test` 146 lulus. `flutter analyze` bersih di Flutter 3.47.5.
+Hasil 30 November 2026: `flutter test` 153 lulus. `flutter analyze` bersih di Flutter 3.47.5.
 
 ## Test otomatis yang sudah ada
 

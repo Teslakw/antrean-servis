@@ -15,11 +15,11 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 7 | Provider dengan sqflite | Mangde | 2 | 6 | selesai (#37) | MVP |
 | 8 | Aturan status dan riwayat di sqflite | Mangde | 2 | 6 | selesai (commit b4f03fe) | MVP |
 | 9 | Integrasi repository nyata | Mangde | 4 | 5, 7, 8 | selesai (#41) | MVP |
-| 10 | Kabari pelanggan lewat WhatsApp | Mahesa | 3 | 5 | siap | Bonus |
+| 10 | Kabari pelanggan lewat WhatsApp | Mahesa | 3 | 5 | selesai (#62) | Bonus |
 | 11 | Nota PDF | Teslakw | 3 | 5, 7 | selesai (#53) | Bonus |
 | 12 | Test tambahan dan uji manual | Mahesa | 4 | 7, 8 | selesai (#48) | MVP |
 | 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12, 47 | siap | MVP |
-| 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | siap; setup Supabase (#28) dan perapian skema (#31) selesai | Bonus |
+| 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | selesai (#63) | Bonus |
 | 28 | Setup awal Supabase | Teslakw | 4 | - | selesai | Bonus |
 | 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 7, 8 | selesai (#51) | Bonus |
 | 32 | Rapikan ringkasan hari ini dan daftar terbaru di Beranda | Teslakw | 3 | - | selesai | MVP |

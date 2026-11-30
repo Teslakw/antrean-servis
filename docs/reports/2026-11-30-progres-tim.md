@@ -11,6 +11,8 @@ Laporan ini merangkum pekerjaan sampai 30 November 2026 pukul 14.00 WITA. Semua 
 - Revisi #58 selesai lewat PR #59: detail mengalir tanpa kartu per bagian dan nota diubah menjadi slip thermal 80 mm, bukan A4.
 - #44 selesai lewat PR #60: gear membuka Pengaturan, Profil menjadi keadaan tamu, dan reset data lokal memakai dua konfirmasi.
 - #39 selesai lewat PR #61: `photoPath` tersimpan di database lokal lewat migrasi versi 2. #40 sekarang dibuka (`siap`).
+- #10 selesai lewat PR #62: tombol WhatsApp, pesan siap kirim, dan fallback salin.
+- #14 selesai lewat PR #63: database v3, auth email, SyncService, dan layar sinkronisasi; entry Pengaturan dan auto-sync ditambahkan setelah merge.
 - Hari ini #10 dan #14 dibuka (`blocked` dilepas, `siap` dipasang). #44 sempat diubah dari `siap` ke `blocked` karena #11 masih terbuka; setelah #11 selesai, #44 dibuka kembali (`siap`).
 - Pemeriksaan sistem gerbang menemukan bahwa aturan "tidak boleh mulai sebelum `siap`" dan "wajib `lulus` sebelum merge" belum dipaksa oleh GitHub. Detail ada di bagian Pemeriksaan sistem gerbang.
 
@@ -51,8 +53,10 @@ Tiket terbuka: #45 Onboarding dan login (`blocked`, menunggu #13).
 | #8 Aturan status dan riwayat | [#38](https://github.com/Teslakw/antrean-servis/pull/38) ditutup tanpa merge; commit [b4f03fe](https://github.com/Teslakw/antrean-servis/commit/b4f03fe) masuk `main` langsung | 28 Nov, sebelum 21.17 |
 | #9 Integrasi repository nyata | [#41](https://github.com/Teslakw/antrean-servis/pull/41) | 28 Nov 22.17 |
 | #31 Rapikan skema Supabase (bonus) | [#51](https://github.com/Teslakw/antrean-servis/pull/51) | 29 Nov 17.19 |
+| #39 Path foto kondisi | [#61](https://github.com/Teslakw/antrean-servis/pull/61) | 30 Nov |
+| #14 Sinkronisasi API | [#63](https://github.com/Teslakw/antrean-servis/pull/63) | 30 Nov |
 
-Semua tiket wajib Mangde selesai. Tiket terbuka: #14 Sinkronisasi API (`siap`). #39 sudah selesai lewat PR #61 dan membuka #40 milik Mahesa.
+Semua tiket Mangde selesai. #39 membuka #40 untuk Mahesa; #14 menutup pekerjaan backend/sinkronisasi.
 
 ### Mahesa (kadekmahesa28)
 
@@ -60,22 +64,19 @@ Semua tiket wajib Mangde selesai. Tiket terbuka: #14 Sinkronisasi API (`siap`). 
 |---|---|---|
 | #2 Form servis | [#46](https://github.com/Teslakw/antrean-servis/pull/46) | 28 Nov 23.13 |
 | #12 Test tambahan dan uji manual | [#48](https://github.com/Teslakw/antrean-servis/pull/48) | 29 Nov 00.36 |
+| #10 Kabari pelanggan lewat WhatsApp | [#62](https://github.com/Teslakw/antrean-servis/pull/62) | 30 Nov |
 
-Tiket terbuka: #13 APK, README, laporan, video (`siap`, tiket wajib terakhir), #10 WhatsApp (`siap`), #40 foto kondisi (`siap`, dibuka setelah #39). Saran urutan: #13 dulu karena wajib untuk pengumpulan.
-
-Belum ada commit atau PR baru dari Mangde maupun Mahesa sejak 29 Nov 17.19.
+Tiket terbuka: #13 APK, README, laporan, video (`siap`, tiket wajib terakhir), #40 foto kondisi (`siap`, dibuka setelah #39). Saran urutan: #13 dulu karena wajib untuk pengumpulan.
 
 ## Tiket ditutup hari ini
 
-Hari ini #11, #39, #44, #54, #56, dan #58 ditutup lewat PR #53, #55, #57, #59, #60, dan #61. Tiket lain yang sudah selesai tertutup sebelumnya: #1, #2, #3, #4, #5, #6, #7, #8, #9, #12, #18, #20, #22, #24, #26, #28, #31, #32, #42, #47, #49. Tiket #8 diperiksa khusus karena PR #38 ditutup tanpa merge; commit b4f03fe "kunci transisi status di dalam transaksi" ada di riwayat `main`, jadi status tertutupnya benar.
+Hari ini #10, #11, #14, #39, #44, #54, #56, dan #58 ditutup lewat PR #53, #55, #57, #59, #60, #61, #62, dan #63. Tiket lain yang sudah selesai tertutup sebelumnya: #1, #2, #3, #4, #5, #6, #7, #8, #9, #12, #18, #20, #22, #24, #26, #28, #31, #32, #42, #47, #49. Tiket #8 diperiksa khusus karena PR #38 ditutup tanpa merge; commit b4f03fe "kunci transisi status di dalam transaksi" ada di riwayat `main`, jadi status tertutupnya benar.
 
 ## Tiket yang sekarang `siap`
 
 | Tiket | PIC | Branch | Perubahan hari ini |
 |---|---|---|---|
 | #13 APK, README, laporan, video | Mahesa | `feat/13-apk-readme-laporan-video` | Sudah `siap` sebelumnya |
-| #10 Kabari pelanggan lewat WhatsApp | Mahesa | `feat/10-kabari-pelanggan-lewat-whatsapp` | `blocked` dilepas, `siap` dipasang |
-| #14 Sinkronisasi API | Mangde | `feat/14-sinkronisasi-api` | `blocked` dilepas, `siap` dipasang |
 | #40 Foto kondisi perangkat | Mahesa | `feat/40-foto-kondisi-perangkat` | `blocked` dilepas setelah #39 selesai |
 
 Satu orang tetap satu tiket aktif. Tiket berikutnya diambil setelah PR sebelumnya `lulus` dan di-merge.
@@ -92,7 +93,7 @@ Satu orang tetap satu tiket aktif. Tiket berikutnya diambil setelah PR sebelumny
 
 - `scripts/check-ticket.ps1` benar secara logika: membaca baris `Tergantung:`, memeriksa semua prasyarat sudah `CLOSED`, menolak tiket berlabel `blocked`, dan menolak tiket tanpa `siap`.
 - Workflow `Review gate` berjalan di setiap PR non-draft. Gate memeriksa `Closes #<nomor>`, tiket masih terbuka, satu label PIC, prasyarat tertutup, file sensitif, area file per PIC, ringkasan, cara menguji, `flutter analyze`, dan `flutter test`, lalu memasang `lulus` atau `revisi`.
-- Semua PR yang di-merge (#36, #37, #41, #46, #48, #51, #53, #55, #57, #59, #60, #61) mendapat komentar gate LULUS dan label `lulus` sebelum merge.
+- Semua PR yang di-merge (#36, #37, #41, #46, #48, #51, #53, #55, #57, #59, #60, #61, #62, #63) mendapat komentar gate LULUS dan label `lulus` sebelum merge.
 - Tidak ada tiket yang dimulai sebelum prasyaratnya tertutup. Contoh: #51 (#31) dibuka 29 Nov 15.17, setelah #9 ditutup 28 Nov 22.17.
 
 ### Yang belum dipaksa
@@ -124,8 +125,8 @@ Laporan ini tidak mengubah workflow atau kode. Semua rekomendasi di atas menungg
 
 ## Langkah berikutnya
 
-1. Mahesa: kerjakan #13 (tiket wajib terakhir), lalu #10.
-2. Mangde: kerjakan #14. #39 sudah selesai dan #40 sudah dibuka untuk Mahesa.
+1. Mahesa: kerjakan #13 (tiket wajib terakhir), lalu #40.
+2. Mangde: semua tiket selesai.
 3. Teslakw: tidak ada tiket siap berikutnya; #45 menunggu #13 dan keputusan pemilik.
 4. Pemilik memutuskan rekomendasi gerbang, terutama ruleset `main` dan pemeriksaan label `siap` di gate.
 5. Perbarui `docs/BACKLOG.md` dan issue #30 setiap kali ada tiket selesai.

@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../core/app_theme.dart';
 import '../core/settings_store.dart';
 import '../providers/service_provider.dart';
+import 'sync_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -113,6 +114,29 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     subtitle: const Text('Getar saat ada aktivitas baru'),
                   ),
                 ],
+              ),
+            ),
+          ),
+          const SizedBox(height: 22),
+          const _SectionLabel('SINKRONISASI'),
+          Container(
+            decoration: const BoxDecoration(
+              color: surface,
+              borderRadius: BorderRadius.all(Radius.circular(22)),
+              boxShadow: cardShadows,
+            ),
+            child: Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                leading: const Icon(Icons.cloud_sync_outlined, color: muted),
+                title: const Text('Sinkronisasi perangkat'),
+                subtitle: const Text('Masuk dan samakan antrean dengan Supabase'),
+                trailing: const Icon(Icons.chevron_right_rounded, color: muted),
+                onTap: () {
+                  Navigator.of(context).push<void>(
+                    MaterialPageRoute(builder: (_) => const SyncScreen()),
+                  );
+                },
               ),
             ),
           ),

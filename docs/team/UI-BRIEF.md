@@ -20,7 +20,7 @@ Status: disetujui 27 November 2026. Ini baseline tampilan. Jangan mendesain ulan
 - Splash: logo launcher di tengah, latar canvas, animasi scale dan ring halus sekitar 2,4 detik, lalu teks muncul. Logo sudah terlihat sejak frame pertama; jangan fade dari transparan supaya tidak berkedip. Ketuk di mana saja untuk lewati.
 - Beranda memakai hero foto workshop, kartu antrean SRV-xxx dengan label "Ringkasan hari ini", chip kategori dengan ikon perangkat, banner foto perhatian, dan carousel maksimal lima kartu servis.
 - Notifikasi, Pengaturan, Profil, dan Cari adalah halaman penuh, bukan bottom sheet.
-- Gear Beranda membuka Pengaturan: toggle suara/getar, reset data lokal dengan dua konfirmasi, versi, penyimpanan, dan kredit foto.
+- Gear Beranda membuka Pengaturan: toggle suara/getar, pintu Sinkronisasi perangkat, reset data lokal dengan dua konfirmasi, versi, penyimpanan, dan kredit foto.
 - Profil dari navigasi bawah menampilkan keadaan tamu yang jujur sebelum akun tersedia; tidak ada tombol login palsu.
 - Notifikasi adalah feed aktivitas berkelompok Hari ini/Kemarin/tanggal lengkap, memakai ikon status kecil dan garis pemisah tipis, bukan foto profil atau thumbnail besar. Bunyi hanya saat event baru muncul selama aplikasi aktif.
 - Cari memakai field autofocus dan ikon cari garis tipis.
