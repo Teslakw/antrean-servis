@@ -15,8 +15,10 @@ void main() {
   Future<ServiceProvider> pumpDetail(
     WidgetTester tester, {
     required int serviceId,
+    Size size = const Size(420, 1000),
+    double textScale = 1,
   }) async {
-    tester.view.physicalSize = const Size(420, 1000);
+    tester.view.physicalSize = size;
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -28,6 +30,12 @@ void main() {
       ChangeNotifierProvider.value(
         value: provider,
         child: MaterialApp(
+          builder: (context, child) => MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: TextScaler.linear(textScale),
+            ),
+            child: child!,
+          ),
           home: ServiceDetailScreen(serviceId: serviceId),
         ),
       ),
@@ -103,6 +111,24 @@ void main() {
     await pumpDetail(tester, serviceId: 5);
     expect(find.text('Bagikan nota'), findsOneWidget);
     expect(find.textContaining('Ubah ke'), findsNothing);
+  });
+
+  testWidgets('detail tidak overflow di lebar 360 dan skala font 1,3',
+      (tester) async {
+    await pumpDetail(
+      tester,
+      serviceId: 4,
+      size: const Size(360, 800),
+      textScale: 1.3,
+    );
+
+    expect(find.text('Bagikan nota'), findsOneWidget);
+    expect(find.text('Ubah ke Diambil'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+
+    await tester.drag(find.byType(CustomScrollView), const Offset(0, -900));
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('Diambil memakai konfirmasi dan tidak menyisakan tombol',
