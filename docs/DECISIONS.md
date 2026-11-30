@@ -73,3 +73,19 @@ Catatan keputusan yang sudah diambil, alasannya, dan akibatnya. Format ringkas, 
 **Keputusan:** memakai Supabase untuk backend. Tahap ini hanya setup awal: skema, RLS, auth, dan config. Aplikasi tetap local-first dengan sqflite. Sinkronisasi belum dikerjakan.
 
 **Akibat:** perlu layar login dan repository remote di tahap berikutnya. Anon key aman dipakai hanya jika RLS aktif. Data pelanggan tetap bisa dibaca offline dari sqflite.
+
+## ADR-010: Login email minimal untuk sinkronisasi
+
+**Konteks:** RLS Supabase hanya mengizinkan `authenticated`; sinkronisasi tidak bisa diuji tanpa sesi login. Google dan onboarding belum diputuskan.
+
+**Keputusan:** #14 memakai login email minimal untuk 2 sampai 3 perangkat konter. Google Sign-In, onboarding, dan pengelolaan akun tetap di #45.
+
+**Akibat:** #14 bisa diuji tanpa menunggu seluruh lingkup #45. Tidak ada akun palsu; kredensial hanya lewat `--dart-define` dan tidak masuk repo.
+
+## ADR-011: Kode antrean server berwenang
+
+**Konteks:** dua perangkat offline bisa membuat `SRV-004` yang sama; `queue_code` unik di database remote.
+
+**Keputusan:** server berwenang atas kode final. Kode lokal dipakai sementara saat offline; setelah push pertama, server dapat memberi kode final dan perangkat memperbarui baris lokal. Format tetap `SRV-NNN`.
+
+**Akibat:** kode yang sudah tercetak bisa berubah sekali bila terjadi tabrakan. Nota sebaiknya dibuat setelah sinkronisasi awal selesai; perubahan kode dicatat di log debug.
