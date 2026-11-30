@@ -87,13 +87,13 @@ Contoh kalimat yang salah:
 ## Alur kerja
 
 1. Ambil tiket dan tulis komentar "saya ambil".
-2. Buat branch: `git checkout -b feat/<nomor>-<slug>`, contoh `feat/3-daftar-antrean`.
+2. Buat branch: `git checkout -b feat/<nomor>-<slug>`, contoh `feat/3-daftar-antrean`. Perbaikan memakai `fix/<nomor>-<slug>`, dokumentasi memakai `docs/<nomor>-<slug>`.
 3. Kerjakan satu bagian kecil, jalankan aplikasi, periksa hasil.
 4. `flutter analyze` dan `flutter test`.
 5. Commit dengan pesan `feat:`, `fix:`, `docs:`, atau `test:`.
-6. Push, buka pull request, tulis `Closes #<nomor>`.
-7. Tunggu Review gate memberi label `lulus`.
-8. Minta review manusia, lalu merge.
+6. Push, buka pull request, tulis tepat satu `Closes #<nomor>`. Pembuat PR harus PIC atau assignee tiket. Teslakw sebagai pemilik dikecualikan.
+7. Tunggu Review gate. Tiket tanpa label `siap`, atau yang masih `blocked`, ditolak.
+8. Minta satu approval dari Teslakw. Merge hanya lewat pull request saat check `gate` dan `analyze-and-test` hijau.
 9. Baru ambil tiket berikutnya lewat `next-ticket.ps1`.
 
 ## Batasan
@@ -118,10 +118,12 @@ Contoh kalimat yang salah:
 
 Setiap pull request diperiksa otomatis oleh workflow `Review gate`. Hasilnya berupa komentar dan label.
 
-- `lulus`: semua pemeriksaan lolos. Lanjut minta review manusia, lalu merge.
+- `lulus`: semua pemeriksaan lolos. Minta satu approval dari Teslakw. Merge hanya lewat pull request saat check `gate` dan `analyze-and-test` hijau.
 - `revisi`: ada yang belum lolos. Baca tabel di komentar, perbaiki, lalu push lagi.
 
-Jangan menyarankan tiket berikutnya sebelum PR mendapat label `lulus` dan di-merge. Aturan lengkap ada di `docs/team/REVIEW-GATE.md`.
+Gate menolak tiket yang tidak berlabel `siap` atau masih berlabel `blocked`. Nama branch harus `feat/<nomor>-`, `fix/<nomor>-`, atau `docs/<nomor>-`. Deskripsi hanya boleh menautkan satu tiket. Prasyarat dibaca dari setiap baris `Tergantung:` dan bagian `## Tergantung pada`.
+
+Jangan menyarankan tiket berikutnya sebelum PR lulus gate, check hijau, dapat approval Teslakw, dan di-merge. Jangan push langsung ke `main`. Aturan lengkap ada di `docs/team/REVIEW-GATE.md`.
 
 Kalau gate menolak karena file di luar area, jangan memaksakan. Pindahkan perubahan ke branch orang yang berhak, atau minta pemilik file mengerjakannya.
 

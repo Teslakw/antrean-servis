@@ -4,7 +4,9 @@
     "body": "## Ringkasan\n\nBelum diisi.\n\n## Cara menguji\n\nBelum diisi.\n",
     "additions": 30,
     "deletions": 2,
-    "draft": false
+    "draft": false,
+    "head": { "ref": "feat/99-bukan-tiket" },
+    "user": { "login": "PonMaplee" }
   },
   "files": [
     { "filename": "lib/services/whatsapp_service.dart" },
@@ -13,7 +15,8 @@
   "issue": {
     "number": 10,
     "state": "open",
-    "labels": [{ "name": "mahesa" }],
+    "labels": [{ "name": "mahesa" }, { "name": "blocked" }],
+    "assignees": [{ "login": "kadekmahesa28" }],
     "body": "**PIC:** Mahesa · **Tahap:** 3 · **Peran:** BE pendukung · **Tergantung:** #5"
   },
   "dependencies": [

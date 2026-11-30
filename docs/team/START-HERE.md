@@ -28,7 +28,7 @@ Kalau hasilnya `BOLEH DIMULAI`:
 4. Setelah kode jalan, tunjukkan cara menguji.
 5. Bantu membuat commit dan pull request.
 
-Setelah pull request dibuka, jangan langsung memberi tiket berikutnya. Tunggu label `lulus` dari Review gate dan PR di-merge.
+Setelah pull request dibuka, jangan langsung memberi tiket berikutnya. Gate menolak tiket tanpa label `siap` atau yang masih `blocked`. Tunggu label `lulus`, check `gate` dan `analyze-and-test` hijau, satu approval dari Teslakw, lalu merge lewat pull request.
 
 ## Kalau kamu manusia yang baru clone repo
 
@@ -46,10 +46,11 @@ Kalau belum bisa menjalankan script, baca `docs/SETUP.md` untuk memasang Flutter
 ## Aturan yang tidak boleh dilanggar
 
 - Jangan menulis kode sebelum `check-ticket.ps1` menyatakan boleh.
-- Jangan mengerjakan tiket berlabel `blocked` atau belum berlabel `siap`.
+- Jangan mengerjakan tiket berlabel `blocked` atau belum berlabel `siap`. Gate juga menolak pull request untuk tiket seperti itu.
 - Jangan mengubah file di luar area yang tercantum di profil.
-- Jangan mulai tiket berikutnya sebelum PR sebelumnya mendapat label `lulus` dan di-merge.
+- Jangan mulai tiket berikutnya sebelum PR sebelumnya lulus gate, check `gate` dan `analyze-and-test` hijau, dapat satu approval dari Teslakw, dan di-merge.
 - Jangan mengarang hasil test. Jalankan `flutter analyze` dan `flutter test`.
+- Jangan push langsung ke `main`. Merge wajib lewat pull request.
 
 ## Alur lengkap
 
@@ -61,10 +62,10 @@ clone
   -> branch
   -> kode + test
   -> commit + push
-  -> pull request
+  -> pull request (tepat satu Closes #<nomor>, branch feat|fix|docs/<nomor>-)
   -> Review gate
       -> revisi: perbaiki, push lagi
-      -> lulus: minta review manusia, merge
+      -> lulus: approval Teslakw, check hijau, merge lewat PR
   -> tiket berikutnya
 ```
 
