@@ -14,40 +14,21 @@ void main() {
     expect(await store.isCompleted(), isTrue);
   });
 
-  testWidgets('onboarding selesai setelah tiga halaman', (tester) async {
-    var finished = false;
+  testWidgets('onboarding satu layar dan tombol lanjut', (tester) async {
+    var continued = false;
 
     await tester.pumpWidget(
       MaterialApp(
-        home: OnboardingScreen(onFinished: () => finished = true),
+        home: OnboardingScreen(onContinue: () => continued = true),
       ),
     );
 
     expect(find.text('Selamat datang\ndi Brave Service'), findsOneWidget);
+    expect(find.text('Lanjut'), findsOneWidget);
+    expect(find.byType(PageView), findsNothing);
 
     await tester.tap(find.text('Lanjut'));
-    await tester.pumpAndSettle();
-    expect(find.text('Data tetap\ndi perangkat'), findsOneWidget);
-
-    await tester.tap(find.text('Lanjut'));
-    await tester.pumpAndSettle();
-    expect(find.text('Kabar saat\naplikasi aktif'), findsOneWidget);
-
-    await tester.tap(find.text('Mulai'));
-    expect(finished, isTrue);
-  });
-
-  testWidgets('onboarding bisa dilewati', (tester) async {
-    var finished = false;
-
-    await tester.pumpWidget(
-      MaterialApp(
-        home: OnboardingScreen(onFinished: () => finished = true),
-      ),
-    );
-
-    await tester.tap(find.text('Lewati'));
-    expect(finished, isTrue);
+    expect(continued, isTrue);
   });
 
   testWidgets('onboarding tidak overflow di 360 dan font 1,3',
@@ -65,7 +46,7 @@ void main() {
           ),
           child: child!,
         ),
-        home: OnboardingScreen(onFinished: () {}),
+        home: OnboardingScreen(onContinue: () {}),
       ),
     );
     await tester.pumpAndSettle();

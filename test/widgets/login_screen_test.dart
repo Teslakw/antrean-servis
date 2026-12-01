@@ -80,6 +80,21 @@ void main() {
     expect(find.text('Email atau password salah.'), findsOneWidget);
   });
 
+  testWidgets('opsi tamu tampil saat login dibuka dari onboarding',
+      (tester) async {
+    final sync = SyncProvider(
+      auth: _FakeAuth(),
+      runner: _FakeRunner(),
+    );
+
+    await tester.pumpWidget(
+      _app(sync, const LoginScreen(showGuestOption: true)),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Lanjut sebagai tamu'), findsOneWidget);
+  });
+
   testWidgets('logout kembali ke keadaan tamu', (tester) async {
     final auth = _FakeAuth(signedIn: true);
     final sync = SyncProvider(auth: auth, runner: _FakeRunner());
