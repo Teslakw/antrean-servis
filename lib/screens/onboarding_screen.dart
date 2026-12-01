@@ -2,113 +2,70 @@ import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
 
-class OnboardingScreen extends StatefulWidget {
-  const OnboardingScreen({required this.onFinished, super.key});
+class OnboardingScreen extends StatelessWidget {
+  const OnboardingScreen({required this.onContinue, super.key});
 
-  final VoidCallback onFinished;
-
-  @override
-  State<OnboardingScreen> createState() => _OnboardingScreenState();
-}
-
-class _OnboardingScreenState extends State<OnboardingScreen> {
-  final _controller = PageController();
-  int _page = 0;
-
-  static const _pages = [
-    _OnboardingPage(
-      title: 'Selamat datang\ndi Brave Service',
-      body: 'Antrean servis laptop dan HP, rapi dalam satu tempat. '
-          'Catat, pantau, dan selesaikan tanpa ribet.',
-      collage: true,
-    ),
-    _OnboardingPage(
-      title: 'Data tetap\ndi perangkat',
-      body: 'Aplikasi tetap bisa dipakai tanpa internet. Data servis tidak '
-          'hilang saat aplikasi ditutup.',
-      asset: 'assets/images/banner-repair.jpg',
-    ),
-    _OnboardingPage(
-      title: 'Kabar saat\naplikasi aktif',
-      body: 'Bunyi dan getar hanya muncul saat ada aktivitas baru selama '
-          'aplikasi terbuka. Tidak ada push notification latar belakang.',
-      asset: 'assets/images/device-laptop.jpg',
-    ),
-  ];
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    super.dispose();
-  }
-
-  void _next() {
-    if (_page == _pages.length - 1) {
-      widget.onFinished();
-      return;
-    }
-    _controller.nextPage(
-      duration: const Duration(milliseconds: 260),
-      curve: Curves.easeOutCubic,
-    );
-  }
+  final VoidCallback onContinue;
 
   @override
   Widget build(BuildContext context) {
-    final isLast = _page == _pages.length - 1;
-
     return Scaffold(
       backgroundColor: surface,
       body: SafeArea(
         child: Column(
           children: [
-            Padding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 12, 0),
-              child: Row(
-                children: [
-                  const Expanded(
-                    child: Text(
-                      'Brave Service',
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: TextStyle(
-                        color: ink,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w800,
-                        letterSpacing: -0.2,
-                      ),
-                    ),
+            const Padding(
+              padding: EdgeInsets.fromLTRB(20, 16, 20, 0),
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Text(
+                  'Brave Service',
+                  style: TextStyle(
+                    color: ink,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: -0.2,
                   ),
-                  TextButton(
-                    onPressed: widget.onFinished,
-                    child: const Text('Lewati'),
-                  ),
-                ],
+                ),
               ),
             ),
             Expanded(
-              child: PageView.builder(
-                controller: _controller,
-                itemCount: _pages.length,
-                onPageChanged: (value) => setState(() => _page = value),
-                itemBuilder: (context, index) => _pages[index],
-              ),
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                for (var index = 0; index < _pages.length; index++)
-                  AnimatedContainer(
-                    duration: const Duration(milliseconds: 180),
-                    width: index == _page ? 24 : 7,
-                    height: 7,
-                    margin: const EdgeInsets.symmetric(horizontal: 3),
-                    decoration: BoxDecoration(
-                      color: index == _page ? ink : outline,
-                      borderRadius: BorderRadius.circular(99),
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Expanded(
+                      flex: 6,
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(30),
+                        child: const _Collage(),
+                      ),
                     ),
-                  ),
-              ],
+                    const SizedBox(height: 24),
+                    const Text(
+                      'Selamat datang\ndi Brave Service',
+                      style: TextStyle(
+                        color: ink,
+                        fontSize: 32,
+                        height: 1.05,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.8,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+                    const Text(
+                      'Antrean servis laptop dan HP, rapi dalam satu tempat. '
+                      'Catat, pantau, dan selesaikan tanpa ribet.',
+                      style: TextStyle(
+                        color: muted,
+                        fontSize: 14,
+                        height: 1.5,
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
@@ -116,66 +73,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 width: double.infinity,
                 height: 52,
                 child: FilledButton(
-                  onPressed: _next,
-                  child: Text(isLast ? 'Mulai' : 'Lanjut'),
+                  onPressed: onContinue,
+                  child: const Text('Lanjut'),
                 ),
               ),
             ),
           ],
         ),
-      ),
-    );
-  }
-}
-
-class _OnboardingPage extends StatelessWidget {
-  const _OnboardingPage({
-    required this.title,
-    required this.body,
-    this.asset,
-    this.collage = false,
-  });
-
-  final String title;
-  final String body;
-  final String? asset;
-  final bool collage;
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Expanded(
-            flex: 6,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(30),
-              child: collage ? const _Collage() : _Photo(asset!),
-            ),
-          ),
-          const SizedBox(height: 24),
-          Text(
-            title,
-            style: const TextStyle(
-              color: ink,
-              fontSize: 32,
-              height: 1.05,
-              fontWeight: FontWeight.w800,
-              letterSpacing: -0.8,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Text(
-            body,
-            style: const TextStyle(
-              color: muted,
-              fontSize: 14,
-              height: 1.5,
-            ),
-          ),
-        ],
       ),
     );
   }

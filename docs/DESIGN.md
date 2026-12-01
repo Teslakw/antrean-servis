@@ -145,7 +145,7 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 **Notifikasi.** Feed aktivitas, bukan daftar kartu. Judul layar di tengah. Dikelompokkan Hari ini, Kemarin, lalu tanggal lengkap. Baris ringkas: ikon status kecil, judul aktivitas, nama pelanggan · perangkat, dan jam di kanan, dengan garis pemisah tipis. Tanpa foto profil atau thumbnail besar. Setiap baris membuka detail. Bunyi sistem dan haptic sekali saat ada event baru selama aplikasi aktif; bukan push notification latar belakang. Keadaan kosong menjelaskan belum ada notifikasi.
 
-**Onboarding.** Setelah splash pertama kali, tiga halaman dengan kolase foto perangkat, judul besar, deskripsi singkat, tombol gelap penuh, dan dot halaman. Bisa dilewati; flag disimpan di `shared_preferences`.
+**Onboarding.** Setelah splash pertama kali, satu layar dengan kolase foto perangkat, judul besar, deskripsi singkat, dan tombol gelap penuh. `Lanjut` membuka login; guest bisa lanjut tanpa akun. Flag disimpan di `shared_preferences`.
 
 **Pengaturan.** Halaman penuh dari gear Beranda: toggle suara/getar, pintu Sinkronisasi perangkat, reset data lokal dengan dua konfirmasi, versi, penyimpanan, dan kredit foto.
 

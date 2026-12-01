@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'core/app_theme.dart';
 import 'core/settings_store.dart';
 import 'screens/home_screen.dart';
+import 'screens/login_screen.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/notifications_screen.dart';
 import 'screens/profile_screen.dart';
@@ -59,6 +60,17 @@ class _SplashGateState extends State<_SplashGate> {
     setState(() => _onboardingCompleted = true);
   }
 
+  Future<void> _continueFromOnboarding() async {
+    final done = await Navigator.of(context).push<bool>(
+      MaterialPageRoute(
+        builder: (_) => const LoginScreen(showGuestOption: true),
+      ),
+    );
+    if (done == true) {
+      await _finishOnboarding();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return AnimatedSwitcher(
@@ -74,7 +86,7 @@ class _SplashGateState extends State<_SplashGate> {
               ? const RootShell(key: ValueKey('root'))
               : OnboardingScreen(
                   key: const ValueKey('onboarding'),
-                  onFinished: _finishOnboarding,
+                  onContinue: _continueFromOnboarding,
                 ),
     );
   }
