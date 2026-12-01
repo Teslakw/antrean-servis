@@ -21,6 +21,8 @@ dependencies:
   printing: ^5.13.0
   share_plus: ^10.0.0
   supabase_flutter: ^2.18.3
+  image_picker: ^1.2.4
+  path_provider: ^2.1.6
 
 dev_dependencies:
   flutter_test:

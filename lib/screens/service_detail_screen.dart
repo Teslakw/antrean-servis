@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -10,6 +12,7 @@ import '../models/enums.dart';
 import '../models/service.dart';
 import '../models/status_history.dart';
 import '../providers/service_provider.dart';
+import '../services/photo_storage.dart';
 import '../services/receipt_service.dart';
 import '../services/whatsapp_service.dart';
 import '../widgets/overdue_badge.dart';
@@ -233,11 +236,26 @@ class _ConditionHero extends StatelessWidget {
     final asset = service.deviceType == DeviceType.laptop
         ? 'assets/images/device-laptop.jpg'
         : 'assets/images/device-phone.jpg';
+    final photoPath = service.photoPath;
+    final hasPhoto = PhotoStorage.fileExists(photoPath);
 
     return Stack(
       fit: StackFit.expand,
       children: [
-        TintedImage(asset: asset),
+        if (hasPhoto)
+          Image.file(
+            File(photoPath!),
+            key: const ValueKey('detail-photo-file'),
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+            filterQuality: FilterQuality.medium,
+            errorBuilder: (_, __, ___) => TintedImage(asset: asset),
+          )
+        else
+          KeyedSubtree(
+            key: const ValueKey('detail-photo-asset'),
+            child: TintedImage(asset: asset),
+          ),
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(

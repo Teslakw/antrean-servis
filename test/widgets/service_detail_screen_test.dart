@@ -1,5 +1,8 @@
+import 'dart:io';
+
 import 'package:antrean_servis/data/service_repository.dart';
 import 'package:antrean_servis/models/enums.dart';
+import 'package:antrean_servis/models/service.dart';
 import 'package:antrean_servis/providers/service_provider.dart';
 import 'package:antrean_servis/screens/service_detail_screen.dart';
 import 'package:flutter/material.dart';
@@ -8,14 +11,49 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 
+class _PhotoRepository extends InMemoryServiceRepository {
+  _PhotoRepository(this.photoPath);
+
+  final String photoPath;
+
+  @override
+  Future<List<Service>> findAll() async {
+    final services = await InMemoryServiceRepository.seeded().findAll();
+    return [
+      for (final service in services)
+        service.id == 1 ? service.copyWith(photoPath: photoPath) : service,
+    ];
+  }
+}
+
 void main() {
+  late Directory tempDirectory;
+
   setUpAll(() async {
     await initializeDateFormatting('id_ID');
   });
 
+  setUp(() {
+    tempDirectory = Directory.systemTemp.createTempSync('service_detail_photo');
+  });
+
+  tearDown(() {
+    if (tempDirectory.existsSync()) {
+      tempDirectory.deleteSync(recursive: true);
+    }
+  });
+
+  File createPhotoFixture() {
+    final source = File('assets/images/device-laptop.jpg');
+    final target = File('${tempDirectory.path}/foto-uji.jpg');
+    source.copySync(target.path);
+    return target;
+  }
+
   Future<ServiceProvider> pumpDetail(
     WidgetTester tester, {
     required int serviceId,
+    ServiceRepository? repository,
     Size size = const Size(420, 1000),
     double textScale = 1,
   }) async {
@@ -24,7 +62,9 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    final provider = ServiceProvider(InMemoryServiceRepository.seeded());
+    final provider = ServiceProvider(
+      repository ?? InMemoryServiceRepository.seeded(),
+    );
     await provider.load();
 
     await tester.pumpWidget(
@@ -216,5 +256,30 @@ void main() {
     expect(provider.findById(4)!.status, ServiceStatus.diambil);
     expect(find.textContaining('Ubah ke'), findsNothing);
     expect(find.text('Bagikan nota'), findsOneWidget);
+  });
+
+  testWidgets('menampilkan file foto kondisi asli bila masih ada',
+      (tester) async {
+    final photo = createPhotoFixture();
+    await pumpDetail(
+      tester,
+      serviceId: 1,
+      repository: _PhotoRepository(photo.path),
+    );
+
+    expect(find.byKey(const ValueKey('detail-photo-file')), findsOneWidget);
+    expect(find.byKey(const ValueKey('detail-photo-asset')), findsNothing);
+  });
+
+  testWidgets('memakai aset perangkat bila file foto sudah hilang',
+      (tester) async {
+    await pumpDetail(
+      tester,
+      serviceId: 1,
+      repository: _PhotoRepository('${tempDirectory.path}/hilang.jpg'),
+    );
+
+    expect(find.byKey(const ValueKey('detail-photo-file')), findsNothing);
+    expect(find.byKey(const ValueKey('detail-photo-asset')), findsOneWidget);
   });
 }
