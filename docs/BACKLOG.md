@@ -31,6 +31,7 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 68 | Google Sign-In setelah onboarding | Teslakw | 4 | 45 | blocked; menunggu konfigurasi OAuth | Bonus |
 | 70 | Gaya onboarding mengikuti referensi | Teslakw | 4 | - | selesai (#71) | - |
 | 72 | Onboarding satu layar menuju login | Teslakw | 4 | - | selesai (#73) | - |
+| 74 | Lengkapi alur login dan daftar akun | Teslakw | 4 | 45 | selesai (#75) | - |
 | 47 | Teks terpotong dan layout tertutup dock pada font besar | Teslakw | - | - | selesai | - |
 | 49 | Rapikan tampilan notifikasi sesuai referensi | Teslakw | 4 | - | selesai | Bonus |
 | 54 | Rapikan aksi detail dan desain nota PDF | Teslakw | 4 | 5, 11 | selesai (#55) | - |
