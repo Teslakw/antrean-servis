@@ -2,12 +2,37 @@ import 'package:antrean_servis/app.dart';
 import 'package:antrean_servis/core/settings_store.dart';
 import 'package:antrean_servis/data/service_repository.dart';
 import 'package:antrean_servis/providers/service_provider.dart';
+import 'package:antrean_servis/providers/sync_provider.dart';
 import 'package:antrean_servis/screens/settings_screen.dart';
+import 'package:antrean_servis/services/auth_service.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
+class _GuestAuth implements AuthService {
+  @override
+  Stream<void> get changes => const Stream.empty();
+
+  @override
+  String? get email => null;
+
+  @override
+  bool get isConfigured => false;
+
+  @override
+  bool get isSignedIn => false;
+
+  @override
+  Future<void> signIn({
+    required String email,
+    required String password,
+  }) async {}
+
+  @override
+  Future<void> signOut() async {}
+}
 
 void main() {
   setUpAll(() async {
@@ -40,6 +65,9 @@ void main() {
       providers: [
         ChangeNotifierProvider.value(value: provider),
         ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider(
+          create: (_) => SyncProvider(auth: _GuestAuth()),
+        ),
       ],
       child: MaterialApp(home: home),
     );

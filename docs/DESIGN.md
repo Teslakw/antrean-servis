@@ -145,9 +145,11 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 **Notifikasi.** Feed aktivitas, bukan daftar kartu. Judul layar di tengah. Dikelompokkan Hari ini, Kemarin, lalu tanggal lengkap. Baris ringkas: ikon status kecil, judul aktivitas, nama pelanggan · perangkat, dan jam di kanan, dengan garis pemisah tipis. Tanpa foto profil atau thumbnail besar. Setiap baris membuka detail. Bunyi sistem dan haptic sekali saat ada event baru selama aplikasi aktif; bukan push notification latar belakang. Keadaan kosong menjelaskan belum ada notifikasi.
 
+**Onboarding.** Setelah splash pertama kali, tiga halaman singkat tentang antrean, data lokal, dan notifikasi saat aplikasi aktif. Bisa dilewati; flag disimpan di `shared_preferences`.
+
 **Pengaturan.** Halaman penuh dari gear Beranda: toggle suara/getar, pintu Sinkronisasi perangkat, reset data lokal dengan dua konfirmasi, versi, penyimpanan, dan kredit foto.
 
-**Profil.** Halaman penuh dari ikon profil di dock. Menampilkan keadaan tamu yang jelas sebelum akun tersedia; tidak ada tombol login palsu.
+**Profil.** Halaman penuh dari ikon profil di dock. Guest menampilkan keadaan tamu dan tombol `Masuk akun` bila auth tersedia; akun aktif menampilkan email dan tombol `Keluar`. Google Sign-In ditunda di #68.
 
 **Cari.** Halaman penuh dengan field pencarian autofocus, hasil nama atau nomor antrean, dan keadaan kosong. Dibuka dari ikon Cari di dock.
 

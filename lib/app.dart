@@ -4,7 +4,9 @@ import 'dart:ui' show BlurStyle, ImageFilter, MaskFilter;
 import 'package:flutter/material.dart';
 
 import 'core/app_theme.dart';
+import 'core/settings_store.dart';
 import 'screens/home_screen.dart';
+import 'screens/onboarding_screen.dart';
 import 'screens/notifications_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/queue_list_screen.dart';
@@ -14,7 +16,12 @@ import 'screens/settings_screen.dart';
 import 'screens/splash_screen.dart';
 
 class AntreanServisApp extends StatelessWidget {
-  const AntreanServisApp({super.key});
+  const AntreanServisApp({
+    this.onboardingCompleted = true,
+    super.key,
+  });
+
+  final bool onboardingCompleted;
 
   @override
   Widget build(BuildContext context) {
@@ -22,13 +29,15 @@ class AntreanServisApp extends StatelessWidget {
       title: 'Brave Service',
       debugShowCheckedModeBanner: false,
       theme: buildAppTheme(),
-      home: const _SplashGate(),
+      home: _SplashGate(onboardingCompleted: onboardingCompleted),
     );
   }
 }
 
 class _SplashGate extends StatefulWidget {
-  const _SplashGate();
+  const _SplashGate({required this.onboardingCompleted});
+
+  final bool onboardingCompleted;
 
   @override
   State<_SplashGate> createState() => _SplashGateState();
@@ -36,6 +45,19 @@ class _SplashGate extends StatefulWidget {
 
 class _SplashGateState extends State<_SplashGate> {
   bool _showSplash = true;
+  late bool _onboardingCompleted;
+
+  @override
+  void initState() {
+    super.initState();
+    _onboardingCompleted = widget.onboardingCompleted;
+  }
+
+  Future<void> _finishOnboarding() async {
+    await OnboardingStore().markCompleted();
+    if (!mounted) return;
+    setState(() => _onboardingCompleted = true);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -48,7 +70,12 @@ class _SplashGateState extends State<_SplashGate> {
               key: const ValueKey('splash'),
               onFinished: () => setState(() => _showSplash = false),
             )
-          : const RootShell(key: ValueKey('root')),
+          : _onboardingCompleted
+              ? const RootShell(key: ValueKey('root'))
+              : OnboardingScreen(
+                  key: const ValueKey('onboarding'),
+                  onFinished: _finishOnboarding,
+                ),
     );
   }
 }
