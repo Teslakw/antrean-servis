@@ -30,6 +30,7 @@
       "test/core/",
       "test/widgets/",
       "test/services/",
+      "test/providers/",
       "assets/",
       "config/",
       "supabase/",
