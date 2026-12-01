@@ -29,6 +29,7 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 44 | Pisahkan Pengaturan dan Profil | Teslakw | 4 | 11 | selesai (#60) | Bonus |
 | 45 | Onboarding pertama, login/akun, dan Google Sign-In | Teslakw | 4 | - | selesai (#69); Google dipisah #68 | Bonus |
 | 68 | Google Sign-In setelah onboarding | Teslakw | 4 | 45 | blocked; menunggu konfigurasi OAuth | Bonus |
+| 70 | Gaya onboarding mengikuti referensi | Teslakw | 4 | - | selesai (#71) | - |
 | 47 | Teks terpotong dan layout tertutup dock pada font besar | Teslakw | - | - | selesai | - |
 | 49 | Rapikan tampilan notifikasi sesuai referensi | Teslakw | 4 | - | selesai | Bonus |
 | 54 | Rapikan aksi detail dan desain nota PDF | Teslakw | 4 | 5, 11 | selesai (#55) | - |
