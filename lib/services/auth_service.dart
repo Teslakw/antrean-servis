@@ -13,6 +13,16 @@ abstract class AuthService {
   Stream<void> get changes;
 
   Future<void> signIn({required String email, required String password});
+
+  /// Mengembalikan true bila sesi langsung aktif. False berarti pendaftaran
+  /// berhasil tetapi pengguna masih perlu mengonfirmasi email.
+  Future<bool> signUp({
+    required String name,
+    required String email,
+    required String password,
+  });
+
+  Future<void> resetPassword(String email);
   Future<void> signOut();
 }
 
@@ -46,6 +56,31 @@ class SupabaseAuthService implements AuthService {
       email: email.trim(),
       password: password,
     );
+  }
+
+  @override
+  Future<bool> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    if (!isConfigured) {
+      throw StateError('Supabase belum dikonfigurasi.');
+    }
+    final response = await _client.auth.signUp(
+      email: email.trim(),
+      password: password,
+      data: {'name': name.trim()},
+    );
+    return response.session != null;
+  }
+
+  @override
+  Future<void> resetPassword(String email) async {
+    if (!isConfigured) {
+      throw StateError('Supabase belum dikonfigurasi.');
+    }
+    await _client.auth.resetPasswordForEmail(email.trim());
   }
 
   @override

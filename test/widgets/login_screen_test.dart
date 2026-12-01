@@ -1,6 +1,9 @@
 import 'package:antrean_servis/providers/sync_provider.dart';
+import 'package:antrean_servis/screens/forgot_password_screen.dart';
 import 'package:antrean_servis/screens/login_screen.dart';
 import 'package:antrean_servis/screens/profile_screen.dart';
+import 'package:antrean_servis/screens/register_screen.dart';
+import 'package:antrean_servis/screens/verify_email_screen.dart';
 import 'package:antrean_servis/services/auth_service.dart';
 import 'package:antrean_servis/services/sync_service.dart';
 import 'package:flutter/material.dart';
@@ -25,6 +28,8 @@ class _FakeAuth implements AuthService {
 
   final bool failSignIn;
   bool signedIn;
+  bool signUpCalled = false;
+  bool resetCalled = false;
   String? _email = 'akun@brave.test';
 
   @override
@@ -49,6 +54,29 @@ class _FakeAuth implements AuthService {
     }
     _email = email;
     signedIn = true;
+  }
+
+  @override
+  Future<bool> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    signUpCalled = true;
+    if (failSignIn) {
+      throw const AuthException('Invalid login credentials');
+    }
+    _email = email;
+    signedIn = true;
+    return true;
+  }
+
+  @override
+  Future<void> resetPassword(String email) async {
+    resetCalled = true;
+    if (failSignIn) {
+      throw const AuthException('Unable to reset password');
+    }
   }
 
   @override
@@ -107,5 +135,51 @@ void main() {
 
     expect(find.text('Tamu'), findsOneWidget);
     expect(auth.signedIn, isFalse);
+  });
+
+  testWidgets('daftar mengirim nama, email, dan persetujuan', (tester) async {
+    final auth = _FakeAuth();
+    final sync = SyncProvider(auth: auth, runner: _FakeRunner());
+
+    await tester.pumpWidget(_app(sync, const RegisterScreen()));
+    await tester.enterText(find.byType(TextFormField).at(0), 'Budi');
+    await tester.enterText(
+      find.byType(TextFormField).at(1),
+      'budi@brave.test',
+    );
+    await tester.enterText(find.byType(TextFormField).at(2), 'rahasia');
+    await tester.tap(find.byType(CheckboxListTile));
+    await tester.tap(find.text('Daftar'));
+    await tester.pumpAndSettle();
+
+    expect(auth.signUpCalled, isTrue);
+  });
+
+  testWidgets('lupa password mengirim tautan reset', (tester) async {
+    final auth = _FakeAuth();
+    final sync = SyncProvider(auth: auth, runner: _FakeRunner());
+
+    await tester.pumpWidget(_app(sync, const ForgotPasswordScreen()));
+    await tester.enterText(
+      find.byType(TextFormField).first,
+      'akun@brave.test',
+    );
+    await tester.tap(find.text('Kirim tautan reset'));
+    await tester.pumpAndSettle();
+
+    expect(auth.resetCalled, isTrue);
+  });
+
+  testWidgets('layar verifikasi menyebut email dan tidak memakai kode palsu',
+      (tester) async {
+    await tester.pumpWidget(
+      const MaterialApp(
+        home: VerifyEmailScreen(email: 'budi@brave.test'),
+      ),
+    );
+
+    expect(find.text('Cek email'), findsOneWidget);
+    expect(find.textContaining('budi@brave.test'), findsOneWidget);
+    expect(find.text('Verifikasi'), findsNothing);
   });
 }

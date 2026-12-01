@@ -147,6 +147,8 @@ Kartu foto bengkel dengan gradien gelap, label kecil, judul putih, pill status, 
 
 **Onboarding.** Setelah splash pertama kali, satu layar dengan kolase foto perangkat, judul besar, deskripsi singkat, dan tombol gelap penuh. `Lanjut` membuka login; guest bisa lanjut tanpa akun. Flag disimpan di `shared_preferences`.
 
+**Login.** Header gelap dengan logo, kartu form mengambang, email/password, lupa password, masuk, dan tautan daftar. Daftar memakai nama, email, password, dan persetujuan. Verifikasi memakai tautan email; Google ditunda di #68.
+
 **Pengaturan.** Halaman penuh dari gear Beranda: toggle suara/getar, pintu Sinkronisasi perangkat, reset data lokal dengan dua konfirmasi, versi, penyimpanan, dan kredit foto.
 
 **Profil.** Halaman penuh dari ikon profil di dock. Guest menampilkan keadaan tamu dan tombol `Masuk akun` bila auth tersedia; akun aktif menampilkan email dan tombol `Keluar`. Google Sign-In ditunda di #68.
