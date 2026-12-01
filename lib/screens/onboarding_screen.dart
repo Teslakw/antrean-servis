@@ -17,22 +17,22 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   static const _pages = [
     _OnboardingPage(
-      icon: Icons.receipt_long_outlined,
-      title: 'Satu antrean,\nsemua terlihat',
-      body: 'Catat servis masuk, pantau status, dan lihat ringkasan hari ini '
-          'dari satu tempat.',
+      title: 'Selamat datang\ndi Brave Service',
+      body: 'Antrean servis laptop dan HP, rapi dalam satu tempat. '
+          'Catat, pantau, dan selesaikan tanpa ribet.',
+      collage: true,
     ),
     _OnboardingPage(
-      icon: Icons.storage_outlined,
       title: 'Data tetap\ndi perangkat',
       body: 'Aplikasi tetap bisa dipakai tanpa internet. Data servis tidak '
           'hilang saat aplikasi ditutup.',
+      asset: 'assets/images/banner-repair.jpg',
     ),
     _OnboardingPage(
-      icon: Icons.notifications_none_rounded,
       title: 'Kabar saat\naplikasi aktif',
       body: 'Bunyi dan getar hanya muncul saat ada aktivitas baru selama '
           'aplikasi terbuka. Tidak ada push notification latar belakang.',
+      asset: 'assets/images/device-laptop.jpg',
     ),
   ];
 
@@ -48,7 +48,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       return;
     }
     _controller.nextPage(
-      duration: const Duration(milliseconds: 240),
+      duration: const Duration(milliseconds: 260),
       curve: Curves.easeOutCubic,
     );
   }
@@ -58,7 +58,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     final isLast = _page == _pages.length - 1;
 
     return Scaffold(
-      backgroundColor: canvas,
+      backgroundColor: surface,
       body: SafeArea(
         child: Column(
           children: [
@@ -66,16 +66,19 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               padding: const EdgeInsets.fromLTRB(20, 12, 12, 0),
               child: Row(
                 children: [
-                  const Text(
-                    'Brave Service',
-                    style: TextStyle(
-                      color: ink,
-                      fontSize: 16,
-                      fontWeight: FontWeight.w800,
-                      letterSpacing: -0.2,
+                  const Expanded(
+                    child: Text(
+                      'Brave Service',
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: ink,
+                        fontSize: 16,
+                        fontWeight: FontWeight.w800,
+                        letterSpacing: -0.2,
+                      ),
                     ),
                   ),
-                  const Spacer(),
                   TextButton(
                     onPressed: widget.onFinished,
                     child: const Text('Lewati'),
@@ -108,7 +111,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               ],
             ),
             Padding(
-              padding: const EdgeInsets.fromLTRB(20, 24, 20, 20),
+              padding: const EdgeInsets.fromLTRB(20, 22, 20, 20),
               child: SizedBox(
                 width: double.infinity,
                 height: 52,
@@ -127,34 +130,32 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
 class _OnboardingPage extends StatelessWidget {
   const _OnboardingPage({
-    required this.icon,
     required this.title,
     required this.body,
+    this.asset,
+    this.collage = false,
   });
 
-  final IconData icon;
   final String title;
   final String body;
+  final String? asset;
+  final bool collage;
 
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 24, 24, 12),
+      padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
-        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Container(
-            width: 76,
-            height: 76,
-            decoration: const BoxDecoration(
-              color: surface,
-              shape: BoxShape.circle,
-              boxShadow: cardShadows,
+          Expanded(
+            flex: 6,
+            child: ClipRRect(
+              borderRadius: BorderRadius.circular(30),
+              child: collage ? const _Collage() : _Photo(asset!),
             ),
-            child: Icon(icon, size: 34, color: ink),
           ),
-          const SizedBox(height: 28),
+          const SizedBox(height: 24),
           Text(
             title,
             style: const TextStyle(
@@ -165,17 +166,64 @@ class _OnboardingPage extends StatelessWidget {
               letterSpacing: -0.8,
             ),
           ),
-          const SizedBox(height: 14),
+          const SizedBox(height: 12),
           Text(
             body,
             style: const TextStyle(
               color: muted,
               fontSize: 14,
-              height: 1.55,
+              height: 1.5,
             ),
           ),
         ],
       ),
+    );
+  }
+}
+
+class _Collage extends StatelessWidget {
+  const _Collage();
+
+  @override
+  Widget build(BuildContext context) {
+    return const Row(
+      children: [
+        Expanded(
+          flex: 6,
+          child: _Photo('assets/images/hero-workshop.jpg'),
+        ),
+        SizedBox(width: 6),
+        Expanded(
+          flex: 4,
+          child: Column(
+            children: [
+              Expanded(
+                child: _Photo('assets/images/device-laptop.jpg'),
+              ),
+              SizedBox(height: 6),
+              Expanded(
+                child: _Photo('assets/images/device-phone.jpg'),
+              ),
+            ],
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _Photo extends StatelessWidget {
+  const _Photo(this.asset);
+
+  final String asset;
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      asset,
+      width: double.infinity,
+      height: double.infinity,
+      fit: BoxFit.cover,
     );
   }
 }
