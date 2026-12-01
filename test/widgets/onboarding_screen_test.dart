@@ -23,7 +23,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Satu antrean,\nsemua terlihat'), findsOneWidget);
+    expect(find.text('Selamat datang\ndi Brave Service'), findsOneWidget);
 
     await tester.tap(find.text('Lanjut'));
     await tester.pumpAndSettle();
@@ -48,5 +48,28 @@ void main() {
 
     await tester.tap(find.text('Lewati'));
     expect(finished, isTrue);
+  });
+
+  testWidgets('onboarding tidak overflow di 360 dan font 1,3',
+      (tester) async {
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+
+    await tester.pumpWidget(
+      MaterialApp(
+        builder: (context, child) => MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: const TextScaler.linear(1.3),
+          ),
+          child: child!,
+        ),
+        home: OnboardingScreen(onFinished: () {}),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
   });
 }
