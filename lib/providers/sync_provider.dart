@@ -101,6 +101,58 @@ class SyncProvider extends ChangeNotifier {
     }
   }
 
+  Future<bool> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    if (_phase == SyncPhase.unconfigured) {
+      _errorMessage = 'Supabase belum dikonfigurasi.';
+      notifyListeners();
+      return false;
+    }
+    _errorMessage = null;
+    notifyListeners();
+    try {
+      final signedIn = await _auth.signUp(
+        name: name,
+        email: email,
+        password: password,
+      );
+      _email = _auth.email;
+      _phase = _phaseFromSession();
+      if (signedIn) await refreshPending();
+      return signedIn;
+    } on AuthException catch (error) {
+      _errorMessage = _messageFor(error);
+      _phase = SyncPhase.signedOut;
+      return false;
+    } catch (error) {
+      _errorMessage = 'Gagal mendaftar: $error';
+      _phase = SyncPhase.signedOut;
+      return false;
+    } finally {
+      notifyListeners();
+    }
+  }
+
+  Future<bool> resetPassword(String email) async {
+    _errorMessage = null;
+    notifyListeners();
+    try {
+      await _auth.resetPassword(email);
+      return true;
+    } on AuthException catch (error) {
+      _errorMessage = _messageFor(error);
+      return false;
+    } catch (error) {
+      _errorMessage = 'Gagal mengirim reset password: $error';
+      return false;
+    } finally {
+      notifyListeners();
+    }
+  }
+
   Future<void> signOut() async {
     await _auth.signOut();
     _email = null;

@@ -31,6 +31,17 @@ class _GuestAuth implements AuthService {
   }) async {}
 
   @override
+  Future<bool> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async =>
+      false;
+
+  @override
+  Future<void> resetPassword(String email) async {}
+
+  @override
   Future<void> signOut() async {}
 }
 

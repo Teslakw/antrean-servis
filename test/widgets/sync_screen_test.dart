@@ -47,6 +47,24 @@ class FakeAuth implements AuthService {
   }
 
   @override
+  Future<bool> signUp({
+    required String name,
+    required String email,
+    required String password,
+  }) async {
+    if (failSignIn) {
+      throw const AuthException('Invalid login credentials');
+    }
+    this.email = email;
+    signedIn = true;
+    _changes.add(null);
+    return true;
+  }
+
+  @override
+  Future<void> resetPassword(String email) async {}
+
+  @override
   Future<void> signOut() async {
     signedIn = false;
     email = null;

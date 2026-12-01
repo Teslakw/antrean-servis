@@ -9,7 +9,7 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
-Hasil 1 Desember 2026: `flutter test` 159 lulus. `flutter analyze` bersih di Flutter 3.47.5.
+Hasil 2 Desember 2026: `flutter test` 162 lulus. `flutter analyze` bersih di Flutter 3.47.5.
 
 ## Test otomatis yang sudah ada
 
@@ -33,7 +33,8 @@ Hasil 1 Desember 2026: `flutter test` 159 lulus. `flutter analyze` bersih di Flu
 | `test/services/whatsapp_service_test.dart` | Isi pesan, normalisasi nomor, tautan `wa.me`, dan encoding |
 | `test/widgets/settings_screen_test.dart` | Toggle pengaturan, reset dua konfirmasi, routing gear vs Profil |
 | `test/widgets/onboarding_screen_test.dart` | Tiga halaman onboarding, lewati, dan flag first-run |
-| `test/widgets/login_screen_test.dart` | Login gagal berbahasa Indonesia dan logout kembali ke tamu |
+| `test/widgets/login_screen_test.dart` | Login gagal, daftar, lupa password, verifikasi, guest, dan logout |
+| `test/widgets/onboarding_screen_test.dart` | Onboarding satu layar, tombol lanjut, dan first-run |
 | `test/widgets/queue_list_screen_test.dart` | Pencarian, filter, keadaan kosong |
 | `test/widgets/notifications_screen_test.dart` | Grup dan aktivitas notifikasi |
 | `test/widgets/shared_widgets_test.dart` | Ringkasan dan dock tanpa overflow |
@@ -68,6 +69,7 @@ Hasil 1 Desember 2026: `flutter test` 159 lulus. `flutter analyze` bersih di Flu
 | T-22 | Bagikan nota PDF | Tombol hanya muncul di `Selesai`/`Diambil`; slip thermal 80 mm memuat semua field dan nama file `nota-<kode>.pdf` | #11 | Lulus otomatis + manual emulator |
 | T-27 | Onboarding first-run | Satu layar, `Lanjut` menuju login, guest bisa lanjut, flag tersimpan | #45, #72 | Lulus otomatis + emulator |
 | T-28 | Login email dan logout | Login gagal berpesan; logout kembali ke tamu tanpa menghapus data | #45 | Lulus otomatis; login sukses manual dengan akun Supabase |
+| T-29 | Daftar, lupa password, verifikasi email | Form valid, tautan reset terkirim, verifikasi lewat email bukan kode palsu | #74 | Lulus otomatis; uji email nyata manual |
 | T-23 | Simpan servis dengan path foto dan tanpa foto | Path tersimpan apa adanya, yang kosong tetap null | #39 | Lulus otomatis |
 | T-24 | Buka database versi 1 berisi data lama | Naik ke versi terbaru, baris lama utuh, `photo_path` null | #39 | Lulus otomatis |
 | T-25 | Simpan servis baru | `remoteId` UUID unik, `is_dirty` 1, `synced_at` null | #14 | Lulus otomatis |

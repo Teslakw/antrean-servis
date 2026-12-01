@@ -31,8 +31,7 @@ void main() {
     expect(continued, isTrue);
   });
 
-  testWidgets('onboarding tidak overflow di 360 dan font 1,3',
-      (tester) async {
+  testWidgets('onboarding tidak overflow di 360 dan font 1,3', (tester) async {
     tester.view.physicalSize = const Size(360, 800);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
