@@ -9,7 +9,7 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
-Hasil 30 November 2026: `flutter test` 153 lulus. `flutter analyze` bersih di Flutter 3.47.5.
+Hasil 1 Desember 2026: `flutter test` 158 lulus. `flutter analyze` bersih di Flutter 3.47.5.
 
 ## Test otomatis yang sudah ada
 
@@ -32,6 +32,8 @@ Hasil 30 November 2026: `flutter test` 153 lulus. `flutter analyze` bersih di Fl
 | `test/services/receipt_service_test.dart` | PDF nota dibuat dari data servis |
 | `test/services/whatsapp_service_test.dart` | Isi pesan, normalisasi nomor, tautan `wa.me`, dan encoding |
 | `test/widgets/settings_screen_test.dart` | Toggle pengaturan, reset dua konfirmasi, routing gear vs Profil |
+| `test/widgets/onboarding_screen_test.dart` | Tiga halaman onboarding, lewati, dan flag first-run |
+| `test/widgets/login_screen_test.dart` | Login gagal berbahasa Indonesia dan logout kembali ke tamu |
 | `test/widgets/queue_list_screen_test.dart` | Pencarian, filter, keadaan kosong |
 | `test/widgets/notifications_screen_test.dart` | Grup dan aktivitas notifikasi |
 | `test/widgets/shared_widgets_test.dart` | Ringkasan dan dock tanpa overflow |
@@ -64,6 +66,8 @@ Hasil 30 November 2026: `flutter test` 153 lulus. `flutter analyze` bersih di Fl
 | T-20 | Rotasi layar dan skala font 1,3 | Tidak ada teks terpotong atau overflow | #1 sampai #5 | Bug #47 |
 | T-21 | Mode pesawat | Semua alur wajib tetap berjalan | #13 | Lulus manual |
 | T-22 | Bagikan nota PDF | Tombol hanya muncul di `Selesai`/`Diambil`; slip thermal 80 mm memuat semua field dan nama file `nota-<kode>.pdf` | #11 | Lulus otomatis + manual emulator |
+| T-27 | Onboarding first-run | Tiga halaman, bisa dilewati, flag tersimpan | #45 | Lulus otomatis + emulator |
+| T-28 | Login email dan logout | Login gagal berpesan; logout kembali ke tamu tanpa menghapus data | #45 | Lulus otomatis; login sukses manual dengan akun Supabase |
 | T-23 | Simpan servis dengan path foto dan tanpa foto | Path tersimpan apa adanya, yang kosong tetap null | #39 | Lulus otomatis |
 | T-24 | Buka database versi 1 berisi data lama | Naik ke versi terbaru, baris lama utuh, `photo_path` null | #39 | Lulus otomatis |
 | T-25 | Simpan servis baru | `remoteId` UUID unik, `is_dirty` 1, `synced_at` null | #14 | Lulus otomatis |

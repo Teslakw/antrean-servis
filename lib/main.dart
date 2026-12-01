@@ -61,6 +61,13 @@ Future<void> main() async {
   } catch (_) {
     // Preferensi gagal dimuat: pakai nilai default, aplikasi tetap jalan.
   }
+
+  var onboardingCompleted = false;
+  try {
+    onboardingCompleted = await OnboardingStore().isCompleted();
+  } catch (_) {
+    // Preferensi gagal dibaca: tampilkan onboarding sekali.
+  }
   NotificationSoundController.instance.configure(
     soundEnabled: settings.soundEnabled,
     hapticsEnabled: settings.hapticsEnabled,
@@ -79,7 +86,7 @@ Future<void> main() async {
         ChangeNotifierProvider.value(value: settings),
         ChangeNotifierProvider.value(value: syncProvider),
       ],
-      child: const AntreanServisApp(),
+      child: AntreanServisApp(onboardingCompleted: onboardingCompleted),
     ),
   );
 }

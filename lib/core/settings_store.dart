@@ -44,6 +44,20 @@ class SettingsStore {
   }
 }
 
+class OnboardingStore {
+  static const completedKey = 'onboarding_completed_v1';
+
+  Future<bool> isCompleted() async {
+    final prefs = await SharedPreferences.getInstance();
+    return prefs.getBool(completedKey) ?? false;
+  }
+
+  Future<void> markCompleted() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setBool(completedKey, true);
+  }
+}
+
 class SettingsController extends ChangeNotifier {
   SettingsController(this._store);
 
