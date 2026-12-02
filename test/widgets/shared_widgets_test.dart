@@ -283,7 +283,6 @@ void main() {
             home: HomeScreen(
               onSeeAll: () {},
               onNewService: () {},
-              onOpenNotifications: () {},
               onOpenProfile: () {},
             ),
           ),

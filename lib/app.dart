@@ -5,7 +5,6 @@ import 'package:flutter/material.dart';
 
 import 'core/app_theme.dart';
 import 'screens/home_screen.dart';
-import 'screens/notifications_screen.dart';
 import 'screens/profile_screen.dart';
 import 'screens/queue_list_screen.dart';
 import 'screens/search_screen.dart';
@@ -68,12 +67,6 @@ class _RootShellState extends State<RootShell> {
     );
   }
 
-  void _openNotifications() {
-    Navigator.of(context).push<void>(
-      MaterialPageRoute(builder: (_) => const NotificationsScreen()),
-    );
-  }
-
   void _openProfile() {
     Navigator.of(context).push<void>(
       MaterialPageRoute(builder: (_) => const ProfileScreen()),
@@ -92,7 +85,6 @@ class _RootShellState extends State<RootShell> {
       HomeScreen(
         onSeeAll: () => setState(() => _index = 1),
         onNewService: _openForm,
-        onOpenNotifications: _openNotifications,
         onOpenProfile: _openProfile,
       ),
       const QueueListScreen(),

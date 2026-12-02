@@ -16,14 +16,12 @@ class HomeScreen extends StatefulWidget {
   const HomeScreen({
     required this.onSeeAll,
     required this.onNewService,
-    required this.onOpenNotifications,
     required this.onOpenProfile,
     super.key,
   });
 
   final VoidCallback onSeeAll;
   final VoidCallback onNewService;
-  final VoidCallback onOpenNotifications;
   final VoidCallback onOpenProfile;
 
   @override
@@ -71,8 +69,6 @@ class _HomeScreenState extends State<HomeScreen> {
           children: [
             _Header(
               now: now,
-              hasOverdue: hasOverdue,
-              onOpenNotifications: widget.onOpenNotifications,
               onOpenProfile: widget.onOpenProfile,
             ),
             const SizedBox(height: 18),
@@ -159,14 +155,10 @@ BoxDecoration _cardDecoration({double radius = 24}) {
 class _Header extends StatelessWidget {
   const _Header({
     required this.now,
-    required this.hasOverdue,
-    required this.onOpenNotifications,
     required this.onOpenProfile,
   });
 
   final DateTime now;
-  final bool hasOverdue;
-  final VoidCallback onOpenNotifications;
   final VoidCallback onOpenProfile;
 
   @override
@@ -209,12 +201,7 @@ class _Header extends StatelessWidget {
                 ),
               ),
             ),
-            _CircleIcon(
-              icon: Icons.notifications_none_rounded,
-              tooltip: 'Notifikasi',
-              onTap: onOpenNotifications,
-              hasDot: hasOverdue,
-            ),
+            const SizedBox(width: 44),
           ],
         ),
         const SizedBox(height: 14),
@@ -243,13 +230,11 @@ class _CircleIcon extends StatelessWidget {
     required this.icon,
     required this.tooltip,
     required this.onTap,
-    this.hasDot = false,
   });
 
   final IconData icon;
   final String tooltip;
   final VoidCallback onTap;
-  final bool hasDot;
 
   @override
   Widget build(BuildContext context) {
@@ -272,25 +257,7 @@ class _CircleIcon extends StatelessWidget {
                 shape: BoxShape.circle,
                 boxShadow: cardShadows,
               ),
-              child: Stack(
-                children: [
-                  Center(child: Icon(icon, color: ink, size: 19)),
-                  if (hasDot)
-                    Positioned(
-                      top: 8,
-                      right: 9,
-                      child: Container(
-                        width: 7,
-                        height: 7,
-                        decoration: BoxDecoration(
-                          color: const Color(0xFFB3261E),
-                          shape: BoxShape.circle,
-                          border: Border.all(color: surface, width: 1.2),
-                        ),
-                      ),
-                    ),
-                ],
-              ),
+              child: Center(child: Icon(icon, color: ink, size: 19)),
             ),
           ),
         ),
