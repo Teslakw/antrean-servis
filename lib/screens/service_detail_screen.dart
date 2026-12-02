@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
@@ -10,6 +13,7 @@ import '../models/enums.dart';
 import '../models/service.dart';
 import '../models/status_history.dart';
 import '../providers/service_provider.dart';
+import '../services/photo_storage.dart';
 import '../widgets/overdue_badge.dart';
 import '../widgets/state_views.dart';
 import '../widgets/status_badge.dart';
@@ -48,6 +52,7 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
       await context
           .read<ServiceProvider>()
           .advanceStatus(service.id, finalCost: finalCost);
+      unawaited(HapticFeedback.mediumImpact());
       if (!mounted) return;
       setState(_reloadHistory);
     } catch (_) {
@@ -199,11 +204,21 @@ class _ConditionHero extends StatelessWidget {
     final asset = service.deviceType == DeviceType.laptop
         ? 'assets/images/device-laptop.jpg'
         : 'assets/images/device-phone.jpg';
+    final photoPath = service.photoPath;
+    final hasPhoto = PhotoStorage.fileExists(photoPath);
 
     return Stack(
       fit: StackFit.expand,
       children: [
-        TintedImage(asset: asset),
+        if (hasPhoto)
+          Image.file(
+            File(photoPath!),
+            fit: BoxFit.cover,
+            errorBuilder: (context, error, stack) =>
+                TintedImage(asset: asset),
+          )
+        else
+          TintedImage(asset: asset),
         const DecoratedBox(
           decoration: BoxDecoration(
             gradient: LinearGradient(

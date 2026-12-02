@@ -1,7 +1,7 @@
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
-/// Skema versi 1, disalin dari docs/DATA-MODEL.md.
+/// Skema versi 2, disalin dari docs/DATA-MODEL.md.
 const List<String> _schema = [
   '''
   CREATE TABLE services (
@@ -14,6 +14,7 @@ const List<String> _schema = [
     brand           TEXT    NOT NULL,
     complaint       TEXT    NOT NULL,
     note            TEXT,
+    photo_path      TEXT,
     estimated_cost  INTEGER CHECK (estimated_cost IS NULL OR estimated_cost >= 0),
     final_cost      INTEGER CHECK (final_cost IS NULL OR final_cost >= 0),
     status          TEXT    NOT NULL CHECK (status IN ('diterima','dicek','dikerjakan','selesai','diambil')),
@@ -57,7 +58,7 @@ class AppDatabase {
     if (_db != null) return _db!;
     final db = await openDatabase(
       path ?? join(await getDatabasesPath(), 'antrean_servis.db'),
-      version: 1,
+      version: 2,
       onConfigure: (db) => db.execute('PRAGMA foreign_keys = ON'),
       onCreate: (db, _) async {
         for (final sql in _schema) {
@@ -67,6 +68,11 @@ class AppDatabase {
           'key': 'last_queue_seq',
           'value': '0',
         });
+      },
+      onUpgrade: (db, oldVersion, _) async {
+        if (oldVersion < 2) {
+          await db.execute('ALTER TABLE services ADD COLUMN photo_path TEXT');
+        }
       },
     );
     return _db = db;
