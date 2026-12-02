@@ -218,6 +218,24 @@ static Future<bool> open(Service service);
 - `open` membuka WhatsApp lewat `url_launcher` dan mengembalikan `false` bila
   gagal, supaya layar menampilkan SnackBar berisi pesan dan tombol salin.
 
+### `PhotoStorage`
+
+```dart
+PhotoStorage({ImagePicker? picker, Future<Directory> Function()? documentsDirectory, DateTime Function()? clock});
+Future<PhotoPickResult> pick(ImageSource source);
+Future<void> delete(String? path);
+static bool fileExists(String? path);
+```
+
+- `pick` membuka kamera atau galeri lewat `image_picker`, menyalin file ke
+  subfolder `photos` di dokumen aplikasi, dan mengembalikan path final.
+- Hasil `cancelled` berarti pengguna membatalkan tanpa error. `denied` berarti
+  izin kamera atau galeri ditolak. `failed` berarti file sumber hilang atau
+  penyalinan gagal.
+- `fileExists` dipakai detail untuk memilih foto asli atau aset perangkat.
+- `delete` dipakai saat foto diganti atau dihapus; layar tidak menyimpan path
+  cache sementara.
+
 ## Layar
 
 | Layar | Konstruktor | Dibuka dari |

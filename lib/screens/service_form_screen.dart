@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../core/app_theme.dart';
@@ -12,10 +14,13 @@ import '../core/validators.dart';
 import '../models/enums.dart';
 import '../models/service.dart';
 import '../providers/service_provider.dart';
+import '../services/photo_storage.dart';
 import 'service_detail_screen.dart';
 
 class ServiceFormScreen extends StatefulWidget {
-  const ServiceFormScreen({super.key});
+  const ServiceFormScreen({this.photoStorage, super.key});
+
+  final PhotoStorage? photoStorage;
 
   @override
   State<ServiceFormScreen> createState() => _ServiceFormScreenState();
@@ -35,10 +40,14 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
   AutovalidateMode _autovalidate = AutovalidateMode.disabled;
   bool _saving = false;
   bool _dirty = false;
+  bool _saved = false;
+  String? _photoPath;
+  late final PhotoStorage _photoStorage;
 
   @override
   void initState() {
     super.initState();
+    _photoStorage = widget.photoStorage ?? PhotoStorage();
     _dateController.text = formatTanggal(_dateIn);
     for (final controller in [
       _nameController,
@@ -53,6 +62,9 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
 
   @override
   void dispose() {
+    if (!_saved && _photoPath != null) {
+      unawaited(_photoStorage.delete(_photoPath));
+    }
     for (final controller in [
       _nameController,
       _phoneController,
@@ -110,6 +122,52 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
     });
   }
 
+  Future<void> _pickPhoto(ImageSource source) async {
+    final result = await _photoStorage.pick(source);
+    if (!mounted) return;
+
+    switch (result.status) {
+      case PhotoPickStatus.picked:
+        final previous = _photoPath;
+        setState(() {
+          _photoPath = result.path;
+          _dirty = true;
+        });
+        if (previous != null && previous != result.path) {
+          unawaited(_photoStorage.delete(previous));
+        }
+        return;
+      case PhotoPickStatus.cancelled:
+        return;
+      case PhotoPickStatus.denied:
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              source == ImageSource.camera
+                  ? 'Izin kamera ditolak. Pilih dari galeri atau izinkan kamera di Pengaturan.'
+                  : 'Izin galeri ditolak. Coba lagi.',
+            ),
+          ),
+        );
+        return;
+      case PhotoPickStatus.failed:
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Foto gagal dipilih. Coba lagi.')),
+        );
+        return;
+    }
+  }
+
+  Future<void> _removePhoto() async {
+    final path = _photoPath;
+    if (path == null) return;
+    setState(() {
+      _photoPath = null;
+      _dirty = true;
+    });
+    await _photoStorage.delete(path);
+  }
+
   Future<void> _confirmDiscard() async {
     final discard = await showDialog<bool>(
       context: context,
@@ -157,11 +215,13 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
       brand: _brandController.text.trim(),
       complaint: _complaintController.text.trim(),
       estimatedCost: parseRupiah(_costController.text),
+      photoPath: _photoPath,
       dateIn: _dateIn,
     );
 
     try {
       final service = await provider.create(draft);
+      _saved = true;
       if (!mounted) return;
       unawaited(
         navigator.pushReplacement<void, void>(
@@ -289,6 +349,80 @@ class _ServiceFormScreenState extends State<ServiceFormScreen> {
                           ),
                           validator: validateComplaint,
                         ),
+                        const SizedBox(height: 20),
+                        const _SectionLabel('Foto kondisi'),
+                        const SizedBox(height: 10),
+                        if (_photoPath != null) ...[
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: AspectRatio(
+                              aspectRatio: 16 / 10,
+                              child: Image.file(
+                                File(_photoPath!),
+                                key: const ValueKey('photo-preview'),
+                                fit: BoxFit.cover,
+                                errorBuilder: (_, __, ___) => Container(
+                                  color: surface,
+                                  alignment: Alignment.center,
+                                  child: const Icon(
+                                    Icons.broken_image_outlined,
+                                    color: muted,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                        ],
+                        Row(
+                          children: [
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                key: const ValueKey('photo-camera'),
+                                onPressed: () => _pickPhoto(ImageSource.camera),
+                                icon: const Icon(
+                                  Icons.photo_camera_outlined,
+                                  size: 18,
+                                ),
+                                label: const Text('Kamera'),
+                              ),
+                            ),
+                            const SizedBox(width: 10),
+                            Expanded(
+                              child: OutlinedButton.icon(
+                                key: const ValueKey('photo-gallery'),
+                                onPressed: () =>
+                                    _pickPhoto(ImageSource.gallery),
+                                icon: const Icon(
+                                  Icons.photo_library_outlined,
+                                  size: 18,
+                                ),
+                                label: const Text('Galeri'),
+                              ),
+                            ),
+                          ],
+                        ),
+                        if (_photoPath != null)
+                          Align(
+                            alignment: Alignment.centerLeft,
+                            child: TextButton.icon(
+                              key: const ValueKey('photo-remove'),
+                              onPressed: _removePhoto,
+                              icon: const Icon(
+                                Icons.delete_outline_rounded,
+                                size: 18,
+                              ),
+                              label: const Text('Hapus foto'),
+                            ),
+                          )
+                        else
+                          const Padding(
+                            padding: EdgeInsets.only(top: 6),
+                            child: Text(
+                              'Opsional. Foto perangkat saat diterima.',
+                              style: TextStyle(color: muted, fontSize: 12),
+                            ),
+                          ),
                         const SizedBox(height: 20),
                         const _SectionLabel('Tanggal dan biaya'),
                         const SizedBox(height: 10),

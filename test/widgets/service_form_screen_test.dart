@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:antrean_servis/data/service_repository.dart';
 import 'package:antrean_servis/models/enums.dart';
@@ -6,10 +7,30 @@ import 'package:antrean_servis/models/service.dart';
 import 'package:antrean_servis/providers/service_provider.dart';
 import 'package:antrean_servis/screens/service_detail_screen.dart';
 import 'package:antrean_servis/screens/service_form_screen.dart';
+import 'package:antrean_servis/services/photo_storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:provider/provider.dart';
+
+class _FakePhotoStorage extends PhotoStorage {
+  PhotoPickResult result = const PhotoPickResult.cancelled();
+  ImageSource? lastSource;
+  final List<String> deleted = [];
+
+  @override
+  Future<PhotoPickResult> pick(ImageSource source) async {
+    lastSource = source;
+    return result;
+  }
+
+  @override
+  Future<void> delete(String? path) async {
+    deleted.add(path ?? '');
+    await super.delete(path);
+  }
+}
 
 class _CountingRepository extends InMemoryServiceRepository {
   int insertCalls = 0;
@@ -34,13 +55,33 @@ class _CountingRepository extends InMemoryServiceRepository {
 }
 
 void main() {
+  late Directory tempDirectory;
+
   setUpAll(() async {
     await initializeDateFormatting('id_ID');
   });
 
+  setUp(() {
+    tempDirectory = Directory.systemTemp.createTempSync('service_form_photo');
+  });
+
+  tearDown(() {
+    if (tempDirectory.existsSync()) {
+      tempDirectory.deleteSync(recursive: true);
+    }
+  });
+
+  File createPhotoFixture() {
+    final source = File('assets/images/device-laptop.jpg');
+    final target = File('${tempDirectory.path}/foto-uji.jpg');
+    source.copySync(target.path);
+    return target;
+  }
+
   Future<ServiceProvider> pumpForm(
     WidgetTester tester, {
     ServiceRepository? repository,
+    PhotoStorage? photoStorage,
     Size size = const Size(420, 1600),
     double textScale = 1,
     bool push = false,
@@ -74,7 +115,9 @@ void main() {
                       child: FilledButton(
                         onPressed: () => Navigator.of(context).push<void>(
                           MaterialPageRoute(
-                            builder: (_) => const ServiceFormScreen(),
+                            builder: (_) => ServiceFormScreen(
+                              photoStorage: photoStorage,
+                            ),
                           ),
                         ),
                         child: const Text('Buka form'),
@@ -82,7 +125,7 @@ void main() {
                     ),
                   ),
                 )
-              : const ServiceFormScreen(),
+              : ServiceFormScreen(photoStorage: photoStorage),
         ),
       ),
     );
@@ -272,5 +315,84 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('foto galeri tampil dan path ikut tersimpan', (tester) async {
+    final repository = _CountingRepository();
+    final storage = _FakePhotoStorage();
+    final photo = createPhotoFixture();
+    storage.result = PhotoPickResult.picked(photo.path);
+    await pumpForm(
+      tester,
+      repository: repository,
+      photoStorage: storage,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('photo-gallery')));
+    await tester.pumpAndSettle();
+
+    expect(storage.lastSource, ImageSource.gallery);
+    expect(find.byKey(const ValueKey('photo-preview')), findsOneWidget);
+
+    await fillValidForm(tester);
+    await tester.tap(find.byKey(const ValueKey('button-save')));
+    await tester.pumpAndSettle();
+
+    expect(repository.lastDraft!.photoPath, photo.path);
+    expect(find.byType(ServiceDetailScreen), findsOneWidget);
+  });
+
+  testWidgets('batal pilih foto tidak menandai form berubah', (tester) async {
+    final storage = _FakePhotoStorage();
+    await pumpForm(tester, photoStorage: storage, push: true);
+
+    await tester.tap(find.byKey(const ValueKey('photo-camera')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('photo-preview')), findsNothing);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(ServiceFormScreen), findsNothing);
+  });
+
+  testWidgets('izin kamera ditolak menampilkan pesan tanpa merusak form',
+      (tester) async {
+    final storage = _FakePhotoStorage()
+      ..result = const PhotoPickResult.denied();
+    await pumpForm(tester, photoStorage: storage);
+
+    await tester.tap(find.byKey(const ValueKey('photo-camera')));
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('Izin kamera ditolak'), findsOneWidget);
+    expect(find.byKey(const ValueKey('photo-preview')), findsNothing);
+    expect(find.byKey(const ValueKey('button-save')), findsOneWidget);
+  });
+
+  testWidgets('hapus foto mengosongkan path dan menghapus file draft',
+      (tester) async {
+    final repository = _CountingRepository();
+    final storage = _FakePhotoStorage();
+    final photo = createPhotoFixture();
+    storage.result = PhotoPickResult.picked(photo.path);
+    await pumpForm(
+      tester,
+      repository: repository,
+      photoStorage: storage,
+    );
+
+    await tester.tap(find.byKey(const ValueKey('photo-gallery')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const ValueKey('photo-remove')));
+    await tester.pumpAndSettle();
+
+    expect(find.byKey(const ValueKey('photo-preview')), findsNothing);
+    expect(storage.deleted, contains(photo.path));
+
+    await fillValidForm(tester);
+    await tester.tap(find.byKey(const ValueKey('button-save')));
+    await tester.pumpAndSettle();
+
+    expect(repository.lastDraft!.photoPath, isNull);
   });
 }
