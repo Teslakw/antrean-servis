@@ -24,7 +24,7 @@ Status diperbarui 30 November 2026. Laporan progres: [docs/reports/2026-11-30-pr
 | 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 7, 8 | selesai (#51) | Bonus |
 | 32 | Rapikan ringkasan hari ini dan daftar terbaru di Beranda | Teslakw | 3 | - | selesai | MVP |
 | 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | selesai (#61) | Bonus |
-| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | siap | Bonus |
+| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | selesai (#76) | Bonus |
 | 42 | Notifikasi aktivitas berkelompok dan bunyi | Teslakw | 4 | - | selesai | Bonus |
 | 44 | Pisahkan Pengaturan dan Profil | Teslakw | 4 | 11 | selesai (#60) | Bonus |
 | 45 | Onboarding pertama, login/akun, dan Google Sign-In | Teslakw | 4 | - | selesai (#69); Google dipisah #68 | Bonus |

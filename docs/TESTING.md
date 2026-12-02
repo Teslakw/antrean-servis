@@ -9,7 +9,7 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
-Hasil 2 Desember 2026: `flutter test` 162 lulus. `flutter analyze` bersih di Flutter 3.47.5.
+Hasil 2 Desember 2026: `flutter test` 173 lulus. `flutter analyze` bersih di Flutter 3.47.5.
 
 ## Test otomatis yang sudah ada
 
@@ -30,6 +30,7 @@ Hasil 2 Desember 2026: `flutter test` 162 lulus. `flutter analyze` bersih di Flu
 | `test/widgets/service_form_screen_test.dart` | Validasi, simpan, tombol tidak dobel, locale date picker, lebar 360 dan font 1,3 |
 | `test/widgets/service_detail_screen_test.dart` | Info servis, transisi status, dialog biaya, tombol nota dan WhatsApp |
 | `test/services/receipt_service_test.dart` | PDF nota dibuat dari data servis |
+| `test/services/photo_storage_test.dart` | Ambil, salin, hapus, dan fallback foto kondisi |
 | `test/services/whatsapp_service_test.dart` | Isi pesan, normalisasi nomor, tautan `wa.me`, dan encoding |
 | `test/widgets/settings_screen_test.dart` | Toggle pengaturan, reset dua konfirmasi, routing gear vs Profil |
 | `test/widgets/onboarding_screen_test.dart` | Tiga halaman onboarding, lewati, dan flag first-run |
@@ -70,6 +71,7 @@ Hasil 2 Desember 2026: `flutter test` 162 lulus. `flutter analyze` bersih di Flu
 | T-27 | Onboarding first-run | Satu layar, `Lanjut` menuju login, guest bisa lanjut, flag tersimpan | #45, #72 | Lulus otomatis + emulator |
 | T-28 | Login email dan logout | Login gagal berpesan; logout kembali ke tamu tanpa menghapus data | #45 | Lulus otomatis; login sukses manual dengan akun Supabase |
 | T-29 | Daftar, lupa password, verifikasi email | Form valid, tautan reset terkirim, verifikasi lewat email bukan kode palsu | #74 | Lulus otomatis; uji email nyata manual |
+| T-30 | Foto kondisi perangkat | Kamera/galeri, preview, hapus, file hilang, dan fallback aset | #40 | Lulus otomatis; uji kamera HP manual |
 | T-23 | Simpan servis dengan path foto dan tanpa foto | Path tersimpan apa adanya, yang kosong tetap null | #39 | Lulus otomatis |
 | T-24 | Buka database versi 1 berisi data lama | Naik ke versi terbaru, baris lama utuh, `photo_path` null | #39 | Lulus otomatis |
 | T-25 | Simpan servis baru | `remoteId` UUID unik, `is_dirty` 1, `synced_at` null | #14 | Lulus otomatis |
