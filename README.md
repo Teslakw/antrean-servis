@@ -1,67 +1,120 @@
 # Brave Service
 
-Aplikasi Flutter untuk konter servis laptop dan HP. Mencatat perangkat masuk, memindahkan status pengerjaan, mengirim kabar lewat WhatsApp, dan menampilkan ringkasan harian. Data disimpan di perangkat, jadi aplikasi tetap jalan tanpa internet.
+Aplikasi Android untuk mencatat antrean servis laptop dan HP di satu konter. Teknisi dapat membuat servis baru, memantau status pengerjaan, melihat riwayat, dan mengecek ringkasan harian. Data disimpan lokal sehingga aplikasi tetap berjalan tanpa internet.
 
-Baru clone repo? Jalankan `.\scripts\onboard.ps1 -Member <nama>` atau baca [docs/team/START-HERE.md](docs/team/START-HERE.md).
+![Flutter](https://img.shields.io/badge/Flutter-3.47.5-02569B?logo=flutter&logoColor=white)
+![Android](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
+![Version](https://img.shields.io/badge/version-0.1.0-111318)
 
-Status proyek: kerangka aplikasi. Kontrak data, model, provider dengan data contoh, tema, dan navigasi sudah ada. Layar masih placeholder dan dikerjakan lewat tiket.
+## Instal APK
 
-## Menjalankan
+APK rilis tersedia di halaman Releases:
+
+**[Download Brave Service v0.1.0](https://github.com/Teslakw/antrean-servis/releases/latest/download/Brave-Service-v0.1.0-release.apk)**
+
+Langkah pemasangan:
+
+1. Unduh APK dari tautan di atas.
+2. Izinkan pemasangan dari sumber tidak dikenal jika diminta.
+3. Pasang dan buka aplikasi.
+4. Tidak perlu login; data disimpan di perangkat.
+
+Persyaratan: Android 10 atau lebih baru. APK pada rilis ini adalah build dari branch `release/soal`.
+
+## Fitur
+
+| Fitur | Keterangan |
+|---|---|
+| Form servis | Nama, nomor HP, jenis perangkat, merek, keluhan, tanggal, estimasi biaya |
+| Nomor antrean | Dibuat otomatis dengan format `SRV-001` |
+| Alur status | Diterima, dicek, dikerjakan, selesai, diambil |
+| Riwayat status | Setiap perubahan status tercatat dengan waktu |
+| Daftar antrean | Filter status, pencarian, penanda lewat 3 hari |
+| Detail servis | Biaya final, riwayat, dan foto kondisi perangkat |
+| Foto kondisi | Ambil dari kamera atau galeri, simpan di folder aplikasi |
+| Ringkasan harian | Jumlah masuk, selesai, dan pendapatan |
+| Data lokal | sqflite, tetap bisa dipakai offline |
+| Tampilan | Target sentuh besar, font 1,3 aman, kontras terbaca |
+
+## Tangkapan Layar
+
+| Beranda | Antrean | Detail |
+|---|---|---|
+| ![Beranda](docs/team/screenshots/beranda.png) | ![Antrean](docs/team/screenshots/antrean.png) | ![Detail](docs/team/screenshots/detail.png) |
+
+## Menjalankan dari Source
+
+Prasyarat: Flutter stable 3.47.5 atau versi kompatibel, Dart 3.4+, dan Android SDK.
 
 ```bash
 flutter pub get
 flutter run
 ```
 
-Butuh Flutter stable dengan Dart 3.4 atau lebih baru. Target utama Android 10 ke atas. Versi toolchain yang diuji dan langkah pemasangan ada di [docs/SETUP.md](docs/SETUP.md).
-
-## Perintah lain
+Perintah verifikasi:
 
 ```bash
-flutter analyze     # wajib bersih sebelum pull request
-flutter test        # wajib lulus sebelum pull request
+flutter analyze
+flutter test
 flutter build apk --release
 ```
 
-## Dokumen
+## Teknologi
 
-| Dokumen | Isi |
-|---|---|
-| [docs/PRD.md](docs/PRD.md) | Lingkup, aturan bisnis, kriteria terima |
-| [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | Layer, alur data, peta folder |
-| [docs/DATA-MODEL.md](docs/DATA-MODEL.md) | Skema database, enum, aturan turunan |
-| [docs/CONTRACT.md](docs/CONTRACT.md) | Kontrak model, provider, repository |
-| [docs/DESIGN.md](docs/DESIGN.md) | Arah visual, palet, komponen |
-| [docs/TESTING.md](docs/TESTING.md) | Daftar uji dan checklist manual |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Alasan keputusan teknis |
-| [docs/BACKLOG.md](docs/BACKLOG.md) | Ringkasan tiket dan urutannya |
-| [docs/team/README.md](docs/team/README.md) | Pembagian tiket per orang dan urutan pengerjaan |
-| [docs/team/START-HERE.md](docs/team/START-HERE.md) | Langkah pertama setelah clone, untuk manusia dan AI |
-| [docs/team/REVIEW-GATE.md](docs/team/REVIEW-GATE.md) | Pemeriksaan otomatis setiap pull request |
-| [docs/team/UI-BRIEF.md](docs/team/UI-BRIEF.md) | Baseline UI yang disetujui dan aturan branch |
-| [docs/SUPABASE.md](docs/SUPABASE.md) | Setup awal Supabase, skema, RLS, dan config |
-| [docs/SETUP.md](docs/SETUP.md) | Versi toolchain dan cara memasang lingkungan |
-| [AGENTS.md](AGENTS.md) | Aturan kerja untuk agen AI |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Alur branch, commit, pull request |
+- Flutter dan Material
+- Provider untuk state management
+- sqflite untuk database lokal
+- image_picker dan path_provider untuk foto kondisi
+- Android 10+
 
-## Struktur
+Arsitektur: widget memanggil `ServiceProvider`, provider memanggil repository, repository mengakses sqflite. Detail kontrak ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) dan [docs/CONTRACT.md](docs/CONTRACT.md).
+
+## Struktur Proyek
 
 ```text
 lib/
-  core/        format, validasi, tema, warna status, nomor antrean
-  models/      Service, ServiceDraft, StatusHistory, enum
-  data/        kontrak repository dan versi in-memory
-  providers/   ServiceProvider sebagai sumber data layar
-  screens/     empat halaman
+  core/        format, validasi, tema, status
+  data/        database dan repository
+  models/      Service, ServiceDraft, StatusHistory
+  providers/   ServiceProvider
+  screens/     Beranda, Antrean, Form, Detail, Profil, Cari
   widgets/     komponen bersama
-test/          unit test untuk logic yang sudah ada
-docs/          dokumen proyek
+assets/        foto lokal
+test/          unit dan widget test
+docs/          PRD, desain, kontrak, pengujian
 ```
 
-## Batasan yang diketahui
+## Pengujian
 
-- Data sudah tersimpan di sqflite pada perangkat dan bertahan setelah aplikasi ditutup. Enam data contoh hanya dipakai di test, tidak muncul di aplikasi.
-- Form servis masih placeholder (tiket #2), jadi entri baru belum bisa dibuat dari antarmuka. `PlaceholderView` dihapus setelah layar itu selesai.
-- Belum ada login. Satu perangkat dipakai bergantian di konter.
-- Belum ada sinkronisasi antarperangkat. API hanya dikerjakan kalau MVP selesai.
-- Nama bengkel, alamat, dan logo belum ditentukan, jadi nota memakai placeholder.
+- `flutter analyze` bersih
+- `flutter test` 105 lulus
+- Uji manual kamera/galeri perlu dilakukan di perangkat fisik
+
+Daftar uji dan bukti manual ada di [docs/TESTING.md](docs/TESTING.md).
+
+## Batasan Rilis
+
+- Satu perangkat, data lokal. Belum ada sinkronisasi antarperangkat.
+- Belum ada login.
+- Belum ada WhatsApp dan nota PDF pada build ini.
+- Foto kondisi disimpan lokal dan ikut terhapus jika data aplikasi dihapus.
+- Nama bengkel, alamat, dan logo belum ditentukan.
+
+## Branch
+
+- `release/soal` — build bersih untuk kebutuhan tugas dan APK di halaman Releases.
+- `demo/full-fitur` — eksperimen fitur tambahan.
+- `main` — riwayat pengembangan.
+
+## Dokumentasi
+
+| Dokumen | Isi |
+|---|---|
+| [PRD](docs/PRD.md) | Lingkup dan aturan bisnis |
+| [Arsitektur](docs/ARCHITECTURE.md) | Layer dan alur data |
+| [Data Model](docs/DATA-MODEL.md) | Skema database |
+| [Kontrak](docs/CONTRACT.md) | Kontrak model, provider, repository |
+| [Desain](docs/DESIGN.md) | Palet, tipografi, komponen |
+| [Pengujian](docs/TESTING.md) | Daftar uji dan hasil |
+| [Setup](docs/SETUP.md) | Toolchain dan pemasangan |
+| [Keputusan](docs/DECISIONS.md) | Alasan keputusan teknis |
