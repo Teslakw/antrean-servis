@@ -1,92 +1,40 @@
-<p align="center">
-  <img src="assets/images/logo-brave.png" width="92" alt="Brave Service" />
-</p>
+# Brave Service
 
-<h1 align="center">Brave Service</h1>
+Aplikasi Android untuk mencatat antrean servis laptop dan HP di satu konter. Teknisi dapat membuat servis baru, memantau status pengerjaan, melihat riwayat, dan mengecek ringkasan harian. Data disimpan lokal sehingga aplikasi tetap berjalan tanpa internet.
 
-<p align="center">
-  Aplikasi Android untuk mencatat antrean servis laptop dan HP di satu konter.
-</p>
+![Flutter](https://img.shields.io/badge/Flutter-3.47.5-02569B?logo=flutter&logoColor=white)
+![Android](https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white)
+![Version](https://img.shields.io/badge/version-0.1.0-111318)
 
-<p align="center">
-  <a href="https://github.com/Teslakw/antrean-servis/releases/latest">
-    <img src="https://img.shields.io/badge/Download-APK%20v0.1.0-111318?style=for-the-badge&logo=android&logoColor=white" alt="Download APK" />
-  </a>
-</p>
+## Instal APK
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Flutter-3.47.5-02569B?logo=flutter&logoColor=white" alt="Flutter" />
-  <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white" alt="Android 10+" />
-  <img src="https://img.shields.io/badge/version-0.1.0-111318" alt="Version 0.1.0" />
-</p>
-
-## Tentang
-
-Brave Service membantu teknisi konter mencatat perangkat yang masuk, memantau status pengerjaan, menyimpan riwayat, dan melihat ringkasan harian. Data disimpan lokal sehingga aplikasi tetap berjalan tanpa internet.
-
-Aplikasi ini dibuat untuk alur kerja singkat di meja servis: input cepat, status yang jelas, dan riwayat yang bisa dicek saat pelanggan bertanya.
-
-## Download dan Instal
-
-APK rilis tersedia di GitHub Releases:
+APK rilis tersedia di halaman Releases:
 
 **[Download Brave Service v0.1.0](https://github.com/Teslakw/antrean-servis/releases/latest/download/Brave-Service-v0.1.0-release.apk)**
 
-Informasi file:
-
-| Item | Nilai |
-|---|---|
-| Nama file | `Brave-Service-v0.1.0-release.apk` |
-| Ukuran | ±51,3 MB |
-| Android minimum | Android 10 |
-| Versi | 0.1.0 |
-| SHA-256 | `ADF18C9DBB00181CD44B2B62542F25C768F7DE2AFFAD25817CA3E2250A9F0A24` |
-
-Langkah instal:
+Langkah pemasangan:
 
 1. Unduh APK dari tautan di atas.
-2. Buka file APK.
-3. Jika diminta, izinkan pemasangan dari sumber tidak dikenal untuk aplikasi pemasang.
-4. Pilih **Install** lalu buka **Brave Service**.
-5. Tidak perlu login. Data tersimpan di perangkat.
+2. Izinkan pemasangan dari sumber tidak dikenal jika diminta.
+3. Pasang dan buka aplikasi.
+4. Tidak perlu login; data disimpan di perangkat.
 
-Instal lewat ADB:
-
-```bash
-adb install -r Brave-Service-v0.1.0-release.apk
-```
-
-> Repo ini private. Link download harus dibuka dengan akun GitHub yang memiliki akses ke repo.
+Persyaratan: Android 10 atau lebih baru. APK pada rilis ini adalah build dari branch `release/soal`.
 
 ## Fitur
 
 | Fitur | Keterangan |
 |---|---|
-| Form servis | Nama pelanggan, nomor HP, jenis perangkat, merek, keluhan, tanggal masuk, estimasi biaya |
-| Validasi input | Nomor HP, keluhan, merek, biaya, dan tanggal dicek sebelum disimpan |
+| Form servis | Nama, nomor HP, jenis perangkat, merek, keluhan, tanggal, estimasi biaya |
 | Nomor antrean | Dibuat otomatis dengan format `SRV-001` |
-| Alur status | `Diterima -> Dicek -> Dikerjakan -> Selesai -> Diambil` |
-| Riwayat status | Setiap perubahan mencatat status asal, tujuan, dan waktu |
-| Biaya final | Wajib saat status menjadi `Selesai`, memakai estimasi sebagai nilai awal |
-| Daftar antrean | Urut tanggal masuk terbaru, filter status, pencarian nama/kode |
-| Lewat waktu | Penanda otomatis untuk servis yang melewati 3 hari |
-| Detail servis | Data pelanggan, perangkat, keluhan, biaya, foto kondisi, dan timeline |
-| Foto kondisi | Ambil dari kamera atau galeri; file disalin ke folder dokumen aplikasi |
+| Alur status | Diterima, dicek, dikerjakan, selesai, diambil |
+| Riwayat status | Setiap perubahan status tercatat dengan waktu |
+| Daftar antrean | Filter status, pencarian, penanda lewat 3 hari |
+| Detail servis | Biaya final, riwayat, dan foto kondisi perangkat |
+| Foto kondisi | Ambil dari kamera atau galeri, simpan di folder aplikasi |
 | Ringkasan harian | Jumlah masuk, selesai, dan pendapatan |
-| Offline-first | Database sqflite lokal, tetap bisa dipakai tanpa internet |
-
-## Alur Status
-
-```text
-Diterima -> Dicek -> Dikerjakan -> Selesai -> Diambil
-```
-
-Aturan utama:
-
-- Status hanya maju satu langkah.
-- `Selesai` wajib memiliki biaya final.
-- Status tidak bisa diubah setelah `Diambil`.
-- Setiap perubahan status menulis satu baris riwayat.
+| Data lokal | sqflite, tetap bisa dipakai offline |
+| Tampilan | Target sentuh besar, font 1,3 aman, kontras terbaca |
 
 ## Tangkapan Layar
 
@@ -94,62 +42,9 @@ Aturan utama:
 |---|---|---|
 | ![Beranda](docs/team/screenshots/beranda.png) | ![Antrean](docs/team/screenshots/antrean.png) | ![Detail](docs/team/screenshots/detail.png) |
 
-## Teknologi
-
-| Bagian | Teknologi |
-|---|---|
-| UI | Flutter Material |
-| State | Provider / ChangeNotifier |
-| Database | sqflite |
-| Foto | image_picker, path_provider |
-| Format | intl untuk rupiah dan tanggal Indonesia |
-| Target | Android 10+ |
-
-## Arsitektur
-
-```text
-Widget / Screen
-      |
-      v
-ServiceProvider
-      |
-      v
-ServiceRepository
-      |
-      v
-sqflite (perangkat)
-```
-
-- Widget tidak membuka database langsung.
-- `ServiceProvider` menjadi sumber data untuk semua layar.
-- Repository menangani query dan transaksi.
-- Detail kontrak ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) dan [docs/CONTRACT.md](docs/CONTRACT.md).
-
-## Struktur Proyek
-
-```text
-lib/
-  core/        format, validasi, tema, status, queue code
-  data/        database, DAO, repository
-  models/      Service, ServiceDraft, StatusHistory, enum
-  providers/   ServiceProvider
-  screens/     Beranda, Antrean, Form, Detail, Profil, Cari
-  services/    PhotoStorage
-  widgets/     komponen bersama
-assets/
-  images/      foto perangkat dan logo
-test/          unit test dan widget test
-docs/          PRD, desain, kontrak, pengujian, laporan
-```
-
 ## Menjalankan dari Source
 
-Prasyarat:
-
-- Flutter stable 3.47.5 atau versi kompatibel
-- Dart 3.4+
-- Android SDK
-- Perangkat/emulator Android 10+
+Prasyarat: Flutter stable 3.47.5 atau versi kompatibel, Dart 3.4+, dan Android SDK.
 
 ```bash
 flutter pub get
@@ -161,88 +56,65 @@ Perintah verifikasi:
 ```bash
 flutter analyze
 flutter test
-```
-
-Build APK release:
-
-```bash
 flutter build apk --release
 ```
 
-Output:
+## Teknologi
+
+- Flutter dan Material
+- Provider untuk state management
+- sqflite untuk database lokal
+- image_picker dan path_provider untuk foto kondisi
+- Android 10+
+
+Arsitektur: widget memanggil `ServiceProvider`, provider memanggil repository, repository mengakses sqflite. Detail kontrak ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) dan [docs/CONTRACT.md](docs/CONTRACT.md).
+
+## Struktur Proyek
 
 ```text
-build/app/outputs/flutter-apk/app-release.apk
+lib/
+  core/        format, validasi, tema, status
+  data/        database dan repository
+  models/      Service, ServiceDraft, StatusHistory
+  providers/   ServiceProvider
+  screens/     Beranda, Antrean, Form, Detail, Profil, Cari
+  widgets/     komponen bersama
+assets/        foto lokal
+test/          unit dan widget test
+docs/          PRD, desain, kontrak, pengujian
 ```
 
 ## Pengujian
 
-- `flutter analyze`: bersih
-- `flutter test`: **105 test lulus**
-- Cakupan: model, provider, DAO, repository, form, daftar, detail, foto, dan alur penuh
-- Uji manual yang masih diperlukan: kamera/galeri di HP fisik, rotasi, dan skala font 1,3
+- `flutter analyze` bersih
+- `flutter test` 105 lulus
+- Uji manual kamera/galeri perlu dilakukan di perangkat fisik
 
-Daftar uji lengkap ada di [docs/TESTING.md](docs/TESTING.md).
+Daftar uji dan bukti manual ada di [docs/TESTING.md](docs/TESTING.md).
 
-## Batasan
+## Batasan Rilis
 
-- Data hanya tersimpan di satu perangkat. Belum ada sinkronisasi antarperangkat.
-- Belum ada login atau akun.
-- Belum ada WhatsApp dan nota PDF pada build `release/soal` ini.
-- Foto kondisi tersimpan lokal dan ikut hilang jika data aplikasi dihapus.
+- Satu perangkat, data lokal. Belum ada sinkronisasi antarperangkat.
+- Belum ada login.
+- Belum ada WhatsApp dan nota PDF pada build ini.
+- Foto kondisi disimpan lokal dan ikut terhapus jika data aplikasi dihapus.
 - Nama bengkel, alamat, dan logo belum ditentukan.
-- APK rilis memakai konfigurasi signing pengembangan; bukan paket Play Store.
 
-## Troubleshooting
+## Branch
 
-**APK tidak bisa dipasang**
-
-- Pastikan Android 10 atau lebih baru.
-- Izinkan pemasangan dari sumber tidak dikenal.
-- Uninstall versi lama jika tanda tangan APK berbeda, lalu pasang ulang.
-
-**Kamera tidak terbuka**
-
-- Periksa izin kamera di pengaturan aplikasi.
-- Coba pilih dari galeri sebagai alternatif.
-
-**Data ingin dihapus**
-
-- Data tersimpan lokal. Menghapus data aplikasi atau uninstal aplikasi akan menghapus data servis dan foto terkait.
-
-**Build gagal karena plugin**
-
-- Jalankan `flutter pub get`.
-- Pastikan versi Flutter dan Android SDK sesuai [docs/SETUP.md](docs/SETUP.md).
-
-## Branch dan Rilis
-
-| Branch | Isi |
-|---|---|
-| `release/soal` | Build bersih untuk kebutuhan tugas dan APK di GitHub Releases |
-| `demo/full-fitur` | Eksperimen fitur tambahan |
-| `main` | Riwayat pengembangan terbaru |
+- `release/soal` — build bersih untuk kebutuhan tugas dan APK di halaman Releases.
+- `demo/full-fitur` — eksperimen fitur tambahan.
+- `main` — riwayat pengembangan.
 
 ## Dokumentasi
 
 | Dokumen | Isi |
 |---|---|
-| [PRD](docs/PRD.md) | Lingkup, aturan bisnis, kriteria terima |
+| [PRD](docs/PRD.md) | Lingkup dan aturan bisnis |
 | [Arsitektur](docs/ARCHITECTURE.md) | Layer dan alur data |
-| [Data Model](docs/DATA-MODEL.md) | Skema database dan enum |
+| [Data Model](docs/DATA-MODEL.md) | Skema database |
 | [Kontrak](docs/CONTRACT.md) | Kontrak model, provider, repository |
 | [Desain](docs/DESIGN.md) | Palet, tipografi, komponen |
-| [Pengujian](docs/TESTING.md) | Daftar uji dan hasil manual |
+| [Pengujian](docs/TESTING.md) | Daftar uji dan hasil |
 | [Setup](docs/SETUP.md) | Toolchain dan pemasangan |
 | [Keputusan](docs/DECISIONS.md) | Alasan keputusan teknis |
-| [Kontribusi](CONTRIBUTING.md) | Alur branch dan pull request |
-
-## Kontributor
-
-- [@Teslakw](https://github.com/Teslakw) — beranda, daftar, detail, komponen, nota, dan integrasi UI
-- [@PonMaplee](https://github.com/PonMaplee) — database, provider, aturan status, sinkronisasi
-- [@kadekmahesa28](https://github.com/kadekmahesa28) — form, WhatsApp, foto kondisi, pengujian
-
-## Lisensi
-
-Belum ada lisensi open source yang ditetapkan untuk repositori ini. Hubungi pemilik repo sebelum menggunakan ulang kode atau aset.
