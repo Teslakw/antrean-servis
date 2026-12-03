@@ -55,25 +55,39 @@ class _SearchScreenState extends State<SearchScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        titleSpacing: 0,
-        title: TextField(
-          controller: _controller,
-          autofocus: true,
-          textInputAction: TextInputAction.search,
-          onChanged: (value) => _provider?.setQuery(value),
-          decoration: InputDecoration(
-            hintText: 'Cari nama atau kode',
-            prefixIcon: const Padding(
-              padding: EdgeInsets.all(12),
-              child: SearchGlyph(size: 20, color: muted),
+        toolbarHeight: 78,
+        leadingWidth: 54,
+        titleSpacing: 4,
+        backgroundColor: canvas,
+        surfaceTintColor: Colors.transparent,
+        elevation: 0,
+        scrolledUnderElevation: 0,
+        title: Padding(
+          padding: const EdgeInsets.fromLTRB(0, 10, 16, 10),
+          child: TextField(
+            controller: _controller,
+            autofocus: true,
+            textInputAction: TextInputAction.search,
+            onChanged: (value) => _provider?.setQuery(value),
+            decoration: InputDecoration(
+              isDense: true,
+              hintText: 'Cari nama atau kode',
+              contentPadding: const EdgeInsets.symmetric(
+                horizontal: 16,
+                vertical: 14,
+              ),
+              prefixIcon: const Padding(
+                padding: EdgeInsets.all(12),
+                child: SearchGlyph(size: 20, color: muted),
+              ),
+              suffixIcon: _controller.text.isEmpty
+                  ? null
+                  : IconButton(
+                      tooltip: 'Hapus pencarian',
+                      onPressed: _clear,
+                      icon: const Icon(Icons.close_rounded, size: 18),
+                    ),
             ),
-            suffixIcon: _controller.text.isEmpty
-                ? null
-                : IconButton(
-                    tooltip: 'Hapus pencarian',
-                    onPressed: _clear,
-                    icon: const Icon(Icons.close_rounded, size: 18),
-                  ),
           ),
         ),
       ),
