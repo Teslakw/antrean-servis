@@ -18,13 +18,35 @@
   <img src="https://img.shields.io/badge/Flutter-3.47.5-02569B?logo=flutter&logoColor=white" alt="Flutter" />
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white" alt="Android 10+" />
   <img src="https://img.shields.io/badge/version-0.1.0-111318" alt="Version 0.1.0" />
+  <img src="https://img.shields.io/badge/tests-105%20lulus-2E7D32" alt="105 tests" />
 </p>
+
+## Daftar Isi
+
+- [Tentang](#tentang)
+- [Download dan Instal](#download-dan-instal)
+- [Fitur](#fitur)
+- [Alur Aplikasi](#alur-aplikasi)
+- [Alur Status](#alur-status)
+- [Arsitektur](#arsitektur)
+- [Model Data](#model-data)
+- [Struktur Proyek](#struktur-proyek)
+- [Tangkapan Layar](#tangkapan-layar)
+- [Menjalankan dari Source](#menjalankan-dari-source)
+- [Pengujian](#pengujian)
+- [Batasan](#batasan)
+- [Troubleshooting](#troubleshooting)
+- [Branch dan Rilis](#branch-dan-rilis)
+- [Dokumentasi](#dokumentasi)
+- [Kontributor](#kontributor)
 
 ## Tentang
 
 Brave Service membantu teknisi konter mencatat perangkat yang masuk, memantau status pengerjaan, menyimpan riwayat, dan melihat ringkasan harian. Data disimpan lokal sehingga aplikasi tetap berjalan tanpa internet.
 
 Aplikasi ini dibuat untuk alur kerja singkat di meja servis: input cepat, status yang jelas, dan riwayat yang bisa dicek saat pelanggan bertanya.
+
+**Status:** rilis tugas, APK tersedia di GitHub Releases.
 
 ## Download dan Instal
 
@@ -37,7 +59,7 @@ Informasi file:
 | Item | Nilai |
 |---|---|
 | Nama file | `Brave-Service-v0.1.0-release.apk` |
-| Ukuran | ±51,3 MB |
+| Ukuran | sekitar 51,3 MB |
 | Android minimum | Android 10 |
 | Versi | 0.1.0 |
 | SHA-256 | `ADF18C9DBB00181CD44B2B62542F25C768F7DE2AFFAD25817CA3E2250A9F0A24` |
@@ -75,10 +97,49 @@ adb install -r Brave-Service-v0.1.0-release.apk
 | Ringkasan harian | Jumlah masuk, selesai, dan pendapatan |
 | Offline-first | Database sqflite lokal, tetap bisa dipakai tanpa internet |
 
+## Alur Aplikasi
+
+```mermaid
+flowchart TD
+    A[Beranda] --> B[Servis baru]
+    A --> C[Antrean]
+    A --> D[Cari]
+    B --> E[Form servis]
+    E --> F[Simpan]
+    F --> G[Nomor SRV dibuat]
+    G --> H[Detail servis]
+    C --> H
+    D --> H
+    H --> I[Ubah status]
+    I --> J{Selesai?}
+    J -- Ya --> K[Isi biaya final]
+    J -- Tidak --> H
+    K --> H
+    H --> L[Riwayat bertambah]
+    H --> M[Foto kondisi]
+```
+
+Urutan pemakaian singkat:
+
+| Langkah | Layar | Hasil |
+|---|---|---|
+| 1 | Beranda | Melihat ringkasan hari ini dan antrean berikutnya |
+| 2 | Form servis | Mengisi data pelanggan dan perangkat |
+| 3 | Simpan | Nomor antrean otomatis dan detail terbuka |
+| 4 | Detail | Memajukan status dan melihat riwayat |
+| 5 | Selesai | Mengisi biaya final |
+| 6 | Antrean/Cari | Menemukan servis saat pelanggan datang |
+
 ## Alur Status
 
-```text
-Diterima -> Dicek -> Dikerjakan -> Selesai -> Diambil
+```mermaid
+stateDiagram-v2
+    [*] --> Diterima
+    Diterima --> Dicek
+    Dicek --> Dikerjakan
+    Dikerjakan --> Selesai
+    Selesai --> Diambil
+    Diambil --> [*]
 ```
 
 Aturan utama:
@@ -87,6 +148,75 @@ Aturan utama:
 - `Selesai` wajib memiliki biaya final.
 - Status tidak bisa diubah setelah `Diambil`.
 - Setiap perubahan status menulis satu baris riwayat.
+
+## Arsitektur
+
+```mermaid
+flowchart LR
+    UI[Screen / Widget] --> P[ServiceProvider]
+    P --> R[ServiceRepository]
+    R --> DB[(sqflite)]
+    UI --> PS[PhotoStorage]
+    PS --> FS[(Folder foto aplikasi)]
+    H[StatusHistory] --- DB
+```
+
+- Widget tidak membuka database langsung.
+- `ServiceProvider` menjadi sumber data untuk semua layar.
+- Repository menangani query dan transaksi.
+- `PhotoStorage` menyalin foto ke dokumen aplikasi, bukan cache.
+- Detail kontrak ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) dan [docs/CONTRACT.md](docs/CONTRACT.md).
+
+## Model Data
+
+```mermaid
+erDiagram
+    SERVICES ||--o{ STATUS_HISTORY : mencatat
+    SERVICES {
+        int id PK
+        int queue_seq
+        string queue_code
+        string customer_name
+        string phone
+        string device_type
+        string brand
+        text complaint
+        text photo_path
+        int estimated_cost
+        int final_cost
+        string status
+        int date_in
+        int date_done
+        int date_taken
+    }
+    STATUS_HISTORY {
+        int id PK
+        int service_id FK
+        string from_status
+        string to_status
+        int changed_at
+        text note
+    }
+```
+
+Kolom waktu disimpan sebagai epoch milidetik di sqflite. Uang disimpan sebagai `int` rupiah.
+
+## Struktur Proyek
+
+```text
+lib/
+  core/        format, validasi, tema, status, queue code
+  data/        database, DAO, repository
+  models/      Service, ServiceDraft, StatusHistory, enum
+  providers/   ServiceProvider
+  screens/     Beranda, Antrean, Form, Detail, Profil, Cari
+  services/    PhotoStorage
+  widgets/     komponen bersama
+assets/
+  images/      foto perangkat dan logo
+test/          unit test dan widget test
+docs/          PRD, desain, kontrak, pengujian
+```
 
 ## Tangkapan Layar
 
@@ -104,43 +234,6 @@ Aturan utama:
 | Foto | image_picker, path_provider |
 | Format | intl untuk rupiah dan tanggal Indonesia |
 | Target | Android 10+ |
-
-## Arsitektur
-
-```text
-Widget / Screen
-      |
-      v
-ServiceProvider
-      |
-      v
-ServiceRepository
-      |
-      v
-sqflite (perangkat)
-```
-
-- Widget tidak membuka database langsung.
-- `ServiceProvider` menjadi sumber data untuk semua layar.
-- Repository menangani query dan transaksi.
-- Detail kontrak ada di [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) dan [docs/CONTRACT.md](docs/CONTRACT.md).
-
-## Struktur Proyek
-
-```text
-lib/
-  core/        format, validasi, tema, status, queue code
-  data/        database, DAO, repository
-  models/      Service, ServiceDraft, StatusHistory, enum
-  providers/   ServiceProvider
-  screens/     Beranda, Antrean, Form, Detail, Profil, Cari
-  services/    PhotoStorage
-  widgets/     komponen bersama
-assets/
-  images/      foto perangkat dan logo
-test/          unit test dan widget test
-docs/          PRD, desain, kontrak, pengujian, laporan
-```
 
 ## Menjalankan dari Source
 
@@ -223,6 +316,12 @@ Daftar uji lengkap ada di [docs/TESTING.md](docs/TESTING.md).
 | `demo/full-fitur` | Eksperimen fitur tambahan |
 | `main` | Riwayat pengembangan terbaru |
 
+Alur rilis:
+
+```text
+release/soal -> build APK -> GitHub Release v0.1.0 -> download/install
+```
+
 ## Dokumentasi
 
 | Dokumen | Isi |
@@ -239,9 +338,9 @@ Daftar uji lengkap ada di [docs/TESTING.md](docs/TESTING.md).
 
 ## Kontributor
 
-- [@Teslakw](https://github.com/Teslakw) — beranda, daftar, detail, komponen, nota, dan integrasi UI
-- [@PonMaplee](https://github.com/PonMaplee) — database, provider, aturan status, sinkronisasi
-- [@kadekmahesa28](https://github.com/kadekmahesa28) — form, WhatsApp, foto kondisi, pengujian
+- [@Teslakw](https://github.com/Teslakw) - beranda, daftar, detail, komponen, nota, dan integrasi UI
+- [@PonMaplee](https://github.com/PonMaplee) - database, provider, aturan status, sinkronisasi
+- [@kadekmahesa28](https://github.com/kadekmahesa28) - form, WhatsApp, foto kondisi, pengujian
 
 ## Lisensi
 
