@@ -46,7 +46,8 @@ Brave Service membantu teknisi konter mencatat perangkat yang masuk, memantau st
 
 Aplikasi ini dibuat untuk alur kerja singkat di meja servis: input cepat, status yang jelas, dan riwayat yang bisa dicek saat pelanggan bertanya.
 
-**Status:** rilis tugas, APK tersedia di GitHub Releases.
+**Status:** rilis tugas, APK tersedia di GitHub Releases.  
+**Panduan bergambar:** [docs/GUIDE.md](docs/GUIDE.md)
 
 ## Download dan Instal
 
@@ -326,6 +327,7 @@ release/soal -> build APK -> GitHub Release v0.1.0 -> download/install
 
 | Dokumen | Isi |
 |---|---|
+| [Panduan bergambar](docs/GUIDE.md) | Alur pemakaian dengan screenshot setiap layar |
 | [PRD](docs/PRD.md) | Lingkup, aturan bisnis, kriteria terima |
 | [Arsitektur](docs/ARCHITECTURE.md) | Layer dan alur data |
 | [Data Model](docs/DATA-MODEL.md) | Skema database dan enum |
