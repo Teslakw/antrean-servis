@@ -94,7 +94,19 @@ Detail menampilkan:
 
 Tombol bawah memajukan status satu langkah. Status `Selesai` meminta biaya final; status `Diambil` menghilangkan tombol perubahan status.
 
-## 6. Pencarian
+## 7. Dialog Biaya Final
+
+<img src="guide-images/07-dialog-biaya.png" width="320" alt="Dialog biaya final" />
+
+Saat status diubah menjadi `Selesai`, aplikasi meminta biaya final. Nilai estimasi dipakai sebagai isian awal. Biaya harus berupa angka rupiah dan tidak boleh negatif.
+
+## 8. Konfirmasi Diambil
+
+<img src="guide-images/08-dialog-ambil.png" width="320" alt="Konfirmasi pengambilan" />
+
+Sebelum status menjadi `Diambil`, aplikasi menampilkan biaya final dan meminta konfirmasi. Setelah dikonfirmasi, status tidak bisa diubah lagi.
+
+## 9. Pencarian
 
 <img src="guide-images/06-cari.png" width="320" alt="Halaman pencarian" />
 
