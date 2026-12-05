@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
 import '../core/formatters.dart';
-import '../models/enums.dart';
 import '../models/service.dart';
 import 'overdue_badge.dart';
+import 'service_photo.dart';
 import 'status_badge.dart';
-import 'tinted_image.dart';
 
 /// Kartu ringkas satu data servis untuk daftar Antrean, Cari, dan Notifikasi.
 class ServiceCard extends StatelessWidget {
@@ -23,9 +22,6 @@ class ServiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asset = service.deviceType == DeviceType.laptop
-        ? 'assets/images/device-laptop.jpg'
-        : 'assets/images/device-phone.jpg';
     final reference = now ?? DateTime.now();
 
     return DecoratedBox(
@@ -52,7 +48,7 @@ class ServiceCard extends StatelessWidget {
                     child: SizedBox(
                       width: 86,
                       height: 86,
-                      child: TintedImage(asset: asset),
+                      child: ServicePhoto(service: service),
                     ),
                   ),
                   const SizedBox(width: 12),

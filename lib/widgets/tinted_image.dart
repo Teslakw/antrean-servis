@@ -1,15 +1,19 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 
 /// Foto lokal dengan warna asli yang sedikit diturunkan saturasinya.
 class TintedImage extends StatelessWidget {
   const TintedImage({
     required this.asset,
+    this.file,
     this.fit = BoxFit.cover,
     this.alignment = Alignment.center,
     super.key,
   });
 
   final String asset;
+  final File? file;
   final BoxFit fit;
   final Alignment alignment;
 
@@ -28,12 +32,25 @@ class TintedImage extends StatelessWidget {
       children: [
         ColorFiltered(
           colorFilter: _adjust,
-          child: Image.asset(
-            asset,
-            fit: fit,
-            alignment: alignment,
-            filterQuality: FilterQuality.medium,
-          ),
+          child: file == null
+              ? Image.asset(
+                  asset,
+                  fit: fit,
+                  alignment: alignment,
+                  filterQuality: FilterQuality.medium,
+                )
+              : Image.file(
+                  file!,
+                  fit: fit,
+                  alignment: alignment,
+                  filterQuality: FilterQuality.medium,
+                  errorBuilder: (context, error, stackTrace) => Image.asset(
+                    asset,
+                    fit: fit,
+                    alignment: alignment,
+                    filterQuality: FilterQuality.medium,
+                  ),
+                ),
         ),
         const DecoratedBox(
           decoration: BoxDecoration(

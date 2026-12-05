@@ -2,11 +2,10 @@ import 'package:flutter/material.dart';
 
 import '../core/app_theme.dart';
 import '../core/formatters.dart';
-import '../models/enums.dart';
 import '../models/service.dart';
 import 'overdue_badge.dart';
+import 'service_photo.dart';
 import 'status_badge.dart';
-import 'tinted_image.dart';
 
 /// Kartu servis berfoto untuk carousel di Beranda.
 class FeaturedServiceCard extends StatelessWidget {
@@ -23,9 +22,6 @@ class FeaturedServiceCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final asset = service.deviceType == DeviceType.laptop
-        ? 'assets/images/device-laptop.jpg'
-        : 'assets/images/device-phone.jpg';
     final reference = now ?? DateTime.now();
 
     return SizedBox(
@@ -54,7 +50,7 @@ class FeaturedServiceCard extends StatelessWidget {
                     child: Stack(
                       fit: StackFit.expand,
                       children: [
-                        TintedImage(asset: asset),
+                        ServicePhoto(service: service),
                         Positioned(
                           top: 10,
                           left: 10,

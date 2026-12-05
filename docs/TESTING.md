@@ -9,7 +9,7 @@ flutter test
 
 Keduanya wajib lulus sebelum pull request di-merge. CI menjalankan perintah yang sama pada setiap push ke `main` dan setiap pull request.
 
-Hasil 29 November 2026: `flutter test` 104 lulus. `flutter analyze` tidak menemukan error atau warning; Flutter 3.50.1 memunculkan 30 info deprecation `material.dart`, sedangkan CI memakai Flutter 3.47.5.
+Hasil 5 Desember 2026: `flutter test` 106 lulus. `flutter analyze` bersih. Flutter 3.50.1 memunculkan info deprecation `material.dart`, sedangkan CI memakai Flutter 3.47.5.
 
 ## Test otomatis yang sudah ada
 
@@ -27,6 +27,7 @@ Hasil 29 November 2026: `flutter test` 104 lulus. `flutter analyze` tidak menemu
 | `test/widgets/queue_list_screen_test.dart` | Pencarian, filter, keadaan kosong |
 | `test/widgets/notifications_screen_test.dart` | Grup dan aktivitas notifikasi |
 | `test/widgets/shared_widgets_test.dart` | Ringkasan dan dock tanpa overflow |
+| `test/services/photo_storage_test.dart` | Salin/hapus foto dan deteksi file foto yang masih ada |
 | `test/widgets/splash_screen_test.dart` | Splash selesai otomatis |
 | `test/core/notification_feed_test.dart` | Event notifikasi dan label grup |
 
