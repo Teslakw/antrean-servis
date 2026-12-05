@@ -108,6 +108,18 @@ void main() {
     expect(result.status, PhotoPickStatus.failed);
   });
 
+  test('existingFile hanya mengembalikan file yang benar-benar ada', () {
+    final source = createSourceFile();
+
+    expect(PhotoStorage.existingFile(source.path)?.path, source.path);
+    expect(PhotoStorage.existingFile(null), isNull);
+    expect(PhotoStorage.existingFile(''), isNull);
+    expect(
+      PhotoStorage.existingFile('${sourceDirectory.path}/hilang.jpg'),
+      isNull,
+    );
+  });
+
   test('delete menghapus file yang ada dan aman untuk path kosong', () async {
     final source = createSourceFile();
     final storage = createStorage(_FakeImagePicker(file: XFile(source.path)));

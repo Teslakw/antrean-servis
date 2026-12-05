@@ -77,8 +77,11 @@ class PhotoStorage {
     }
   }
 
-  static bool fileExists(String? path) {
-    if (path == null || path.isEmpty) return false;
-    return File(path).existsSync();
+  static File? existingFile(String? path) {
+    if (path == null || path.isEmpty) return null;
+    final file = File(path);
+    return file.existsSync() ? file : null;
   }
+
+  static bool fileExists(String? path) => existingFile(path) != null;
 }

@@ -35,6 +35,10 @@ Beranda menampilkan:
 
 Tombol **+** di tengah dock membuka form servis baru.
 
+Kartu **Servis terbaru** memakai foto kondisi yang diunggah. Aset laptop atau HP bawaan hanya dipakai sebagai fallback bila servis belum punya foto.
+
+<img src="guide-images/09-beranda-kartu.png" width="320" alt="Kartu servis memakai foto asli" />
+
 ## 2. Antrean
 
 <img src="guide-images/02-antrean.png" width="320" alt="Daftar antrean" />
@@ -79,6 +83,10 @@ Foto kondisi bersifat opsional.
 4. Tekan **Hapus foto** untuk membatalkan pilihan.
 
 File foto disalin ke folder dokumen aplikasi. Path disimpan di database dan ditampilkan kembali di halaman detail. Jika file hilang, detail memakai aset perangkat sebagai fallback.
+
+<img src="guide-images/10-form-foto-preview.png" width="320" alt="Preview foto kondisi di form" />
+
+Setelah foto dipilih, preview langsung tampil di form. Foto yang sama dipakai di kartu Beranda, daftar Antrean, hasil pencarian, dan hero detail.
 
 ## 5. Detail Servis
 
