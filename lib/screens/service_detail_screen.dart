@@ -143,9 +143,9 @@ class _ServiceDetailScreenState extends State<ServiceDetailScreen> {
           ),
           SliverToBoxAdapter(
             child: Transform.translate(
-              offset: const Offset(0, -28),
+              offset: const Offset(0, -16),
               child: Container(
-                padding: const EdgeInsets.fromLTRB(20, 22, 20, 40),
+                padding: const EdgeInsets.fromLTRB(20, 34, 20, 40),
                 decoration: const BoxDecoration(
                   color: surface,
                   borderRadius: BorderRadius.vertical(
