@@ -1,3 +1,4 @@
+import 'package:antrean_servis/core/formatters.dart';
 import 'package:antrean_servis/data/service_repository.dart';
 import 'package:antrean_servis/providers/service_provider.dart';
 import 'package:antrean_servis/screens/notifications_screen.dart';
@@ -32,11 +33,14 @@ void main() {
   }
 
   testWidgets('menampilkan grup dan aktivitas servis', (tester) async {
-    await pumpNotifications(tester);
+    final provider = await pumpNotifications(tester);
+    final budi = provider.allServices.firstWhere(
+      (service) => service.queueCode == 'SRV-001',
+    );
 
     expect(find.text('Hari ini'), findsOneWidget);
     expect(find.text('Kemarin'), findsOneWidget);
-    expect(find.text('26 November 2026'), findsOneWidget);
+    expect(find.text(formatTanggalBulan(budi.dateIn)), findsOneWidget);
     expect(find.text('Servis SRV-006 diterima'), findsOneWidget);
     expect(find.text('Servis SRV-004 selesai'), findsOneWidget);
     expect(find.text('Servis SRV-003 lewat 4 hari'), findsOneWidget);
