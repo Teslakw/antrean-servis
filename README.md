@@ -18,7 +18,7 @@
   <img src="https://img.shields.io/badge/Flutter-3.47.5-02569B?logo=flutter&logoColor=white" alt="Flutter" />
   <img src="https://img.shields.io/badge/Android-10%2B-3DDC84?logo=android&logoColor=white" alt="Android 10+" />
   <img src="https://img.shields.io/badge/version-0.1.0-111318" alt="Version 0.1.0" />
-  <img src="https://img.shields.io/badge/tests-105%20lulus-2E7D32" alt="105 tests" />
+  <img src="https://img.shields.io/badge/tests-106%20lulus-2E7D32" alt="106 tests" />
 </p>
 
 ## Daftar Isi
@@ -222,9 +222,11 @@ docs/          PRD, desain, kontrak, pengujian
 
 ## Tangkapan Layar
 
-| Beranda | Antrean | Detail |
-|---|---|---|
-| ![Beranda](docs/team/screenshots/beranda.png) | ![Antrean](docs/team/screenshots/antrean.png) | ![Detail](docs/team/screenshots/detail.png) |
+| Beranda | Servis terbaru | Antrean | Detail |
+|---|---|---|---|
+| ![Beranda](docs/guide-images/01-beranda.png) | ![Kartu servis dengan foto asli](docs/guide-images/09-beranda-kartu.png) | ![Antrean](docs/guide-images/02-antrean.png) | ![Detail](docs/guide-images/05-detail.png) |
+
+Kartu servis memakai foto kondisi yang diunggah. Aset perangkat hanya menjadi fallback bila servis belum memiliki foto.
 
 ## Teknologi
 
