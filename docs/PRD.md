@@ -4,7 +4,7 @@ Versi 1.0 · 27 November 2026 · Flutter, Provider, sqflite
 
 ## 1. Ringkasan
 
-Aplikasi Android untuk satu konter servis kecil. Teknisi mencatat perangkat yang masuk, memindahkan status pengerjaan, dan memberi tahu pelanggan lewat WhatsApp saat perangkat selesai. Data disimpan di perangkat, jadi aplikasi tetap jalan tanpa internet.
+Aplikasi Android untuk satu konter servis kecil. Teknisi mencatat perangkat yang masuk, memindahkan status pengerjaan, dan menyimpan foto kondisi perangkat. Data disimpan di perangkat, jadi aplikasi tetap jalan tanpa internet.
 
 Masalah yang diselesaikan: catatan servis yang tersebar di buku tulis dan chat membuat status sulit dicek, pelanggan menanyakan hal yang sama berulang, dan pemilik tidak tahu berapa perangkat masuk dan berapa uang masuk hari itu.
 
@@ -16,7 +16,7 @@ Rumusan masalah di atas berasal dari brief tugas. Kalau laporan butuh angka lapa
 |---|---|---|
 | Pencatatan lebih cepat dari buku tulis | Satu entri selesai di bawah 60 detik | Stopwatch, 10 entri berturut-turut di perangkat uji |
 | Status bisa dijawab tanpa membuka buku | Semua servis aktif punya status dan riwayat waktu | Periksa isi database setelah uji alur |
-| Pelanggan tidak ditelepon satu per satu | Pesan WhatsApp terisi nomor antrean dan biaya | Uji tombol kabari pada 5 data |
+| Status dan riwayat mudah dicek | Timeline menampilkan perubahan status dan waktu | Uji alur status sampai `Diambil` |
 | Ringkasan harian bisa dipercaya | Angka ringkasan sama dengan hitungan manual | Bandingkan dengan data uji yang dihitung tangan |
 
 Target waktu adalah target yang harus diukur saat pengujian, bukan klaim hasil.
@@ -42,6 +42,7 @@ Aplikasi berjalan lokal di satu perangkat tanpa login. Siapa pun yang memegang H
 6. Ringkasan hari ini: masuk, selesai, pendapatan.
 7. Data lokal, format rupiah dan tanggal Indonesia.
 8. State management Provider.
+9. Foto kondisi perangkat opsional dari kamera atau galeri.
 
 ### 4.2 Di luar lingkup
 
@@ -53,7 +54,7 @@ Stok sparepart, pembayaran online, multi-cabang, aplikasi pelanggan, grafik lapo
 
 **Pengerjaan.** Antrean → pilih kartu → detail → "Ubah ke Dicek" → konfirmasi → riwayat bertambah. Sampai `Diambil`.
 
-**Selesai dan kabari.** Detail → "Ubah ke Selesai" → dialog biaya final terisi dari estimasi → simpan → tombol "Kabari pelanggan" aktif → WhatsApp terbuka dengan pesan terisi.
+**Selesai dan diambil.** Detail ? "Ubah ke Selesai" ? dialog biaya final terisi dari estimasi ? simpan ? lanjut "Ubah ke Diambil" ? konfirmasi.
 
 **Cari saat pelanggan datang.** Antrean → ketik nama atau `SRV-` → pilih hasil → detail.
 
@@ -68,7 +69,7 @@ Stok sparepart, pembayaran online, multi-cabang, aplikasi pelanggan, grafik lapo
 | BR-05 | `dateDone` diisi saat menjadi `Selesai`, `dateTaken` saat menjadi `Diambil` |
 | BR-06 | Servis ditandai lewat waktu bila selisih hari kalender lebih dari 3 dan status belum `Selesai` atau `Diambil` |
 | BR-07 | Tanggal masuk tidak boleh masa depan. Tanggal lampau boleh untuk input susulan |
-| BR-08 | Nomor HP disimpan sebagai digit seperti diketik. Normalisasi ke `62` hanya saat membuka WhatsApp |
+| BR-08 | Nomor HP disimpan sebagai digit seperti diketik dan harus 10 sampai 13 digit |
 | BR-09 | Estimasi boleh kosong. Biaya final wajib saat `Selesai`. Keduanya bilangan bulat, tidak negatif |
 | BR-10 | Status tidak bisa diubah setelah `Diambil` |
 | BR-11 | Satu pelanggan boleh punya beberapa servis aktif. Nomor HP tidak unik |
@@ -122,6 +123,7 @@ Setiap kebutuhan punya tiket. Nomor tiket mengacu ke GitHub Issues.
 | FR-20 | Simpan membuat nomor antrean dalam satu transaksi, lalu membuka detail dengan SnackBar berisi kode | #2, #6 |
 | FR-21 | Tombol simpan tidak bisa ditekan dua kali saat proses berjalan | #2 |
 | FR-22 | Keluar dari form terisi memunculkan konfirmasi buang perubahan | #2 |
+| FR-22a | Foto kondisi opsional dari kamera atau galeri; preview dan hapus foto di form | #2, #39, #40 |
 
 ### 7.5 Detail servis
 
@@ -131,13 +133,6 @@ Setiap kebutuhan punya tiket. Nomor tiket mengacu ke GitHub Issues.
 | FR-24 | Tombol hanya menampilkan satu langkah berikutnya. `Diambil` tidak punya tombol | #5 |
 | FR-25 | Konfirmasi sebelum ubah status. `Selesai` membuka dialog biaya final, `Diambil` membuka ringkasan biaya | #5 |
 | FR-26 | Timeline riwayat urut lama ke baru, format `27 Nov 2026, 14.05` | #5 |
-| FR-27 | Tombol "Kabari pelanggan" aktif saat `Selesai` atau `Diambil` | #5, #10 |
-| FR-28 | Tombol "Bagikan nota" aktif saat `Selesai` atau `Diambil` | #5, #11 |
-| FR-29 | Aksi chat membuka WhatsApp tanpa pesan otomatis | #5, #10 |
-| FR-30 | Hapus servis hanya untuk `Diterima` atau `Dicek`, dengan dua konfirmasi | Belum ada tiket |
-| FR-31 | Edit data sebelum `Dikerjakan`, nomor antrean tidak berubah | Belum ada tiket |
-
-FR-30 dan FR-31 masuk cadangan. Buat tiket baru hanya kalau MVP dan nilai tambah sudah lulus uji.
 
 ## 8. Validasi dan pesan
 
@@ -188,20 +183,20 @@ Daftar uji otomatis dan manual ada di `docs/TESTING.md`. Setiap tiket menyebut u
 
 ## 15. Cara kerja dan pembagian
 
-Tiga orang. Teslakw memegang beranda, daftar, detail, komponen bersama, dan nota PDF, Mangde memegang lapisan data dan API, Mahesa memegang form dan WhatsApp. Nama, fitur per layar, tiket per orang, dan urutan tahap ada di `docs/team/README.md`. Panduan AI untuk masing-masing anggota ada di `docs/team/AI-GUIDE.md`.
+Tiga orang. Teslakw memegang beranda, daftar, detail, dan komponen bersama, Mangde memegang lapisan data dan sqflite, Mahesa memegang form, foto, dan pengujian. Nama, fitur per layar, tiket per orang, dan urutan tahap ada di `docs/team/README.md`. Panduan AI untuk masing-masing anggota ada di `docs/team/AI-GUIDE.md`.
 
 | Peran | Isi | Tiket |
 |---|---|---|
-| FE | Semua layar, komponen bersama, tema, format tampilan | #1 sampai #5 |
-| BE inti | Model, sqflite, provider, aturan status, integrasi | #6 sampai #9 |
-| BE pendukung | WhatsApp, nota, pengujian, rilis, laporan | #10 sampai #14 |
+| FE | Semua layar, komponen bersama, tema, format tampilan | #1, #3, #4, #5, #32 |
+| BE inti | Model, sqflite, provider, aturan status, integrasi, foto | #6, #7, #8, #9, #39 |
+| BE pendukung | Form, foto, pengujian, rilis, laporan | #2, #12, #13, #40 |
 
 Pekerjaan mengikuti tiket GitHub, bukan jadwal tanggal. Urutan yang disarankan:
 
 1. FE mengerjakan #1 dan #2. BE inti mengerjakan #6.
 2. Setelah #1 selesai, FE mengerjakan #3, #4, #5.
 3. BE inti melanjutkan #7 dan #8, lalu #9 setelah layar detail selesai.
-4. BE pendukung mengerjakan #10 dan #11 setelah #5, lalu #12 dan #13.
+4. BE pendukung mengerjakan #12 dan #13 setelah #9 selesai.
 
 Tiket yang masih menunggu diberi label `blocked`. Jangan mulai tiket berlabel itu.
 
@@ -217,9 +212,6 @@ Aturan kerja:
 | Risiko | Dampak | Penanganan |
 |---|---|---|
 | FE menjadi bottleneck karena empat layar | Tiket lain menunggu | #1 dikerjakan lebih dulu supaya layar berikutnya cepat, komponen dipakai ulang |
-| API dikerjakan terlalu awal | MVP tidak selesai | API hanya dibuka setelah MVP dan nilai tambah lulus uji |
-| WhatsApp tidak terbuka di Android 11 | Demo nilai tambah gagal | Blok `<queries>` ditambahkan sejak awal, diuji di HP fisik |
-| Format nomor beragam | Pesan gagal terkirim | Normalisasi `62`, uji T-04 dan T-13 |
 | Data hilang saat ganti HP atau aplikasi dihapus | Catatan hilang | Data tersimpan lokal di satu perangkat; batasan ditulis di laporan |
 | Tanggal perangkat diubah | Penanda lewat waktu meleset | Dicatat sebagai batasan yang diterima |
 | Merge bentrok | Waktu habis | Kepemilikan file per peran |
@@ -232,8 +224,7 @@ Aturan kerja:
 - Status hanya maju satu langkah, setiap perubahan tercatat.
 - Daftar bisa difilter, dicari, dan menandai servis lewat 3 hari.
 - Ringkasan hari ini cocok dengan hitungan manual.
-- Format rupiah dan tanggal Indonesia benar di semua layar dan nota.
-- Tombol WhatsApp mengisi pesan sesuai template dan nomor format `62`.
+- Format rupiah dan tanggal Indonesia benar di semua layar.
 - Keadaan kosong, memuat, dan galat ada di layar yang menampilkan data.
 - `flutter analyze` bersih, test lulus, uji manual dicatat.
 - README berisi cara menjalankan dan batasan.
@@ -241,9 +232,8 @@ Aturan kerja:
 
 ## 18. Keputusan yang masih terbuka
 
-1. Nama bengkel dan kota untuk judul serta nota.
+1. Nama bengkel dan kota untuk judul aplikasi.
 2. Dasar pendapatan: `Diambil` (dipakai sekarang) atau `Selesai`.
-3. API masuk lingkup atau tetap cadangan.
 4. Target platform: Android saja atau perlu iOS dan web.
 5. Status boleh mundur untuk koreksi salah tekan atau tetap maju saja.
 6. Nama tiga anggota dan tenggat pengumpulan.
