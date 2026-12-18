@@ -136,7 +136,6 @@ Langkah:
 5. Kerjakan hanya tiket ini. Jangan mengubah file di luar area profil.
 6. Satu tiket satu branch satu pull request. PR harus menulis: Closes #$($first.Number)
 7. Jangan push langsung ke main. Tunggu label lulus sebelum tiket berikutnya.
-8. Jangan commit config/supabase.json. Jangan memakai service_role di aplikasi.
 
 $style
 

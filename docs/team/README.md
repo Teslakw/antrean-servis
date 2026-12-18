@@ -8,9 +8,9 @@ Peta tiket ringkas yang dipin ada di issue [#30](https://github.com/Teslakw/antr
 
 | Nama | GitHub | Fokus | Kekuatan | Tiket | Profil |
 |---|---|---|---|---|---|
-| Teslakw | @Teslakw | Beranda, Daftar, Detail, komponen, nota PDF | Terbiasa Flutter dan UI | #1, #3, #4, #5, #11, #32 | [teslakw.md](teslakw.md) |
-| Mangde | @PonMaplee | Lapisan data, integrasi, API, skema Supabase | Kuat di logika dan struktur kode | #6, #7, #8, #9, #14, #31 | [mangde.md](mangde.md) |
-| Mahesa | @kadekmahesa28 | Form servis, WhatsApp, test, rilis | Bisa coding, GitHub masih baru | #2, #10, #12, #13 | [mahesa.md](mahesa.md) |
+| Teslakw | @Teslakw | Beranda, Daftar, Detail, komponen | Terbiasa Flutter dan UI | #1, #3, #4, #5, #32 | [teslakw.md](teslakw.md) |
+| Mangde | @PonMaplee | Lapisan data, integrasi, sqflite | Kuat di logika dan struktur kode | #6, #7, #8, #9, #39 | [mangde.md](mangde.md) |
+| Mahesa | @kadekmahesa28 | Form servis, foto, test, rilis | Bisa coding, GitHub masih baru | #2, #12, #13, #40 | [mahesa.md](mahesa.md) |
 
 ## Fitur per layar
 
@@ -19,7 +19,7 @@ Peta tiket ringkas yang dipin ada di issue [#30](https://github.com/Teslakw/antr
 | Beranda | Tiga kartu ringkasan (masuk, selesai, pendapatan), nomor antrean berikutnya, 5 servis terbaru, buka detail, keadaan kosong/memuat/galat | Teslakw |
 | Daftar antrean | Cari nama atau kode, chip filter status dengan jumlah, kartu servis, badge lewat waktu, tarik untuk muat ulang, keadaan kosong dan tidak ada hasil | Teslakw |
 | Form servis | Field nama, HP, perangkat, merek, keluhan, tanggal, estimasi; validasi; simpan dengan nomor antrean; cegah dobel simpan; konfirmasi buang perubahan | Mahesa |
-| Detail servis | Info servis, timeline riwayat, tombol ubah status, dialog biaya final, tombol WhatsApp dan nota | Teslakw |
+| Detail servis | Info servis, foto kondisi, timeline riwayat, tombol ubah status, dialog biaya final | Teslakw |
 
 Beranda dipegang Teslakw dan menjadi acuan pola layar: susunan kartu, jarak, keadaan kosong, dan gaya komponen. Layar lain mengikuti pola itu supaya tampilan tetap konsisten.
 
@@ -29,11 +29,11 @@ Lapisan bersama:
 |---|---|---|
 | Komponen UI | `StatusBadge`, `OverdueBadge`, `ServiceCard`, `SummaryCard`, keadaan kosong/memuat/galat, tema | Teslakw |
 | Data | Model, enum, sqflite, provider, validasi, nomor antrean | Mangde |
-| Layanan | WhatsApp dan manifest Android | Mahesa |
+| Layanan | Foto kondisi dan manifest Android | Mahesa |
 
-## Nilai tambah
+## Lingkup rilis
 
-#11 nota PDF dipegang Teslakw, #14 API dan #31 perapian skema Supabase dipegang Mangde. Ketiganya dikerjakan setelah tiket inti selesai dan tetap lewat Review gate. WhatsApp (#10) sudah termasuk tiket inti Mahesa.
+Versi soal berfokus pada alur antrean servis, data lokal sqflite, dan foto kondisi. Fitur di luar itu tidak termasuk APK rilis.
 
 ## Urutan pengerjaan
 
@@ -45,8 +45,8 @@ Tahap hanya urutan kasar. Yang mengikat adalah label `siap`, label `blocked`, da
 |---|---|---|
 | 1 | #1 komponen, #2 form servis, #6 database sqflite | tidak ada |
 | 2 | #3 daftar antrean, #4 beranda, #7 provider sqflite, #8 status dan riwayat | #1 untuk layar, #6 untuk data |
-| 3 | #5 detail servis, #10 WhatsApp, #11 nota, #32 ringkasan Beranda | #1 dan #6; #32 setelah #3 dan #5 |
-| 4 | #9 integrasi, #12 test dan uji manual, #13 rilis, #14 API, #31 skema Supabase | #7, #8, dan #5; #31 setelah #6 |
+| 3 | #5 detail servis, #32 ringkasan Beranda, #39 path foto, #40 foto kondisi | #1 dan #6; #32 setelah #3 dan #5; #40 setelah #2 dan #39 |
+| 4 | #9 integrasi, #12 test dan uji manual, #13 rilis | #7, #8, #9, #12, #39, dan #40 |
 
 Aturan keras: tiket berlabel `blocked` atau belum berlabel `siap` belum boleh dikerjakan. Sebelum mulai, buka tiket dan periksa baris **Tergantung**. Kalau tiket prasyarat masih terbuka, berhenti.
 

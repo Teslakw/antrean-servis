@@ -18,7 +18,7 @@ Beranda dan Daftar menjadi acuan pola layar untuk Form dan Detail. Kerjakan #3 s
 - Ingatkan kontrak: layar hanya memanggil `ServiceProvider`, tidak membuka database.
 
 ## Batas file
-`lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/screens/notifications_screen.dart`, `lib/screens/profile_screen.dart`, `lib/screens/search_screen.dart`, `lib/widgets/`, `lib/app.dart`, `lib/main.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/core/supabase_bootstrap.dart`, `lib/services/receipt_service.dart`, `assets/`, `config/`, `supabase/`, `android/app/src/main/res/`, `pubspec.*`.
+`lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/screens/profile_screen.dart`, `lib/screens/search_screen.dart`, `lib/widgets/`, `lib/app.dart`, `lib/main.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `assets/`, `config/`, `android/app/src/main/res/`, `pubspec.*`.
 
 ## Checklist sebelum pull request
 - [ ] `PlaceholderView` di layar itu sudah dihapus.
