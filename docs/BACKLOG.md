@@ -13,17 +13,11 @@ Sumber kebenaran adalah GitHub Issues. Tabel ini ringkasan supaya agen dan anggo
 | 7 | Provider dengan sqflite | Mangde | 2 | 6 | selesai | MVP |
 | 8 | Aturan status dan riwayat di sqflite | Mangde | 2 | 6 | selesai | MVP |
 | 9 | Integrasi repository nyata | Mangde | 4 | 5, 7, 8 | siap | MVP |
-| 10 | Kabari pelanggan lewat WhatsApp | Mahesa | 3 | 5 | antre setelah #2 | Bonus |
-| 11 | Nota PDF | Teslakw | 3 | 5, 7 | siap | Bonus |
 | 12 | Test tambahan dan uji manual | Mahesa | 4 | 7, 8 | siap | MVP |
 | 13 | APK, README, laporan, video | Mahesa | 4 | 9, 12 | menunggu #9, #12 | MVP |
-| 14 | Sinkronisasi API | Mangde | 4 | 9, 12 | menunggu #9, #12; setup Supabase selesai (#28) | Bonus |
-| 31 | Rapikan skema Supabase dan migrasinya | Mangde | 4 | 7, 8 | siap setelah #9 | Bonus |
-| 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | menunggu #9 | Bonus |
-| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | menunggu #2, #39 | Bonus |
 | 32 | Rapikan ringkasan hari ini dan daftar terbaru di Beranda | Teslakw | 3 | - | selesai | MVP |
-
-Setup awal Supabase sudah selesai di #28. Tiket #31 mengaudit skema, lalu #14 mengerjakan sinkronisasi.
+| 39 | Simpan path foto kondisi di database lokal | Mangde | 4 | 9 | selesai | MVP |
+| 40 | Ambil dan tampilkan foto kondisi perangkat | Mahesa | 4 | 2, 39 | selesai | MVP |
 
 ## Aturan tiket
 

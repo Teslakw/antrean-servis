@@ -151,7 +151,7 @@ flowchart LR
 ```
 
 - Database dan foto tetap di perangkat.
-- Tidak ada login atau sinkronisasi pada build ini.
+- Aplikasi langsung dipakai tanpa login.
 - Menghapus data aplikasi akan menghapus servis dan foto terkait.
 
 ## Pekerjaan Harian
@@ -178,9 +178,8 @@ flowchart LR
 
 ## Batasan Build
 
-- Satu perangkat, belum ada sinkronisasi.
-- Belum ada login atau akun.
-- Belum ada WhatsApp dan nota PDF pada build ini.
+- Aplikasi berjalan di satu perangkat dan tidak memerlukan login.
+- Data servis dan foto tersimpan lokal di perangkat.
 - Uji kamera dan galeri di HP fisik masih perlu dilakukan.
 
 ## Unduh APK

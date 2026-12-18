@@ -8,7 +8,7 @@ Catatan keputusan yang sudah diambil, alasannya, dan akibatnya. Format ringkas, 
 
 **Keputusan:** data disimpan di perangkat memakai sqflite. Aplikasi berjalan penuh tanpa jaringan.
 
-**Akibat:** tidak ada data bersama antarperangkat. Sinkronisasi hanya lewat API di tahap cadangan. Cadangan data manual belum ada.
+**Akibat:** data hanya ada di satu perangkat. Aplikasi berjalan tanpa layanan eksternal dan tanpa internet.
 
 ## ADR-002: Provider untuk state management
 
@@ -56,20 +56,4 @@ Catatan keputusan yang sudah diambil, alasannya, dan akibatnya. Format ringkas, 
 
 **Keputusan:** tidak ada autentikasi di MVP.
 
-**Akibat:** siapa pun yang memegang HP bisa mengubah data. Login baru relevan bila API dan sinkronisasi dikerjakan.
-
-## ADR-008: API hanya setelah MVP lulus uji
-
-**Konteks:** sinkronisasi menambah pekerjaan besar dan berisiko menunda fitur wajib.
-
-**Keputusan:** Supabase atau mockapi.io hanya dikerjakan setelah MVP dan nilai tambah lulus uji.
-
-**Akibat:** tugas tetap bisa dikumpulkan tanpa API. Kalau API dikerjakan, dipakai pola local-first dengan `updated_at` terbaru menang.
-
-## ADR-009: Supabase sebagai backend awal
-
-**Konteks:** aplikasi perlu menyimpan data untuk dibuka dari beberapa perangkat. Mockapi.io tidak punya autentikasi dan aturan akses, sedangkan data pelanggan tidak boleh terbuka bagi siapa pun yang tahu URL.
-
-**Keputusan:** memakai Supabase untuk backend. Tahap ini hanya setup awal: skema, RLS, auth, dan config. Aplikasi tetap local-first dengan sqflite. Sinkronisasi belum dikerjakan.
-
-**Akibat:** perlu layar login dan repository remote di tahap berikutnya. Anon key aman dipakai hanya jika RLS aktif. Data pelanggan tetap bisa dibaca offline dari sqflite.
+**Akibat:** siapa pun yang memegang HP bisa mengubah data. Versi soal berjalan lokal di satu perangkat.

@@ -49,14 +49,13 @@ Jangan menulis kode untuk tiket berlabel `blocked` atau belum berlabel `siap`. S
 | Mengerjakan tiket sebagai anggota tim | `docs/team/README.md`, lalu profil di `docs/team/` |
 | Menjadi AI pendamping anggota | `docs/team/AI-GUIDE.md` |
 | Memasang atau memperbaiki toolchain | `docs/SETUP.md` |
-| Menyiapkan atau memakai Supabase | `docs/SUPABASE.md` |
 
 ## Area file per orang
 
 | Nama | File yang dipegang |
 |---|---|
-| Teslakw | `lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/screens/notifications_screen.dart`, `lib/screens/profile_screen.dart`, `lib/screens/search_screen.dart`, `lib/screens/splash_screen.dart`, `lib/widgets/`, `lib/app.dart`, `lib/main.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/core/supabase_bootstrap.dart`, `lib/core/notification_feed.dart`, `lib/services/receipt_service.dart`, `lib/services/notification_sound.dart`, `lib/providers/service_provider.dart`, `test/core/`, `assets/`, `config/`, `supabase/`, `android/app/src/main/res/`, `AndroidManifest.xml`, `.gitignore` |
-| Mangde | `lib/models/`, `lib/data/`, `lib/providers/`, `lib/core/validators.dart`, `lib/core/queue_code.dart`, `lib/services/sync_service.dart`, `supabase/migrations/` |
+| Teslakw | `lib/screens/home_screen.dart`, `lib/screens/queue_list_screen.dart`, `lib/screens/service_detail_screen.dart`, `lib/screens/search_screen.dart`, `lib/screens/splash_screen.dart`, `lib/widgets/`, `lib/app.dart`, `lib/main.dart`, `lib/core/app_theme.dart`, `lib/core/formatters.dart`, `lib/providers/service_provider.dart`, `assets/`, `android/app/src/main/res/`, `AndroidManifest.xml`, `.gitignore` |
+| Mangde | `lib/models/`, `lib/data/`, `lib/providers/`, `lib/core/validators.dart`, `lib/core/queue_code.dart` |
 | Mahesa | `lib/screens/service_form_screen.dart`, `lib/screens/service_detail_screen.dart` (hanya tombol aksi), `lib/services/`, `test/`, `README.md`, `android/app/src/main/AndroidManifest.xml` |
 
 Kalau perubahan harus menyentuh file di luar area sendiri, tulis komentar di tiket dulu dan tunggu pemilik file setuju.

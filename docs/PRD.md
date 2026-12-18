@@ -25,10 +25,10 @@ Target waktu adalah target yang harus diukur saat pengujian, bukan klaim hasil.
 
 | Peran | Siapa | Yang dikerjakan |
 |---|---|---|
-| Pemilik atau teknisi | 1 sampai 2 orang di konter | Input servis, ubah status, kirim kabar, lihat ringkasan |
-| Pelanggan | Tidak memakai aplikasi | Menerima pesan WhatsApp dan nota |
+| Pemilik atau teknisi | 1 sampai 2 orang di konter | Input servis, ubah status, lihat ringkasan |
+| Pelanggan | Tidak memakai aplikasi | Datang ke konter untuk mengambil perangkat |
 
-MVP tanpa login. Siapa pun yang memegang HP konter bisa melakukan semua aksi. Login baru relevan kalau sinkronisasi API dikerjakan.
+Aplikasi berjalan lokal di satu perangkat tanpa login. Siapa pun yang memegang HP konter bisa melakukan semua aksi.
 
 ## 4. Lingkup
 
@@ -43,17 +43,7 @@ MVP tanpa login. Siapa pun yang memegang HP konter bisa melakukan semua aksi. Lo
 7. Data lokal, format rupiah dan tanggal Indonesia.
 8. State management Provider.
 
-### 4.2 Nilai tambah
-
-9. Tombol "Kabari pelanggan" lewat WhatsApp.
-10. Nota servis dalam bentuk PDF yang bisa dibagikan.
-
-### 4.3 Cadangan
-
-11. Sinkronisasi API.
-12. Edit dan hapus servis, ekspor CSV.
-
-### 4.4 Di luar lingkup
+### 4.2 Di luar lingkup
 
 Stok sparepart, pembayaran online, multi-cabang, aplikasi pelanggan, grafik laporan bulanan. Tidak dikerjakan dan tidak ditampilkan sebagai menu.
 
@@ -173,37 +163,6 @@ Skema, enum, dan aturan turunan ada di `docs/DATA-MODEL.md`. Kontrak model dan p
 
 Arah visual, palet, komponen, dan susunan layar ada di `docs/DESIGN.md`. Ringkasnya: navigasi bawah dua tab (Beranda, Antrean) dengan tombol "Servis baru" sebagai aksi mengambang, dan detail dibuka dari kartu.
 
-## 11. Nilai tambah
-
-### 11.1 Kabari pelanggan
-
-Template:
-
-> Halo {nama}, {Laptop/HP} Anda ({kode}) sudah selesai dan bisa diambil. Biaya: {rupiah}. Terima kasih.
-
-Aturan teknis:
-
-- Nomor dinormalisasi ke `62` lewat `normalizePhoneForWhatsApp`.
-- Tautan disusun dengan `Uri.https('wa.me', '/$nomor', {'text': pesan})`, bukan penggabungan string manual.
-- `AndroidManifest.xml` memuat blok `<queries>` untuk paket `com.whatsapp` dan skema `https`, syarat Android 11 ke atas.
-- Kalau WhatsApp tidak terpasang, tampilkan SnackBar berisi pesan dan tombol salin.
-
-### 11.2 Nota servis
-
-PDF satu halaman memakai `pdf`, dibagikan lewat `printing`. Isi: identitas bengkel, kode antrean, tanggal masuk dan selesai, data pelanggan, perangkat, keluhan, rincian biaya, status akhir, catatan.
-
-Nama, alamat, dan logo bengkel belum ada, jadi nota memakai `[NAMA BENGKEL]` sampai pemilik memberi data. Jangan mengarang identitas.
-
-### 11.3 API
-
-Backend yang dipilih: **Supabase**. Setup awal (skema, RLS, auth, config) ada di `docs/SUPABASE.md` dan `supabase/migrations/`. Sinkronisasi penuh belum dikerjakan; tiketnya #14 dan berlabel `blocked` sampai #9 dan #12 selesai.
-
-Aplikasi tetap memakai data lokal (sqflite) supaya syarat tugas terpenuhi. Supabase dipakai untuk akses beberapa perangkat setelah MVP lulus uji. Aplikasi menulis ke sqflite dulu, lalu mendorong baris dengan `updated_at` lebih baru ke server dan menarik perubahan saat aplikasi dibuka. Konflik diselesaikan dengan `updated_at` terbaru menang dan dicatat di log.
-
-Mockapi.io lebih cepat dipasang tetapi tanpa autentikasi, sehingga data pelanggan terbuka bagi siapa pun yang tahu URL. Untuk tugas yang menampilkan data pelanggan, Supabase lebih mudah dipertanggungjawabkan.
-
-Tambahan bila jalur ini diambil: kolom `remote_id`, `synced_at`, `is_dirty`, layar status sinkron, penanganan offline, dan uji dua perangkat.
-
 ## 12. Kebutuhan non-fungsional
 
 | ID | Kebutuhan | Verifikasi |
@@ -261,7 +220,7 @@ Aturan kerja:
 | API dikerjakan terlalu awal | MVP tidak selesai | API hanya dibuka setelah MVP dan nilai tambah lulus uji |
 | WhatsApp tidak terbuka di Android 11 | Demo nilai tambah gagal | Blok `<queries>` ditambahkan sejak awal, diuji di HP fisik |
 | Format nomor beragam | Pesan gagal terkirim | Normalisasi `62`, uji T-04 dan T-13 |
-| Data hilang saat ganti HP | Catatan hilang | Ekspor CSV atau sinkronisasi masuk cadangan, batasan ditulis di laporan |
+| Data hilang saat ganti HP atau aplikasi dihapus | Catatan hilang | Data tersimpan lokal di satu perangkat; batasan ditulis di laporan |
 | Tanggal perangkat diubah | Penanda lewat waktu meleset | Dicatat sebagai batasan yang diterima |
 | Merge bentrok | Waktu habis | Kepemilikan file per peran |
 

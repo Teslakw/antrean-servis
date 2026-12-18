@@ -275,7 +275,7 @@ build/app/outputs/flutter-apk/app-release.apk
 ## Pengujian
 
 - `flutter analyze`: bersih
-- `flutter test`: **105 test lulus**
+- `flutter test`: **106 test lulus**
 - Cakupan: model, provider, DAO, repository, form, daftar, detail, foto, dan alur penuh
 - Uji manual yang masih diperlukan: kamera/galeri di HP fisik, rotasi, dan skala font 1,3
 
@@ -283,10 +283,9 @@ Daftar uji lengkap ada di [docs/TESTING.md](docs/TESTING.md).
 
 ## Batasan
 
-- Data hanya tersimpan di satu perangkat. Belum ada sinkronisasi antarperangkat.
-- Belum ada login atau akun.
-- Belum ada WhatsApp dan nota PDF pada build `release/soal` ini.
-- Foto kondisi tersimpan lokal dan ikut hilang jika data aplikasi dihapus.
+- Aplikasi berjalan di satu perangkat dan tidak memerlukan login.
+- Data servis dan foto tersimpan lokal di perangkat.
+- Foto kondisi ikut hilang jika data aplikasi dihapus.
 - Nama bengkel, alamat, dan logo belum ditentukan.
 - APK rilis memakai konfigurasi signing pengembangan; bukan paket Play Store.
 
@@ -316,14 +315,14 @@ Daftar uji lengkap ada di [docs/TESTING.md](docs/TESTING.md).
 
 | Branch | Isi |
 |---|---|
-| `release/soal` | Build bersih untuk kebutuhan tugas dan APK di GitHub Releases |
-| `demo/full-fitur` | Eksperimen fitur tambahan |
-| `main` | Riwayat pengembangan terbaru |
+| `main` | Versi soal yang dipakai untuk APK di GitHub Releases |
+| `release/soal` | Branch rilis untuk build APK |
+| `demo/full-fitur` | Arsip eksperimen di luar lingkup soal |
 
 Alur rilis:
 
 ```text
-release/soal -> build APK -> GitHub Release v0.1.0 -> download/install
+main / release/soal -> build APK -> GitHub Release v0.1.0 -> download/install
 ```
 
 ## Dokumentasi
@@ -344,9 +343,9 @@ release/soal -> build APK -> GitHub Release v0.1.0 -> download/install
 
 ## Kontributor
 
-- [@Teslakw](https://github.com/Teslakw) - beranda, daftar, detail, komponen, nota, dan integrasi UI
-- [@PonMaplee](https://github.com/PonMaplee) - database, provider, aturan status, sinkronisasi
-- [@kadekmahesa28](https://github.com/kadekmahesa28) - form, WhatsApp, foto kondisi, pengujian
+- [@Teslakw](https://github.com/Teslakw) - beranda, daftar, detail, komponen, dan integrasi UI
+- [@PonMaplee](https://github.com/PonMaplee) - database, provider, aturan status, dan repositori
+- [@kadekmahesa28](https://github.com/kadekmahesa28) - form, foto kondisi, dan pengujian
 
 ## Lisensi
 
